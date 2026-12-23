@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" android:compileSdkVersion="35" android:compileSdkVersionCodename="15" package="com.like.linx" platformBuildVersionCode="35" platformBuildVersionName="15">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" android:compileSdkVersion="35" android:compileSdkVersionCodename="15" package="com.drivedeck.app" platformBuildVersionCode="35" platformBuildVersionName="15">
     <uses-permission android:name="moe.shizuku.manager.permission.API_V23"/>
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
     <queries>
@@ -18,20 +18,20 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE"/>
-    <application android:allowBackup="false" android:icon="@mipmap/linx_launcher" android:label="驭屏" android:theme="@android:style/Theme.Material.NoActionBar">
+    <application android:allowBackup="false" android:icon="@mipmap/drivedeck_launcher" android:label="驭屏" android:theme="@android:style/Theme.Material.NoActionBar">
         <meta-data android:name="moe.shizuku.client.V3_SUPPORT" android:value="true"/>
-        <activity android:configChanges="density|keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize|uiMode" android:excludeFromRecents="true" android:exported="true" android:name="com.like.rear.Screen" android:taskAffinity="com.like.linx.screen" android:theme="@style/RearScreen"/>
-        <service android:exported="false" android:foregroundServiceType="specialUse" android:name="com.like.rear.KeepAlive">
+        <activity android:configChanges="density|keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize|uiMode" android:excludeFromRecents="true" android:exported="true" android:name="com.drivedeck.rear.Screen" android:taskAffinity="com.drivedeck.app.screen" android:theme="@style/RearScreen"/>
+        <service android:exported="false" android:foregroundServiceType="specialUse" android:name="com.drivedeck.rear.KeepAlive">
             <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="Keeps the app cast on the rear screen running"/>
         </service>
-        <provider android:authorities="com.like.linx.shizuku" android:exported="true" android:name="com.like.rear.ShizukuProvider" android:permission="android.permission.INTERACT_ACROSS_USERS_FULL"/>
-        <activity android:exported="true" android:launchMode="singleTask" android:name="com.like.rear.Panel" android:screenOrientation="portrait">
+        <provider android:authorities="com.drivedeck.app.shizuku" android:exported="true" android:name="com.drivedeck.rear.ShizukuProvider" android:permission="android.permission.INTERACT_ACROSS_USERS_FULL"/>
+        <activity android:exported="true" android:launchMode="singleTask" android:name="com.drivedeck.rear.Panel" android:screenOrientation="portrait">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
-        <activity android:excludeFromRecents="true" android:exported="true" android:label="原车主屏" android:name="com.like.rear.OpenLynk" android:noHistory="true" android:taskAffinity="com.like.linx.open" android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen"/>
+        <activity android:excludeFromRecents="true" android:exported="true" android:label="原车主屏" android:name="com.drivedeck.rear.OpenLynk" android:noHistory="true" android:taskAffinity="com.drivedeck.app.open" android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen"/>
     </application>
 </manifest>
 

@@ -1,27 +1,26 @@
-# 车型适配说明
+# 控车卡片与自定义按钮
 
-车控组件由官方 App 的 `AppWidgetProvider` 提供。车型枚举与投屏参数保存在 `app/assets/linx-presets.json`，各品牌的卡片字段、控车槽位和图片映射由原有底层 `CarWidget*` 类读取，新适配在 `DriveDeckUi.java` 中扩展这些映射。
+驭屏读取所选品牌官方 App 的 AppWidgetProvider 与 RemoteViews，根据卡片实际图标、标签及可点击控件匹配控车动作，并保留原有确认/PIN 流程。
 
-## 大众安徽（1.28.0）
+## 大众安徽 1.28.0
 
-应用包名为 `com.dssomobile.oneApp`，参考安装包版本号 353020240。中号及大号官方卡片分别通过 `OneAppWidgetMidProvider`、`OneAppWidgetBigProvider` 提供。
+支持用户提供的官方 APK 中的 `OneAppWidgetMidProvider`、`OneAppWidgetBigProvider`。对中号、大号和无后缀布局读取当前有效的控件。
 
-| 映射 | 中号卡片控件 ID | 大号卡片控件 ID |
-| --- | --- | --- |
-| 剩余续航 | `tv_veh_last_miles_mid` | `tv_veh_last_miles_big` |
-| 电量 | `tv_veh_last_charge_mid` | `tv_veh_last_charge_big` |
-| 更新时间 | `tv_update_time_mid` | `tv_update_time_big` |
-| 车图 | `iv_app_vehicle_picture_mid` | `iv_app_vehicle_picture_big` |
-| 控车 | `ll_function[_2..4]_mid` | `ll_function[_2..4]_big` |
-| 刷新 | `frame_notify_refresh_mid` / `rl_notify_refresh_mid` | `frame_notify_refresh_big` / `rl_notify_refresh_big` |
+常见控件包括 `ll_function[_2..4]`、`bt_update[_2..4]`、`tv_update[_2..4]`、`tv_veh_last_miles`、`tv_veh_last_charge`、`tv_update_time`。不同布局可能追加后缀。
 
-部分 ID 系列卡片变体使用不带 `_mid` / `_big` 后缀的控车和车图 ID，已增加对应识别。控车动作以当前显示的官方卡片图标和可点击控件为准，实际功能随车辆及官方 App 版本而变。没有公开可用卡片动作的功能仍走原车页面投屏入口。
+`VwWidgetAdapter.java` 负责卡片数据和控制按钮。当已登录的官方卡片返回空数据时，`VwLiveBridge.java` 通过 Shizuku 已授权的后台界面读取官方车辆页当前可见的续航、电量和动作可用状态，`VwLiveCommand.java` 匹配实际官方控件。只有官方可用的控件才能接收用户确认后的操作。
 
-## 新增品牌
+`ControlPager.java` 将官方动作匹配到两页共八个用户可配置快捷位置。默认第一页是车锁、后备箱、寻车、空调，左右滑动切换。点击续航、电量区域可刷新。不可用图标保持低亮度。
 
-1. 在车型预设中加入品牌的真实包名及投屏裁剪配置。
-2. 检查品牌官方 AppWidgetProvider、布局和资源 ID，在 `DriveDeckUi.widgetProfiles`、`widgetSlots`、`widgetPhotos`、`widgetActions` 中加入对应映射。
-3. 保留官方 App 登录、车辆绑定及原有 PIN/二次确认。读取当前展示的控件后再向官方卡片派发动作。
-4. 使用真实设备核验已登录/未登录、卡片切换、失去授权、动作确认、车况陈旧及按钮禁用状态。
+## 车辆图片
 
-新增 UI 的入口由 `Panel.smali`（主屏）与 `StaticView.smali`（背屏）调用，`scripts/build.ps1` 将 Java 编译为 DEX 后合并到可重建 APKtool 工程。官方 APK 仅用于静态分析，项目不包含官方 APK。
+与众 07 背屏当前使用用户提供的暗绿光侧面图 `app/assets/unyx07-side.png`，背景延伸到完整背屏，包括摄像头区域。
+
+原官方车型图仍保留在 `app/assets/unyx07-official.png`。
+
+- [大众安徽与众 07](https://www.id.unyx.com/unyx07)
+- [官方车型配置页](https://www.id.unyx.com/configurations/UNYX07)
+
+## 实机验证
+
+小米 17 Pro Max 上已验证 2.2.4 读取大众安徽官方车辆页的实时续航和电量。测试时车锁、后备箱、寻车等动作处于官方不可用状态，空调可用。测试未实际执行控车命令。其他品牌需结合相应官方 App 和实车验证。

@@ -14,9 +14,9 @@
     <public type="drawable" name="ic_unlock" id="0x7f02000b" />
     <public type="drawable" name="ic_wheel_heat" id="0x7f02000c" />
     <public type="drawable" name="ic_window" id="0x7f02000d" />
-    <public type="drawable" name="linx_launcher_background" id="0x7f02000e" />
-    <public type="drawable" name="linx_launcher_monochrome" id="0x7f02000f" />
-    <public type="mipmap" name="linx_launcher" id="0x7f030000" />
-    <public type="mipmap" name="linx_launcher_foreground" id="0x7f030001" />
+    <public type="drawable" name="drivedeck_launcher_background" id="0x7f02000e" />
+    <public type="drawable" name="drivedeck_launcher_monochrome" id="0x7f02000f" />
+    <public type="mipmap" name="drivedeck_launcher" id="0x7f030000" />
+    <public type="mipmap" name="drivedeck_launcher_foreground" id="0x7f030001" />
     <public type="style" name="RearScreen" id="0x7f040000" />
 </resources>

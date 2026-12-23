@@ -1,6 +1,6 @@
 # pocket-car-control 只读规则来源
 
-[zjs215/pocket-car-control](https://github.com/zjs215/pocket-car-control)，Apache-2.0（见同目录许可证）。Linx 重新实现读取逻辑；转换并保留包名、provider 和车况字段资源名，额外保留控车槽位的视图资源名以读取原厂卡片当前图标；额外保留部分车型图的资源名；不包含实际图标或车图文件、执行动作映射或通知。极氪的字段来自上游内置 BrandConfig。
+[zjs215/pocket-car-control](https://github.com/zjs215/pocket-car-control)，Apache-2.0（见同目录许可证）。DriveDeck 重新实现读取逻辑；转换并保留包名、provider 和车况字段资源名，额外保留控车槽位的视图资源名以读取原厂卡片当前图标；额外保留部分车型图的资源名；不包含实际图标或车图文件、执行动作映射或通知。极氪的字段来自上游内置 BrandConfig。
 
 源码归档 SHA-256：0082de389338255afbf192e7cd9005e00da4be5cb11d2c067efeaf736ab24a10
 

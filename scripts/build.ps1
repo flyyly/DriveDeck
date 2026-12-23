@@ -5,7 +5,7 @@ param(
     [string]$BuildToolsVersion = '36.0.0',
     [string]$Platform = 'android-36',
     [string]$Keystore,
-    [string]$KeyAlias = 'linx-free',
+    [string]$KeyAlias = 'drivedeck',
     [string]$PasswordFile
 )
 $ErrorActionPreference = 'Stop'
@@ -33,8 +33,9 @@ try {
     $dex = Join-Path $stageRoot 'dex'
     $wrapper = Join-Path $stageRoot 'wrapper'
     New-Item -ItemType Directory -Path $java,$classes,$dex,$wrapper | Out-Null
-    Copy-Item -LiteralPath (Join-Path $project 'src/main/java/com/like/rear/DriveDeckUi.java') -Destination $java
-    & javac -encoding UTF-8 --release 8 -classpath $platformJar -d $classes (Join-Path $java 'DriveDeckUi.java')
+    Get-ChildItem -LiteralPath (Join-Path $project 'src/main/java/com/drivedeck/rear') -Filter '*.java' -File | Copy-Item -Destination $java
+    $sources = @(Get-ChildItem -LiteralPath $java -Filter '*.java' -File | ForEach-Object FullName)
+    & javac -encoding UTF-8 --release 8 -classpath $platformJar -d $classes @sources
     if ($LASTEXITCODE -ne 0) { throw 'Java compilation failed.' }
     $helperJar = Join-Path $stageRoot 'helper.jar'
     & jar cf $helperJar -C $classes .
@@ -49,9 +50,9 @@ try {
     $helperDecoded = Join-Path $stageRoot 'helper-decoded'
     & java -jar $ApktoolJar d -r -o $helperDecoded $helperApk
     if ($LASTEXITCODE -ne 0) { throw 'Helper disassembly failed.' }
-    $smaliPath = Join-Path $stageApp 'smali/com/like/rear'
-    Get-ChildItem -LiteralPath $smaliPath -Filter 'DriveDeckUi*.smali' -File | Remove-Item -Force
-    Get-ChildItem -LiteralPath (Join-Path $helperDecoded 'smali/com/like/rear') -File | Copy-Item -Destination $smaliPath
+    $smaliPath = Join-Path $stageApp 'smali/com/drivedeck/rear'
+    foreach ($prefix in @('DriveDeckUi','VwWidgetAdapter','ControlPager','VwLiveBridge','VwLiveCommand')) { Get-ChildItem -LiteralPath $smaliPath -Filter ($prefix+'*.smali') -File | Remove-Item -Force }
+    Get-ChildItem -LiteralPath (Join-Path $helperDecoded 'smali/com/drivedeck/rear') -File | Copy-Item -Destination $smaliPath
     $unsigned = Join-Path $stageRoot 'unsigned.apk'
     & java -jar $ApktoolJar b $stageApp -o $unsigned
     if ($LASTEXITCODE -ne 0) { throw 'APKtool build failed.' }
@@ -64,15 +65,15 @@ try {
         $Keystore = (Resolve-Path -LiteralPath $Keystore).Path
         if ($PasswordFile) { $env:DRIVEDECK_SIGN_PASSWORD = (Get-Content -LiteralPath $PasswordFile -Raw).Trim() }
         if (!$env:DRIVEDECK_SIGN_PASSWORD) { throw 'Provide the signing password through DRIVEDECK_SIGN_PASSWORD or -PasswordFile.' }
-        $signed = Join-Path $stageRoot 'DriveDeck-2.0.0.apk'
+        $signed = Join-Path $stageRoot 'DriveDeck-2.2.4.apk'
         & (Join-Path $tools 'apksigner.bat') sign --ks $Keystore --ks-key-alias $KeyAlias --ks-pass env:DRIVEDECK_SIGN_PASSWORD --key-pass env:DRIVEDECK_SIGN_PASSWORD --v4-signing-enabled false --out $signed $aligned
         if ($LASTEXITCODE -ne 0) { throw 'APK signing failed.' }
         & (Join-Path $tools 'apksigner.bat') verify $signed
         if ($LASTEXITCODE -ne 0) { throw 'APK signature verification failed.' }
-        $final = Join-Path $releaseFolder 'DriveDeck-2.0.0.apk'
+        $final = Join-Path $releaseFolder 'DriveDeck-2.2.4.apk'
         Copy-Item -LiteralPath $signed -Destination $final -Force
     } else {
-        $final = Join-Path $releaseFolder 'DriveDeck-2.0.0-unsigned.apk'
+        $final = Join-Path $releaseFolder 'DriveDeck-2.2.4-unsigned.apk'
         Copy-Item -LiteralPath $aligned -Destination $final -Force
     }
     Write-Host "Built $final"
