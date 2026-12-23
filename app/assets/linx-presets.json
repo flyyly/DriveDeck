@@ -1,0 +1,987 @@
+{
+ "items": [
+  {
+   "id": "lynk",
+   "model": "通用",
+   "enabled": true,
+   "preset": {
+    "name": "领克",
+    "package": "com.lynkco.customer",
+    "activity": "",
+    "acknowledge": [
+     "我知道了"
+    ],
+    "view": {
+     "scale": 0.5123,
+     "left": -17.0,
+     "top": -225.5,
+     "cropW": 608,
+     "cropH": 572,
+     "vw": 608,
+     "vh": 1324,
+     "vdpi": 259
+    },
+    "rules": {
+     "controls": "rv_car_control",
+     "features": [
+      {
+       "extract": "text",
+       "key": "range",
+       "name": "总续航",
+       "slot": "range",
+       "suffix": "",
+       "type": "value",
+       "vid": "ele_distance_text"
+      },
+      {
+       "extract": "text",
+       "key": "unit",
+       "name": "续航单位",
+       "slot": "unit",
+       "suffix": "",
+       "type": "value",
+       "vid": "ele_distance_text_unit"
+      },
+      {
+       "extract": "text",
+       "icon": "battery",
+       "key": "ev",
+       "name": "纯电续航",
+       "slot": "item",
+       "suffix": "",
+       "type": "value",
+       "vid": "battery_distance_text"
+      },
+      {
+       "extract": "text",
+       "icon": "fuel",
+       "key": "fuel",
+       "name": "燃油续航",
+       "slot": "item",
+       "suffix": "",
+       "type": "value",
+       "vid": "oil_distance_text"
+      },
+      {
+       "extract": "text",
+       "icon": "",
+       "key": "temp",
+       "name": "车内",
+       "slot": "item",
+       "suffix": "",
+       "type": "value",
+       "vid": "gl_veh_grid_title"
+      },
+      {
+       "extract": "text",
+       "key": "updated",
+       "name": "更新时间",
+       "slot": "updated",
+       "suffix": "",
+       "type": "value",
+       "vid": "tv_last_update_time"
+      },
+      {
+       "extract": "text",
+       "key": "park",
+       "name": "停车状态",
+       "slot": "park",
+       "suffix": "",
+       "type": "value",
+       "vid": "park_status_text"
+      }
+     ],
+     "package": "com.lynkco.customer",
+     "version": 1
+    }
+   }
+  },
+  {
+   "id": "galaxy",
+   "model": "通用",
+   "enabled": true,
+   "preset": {
+    "name": "吉利银河",
+    "package": "com.geelygalaxy.customer",
+    "activity": "com.geelygalaxy.customer/com.geely.galaxy.main.activity.GalaxySplashActivity",
+    "acknowledge": [],
+    "view": {
+     "scale": 0.4578,
+     "left": 49.5,
+     "top": -130.8,
+     "cropW": 608,
+     "cropH": 572,
+     "vw": 608,
+     "vh": 1324,
+     "vdpi": 259
+    },
+    "rules": {
+     "controls": "rv_car_control",
+     "features": [
+      {
+       "extract": "text",
+       "key": "range",
+       "name": "总续航",
+       "slot": "range",
+       "suffix": "",
+       "type": "value",
+       "vid": "tv_mix_car_can_go_num"
+      },
+      {
+       "extract": "text",
+       "key": "unit",
+       "name": "续航单位",
+       "slot": "unit",
+       "suffix": "",
+       "type": "value",
+       "vid": "tv_mix_car_can_go_num_unit"
+      },
+      {
+       "extract": "text",
+       "icon": "battery",
+       "key": "ev",
+       "name": "纯电续航",
+       "slot": "item",
+       "suffix": " km",
+       "type": "value",
+       "vid": "tv_car_can_go_num_electricity"
+      },
+      {
+       "extract": "text",
+       "icon": "fuel",
+       "key": "fuel",
+       "name": "燃油续航",
+       "slot": "item",
+       "suffix": " km",
+       "type": "value",
+       "vid": "tv_car_can_go_num_oil"
+      },
+      {
+       "extract": "text",
+       "key": "updated",
+       "name": "更新时间",
+       "slot": "updated",
+       "suffix": "",
+       "type": "value",
+       "vid": "tv_car_update_time"
+      }
+     ],
+     "package": "com.geelygalaxy.customer",
+     "version": 1
+    }
+   }
+  },
+  {
+   "id": "geely",
+   "model": "通用",
+   "enabled": true,
+   "preset": {
+    "name": "吉利汽车",
+    "package": "com.geely.consumer",
+    "activity": "",
+    "acknowledge": [],
+    "view": {
+     "cropH": 572,
+     "cropW": 608,
+     "left": -5.9,
+     "scale": 0.5032,
+     "top": -297.7,
+     "vdpi": 259,
+     "vh": 1324,
+     "vw": 608
+    },
+    "rules": {
+     "version": 1,
+     "package": "com.geely.consumer",
+     "controls": "none",
+     "features": []
+    }
+   }
+  },
+  {
+   "id": "zeekr",
+   "model": "通用",
+   "enabled": true,
+   "preset": {
+    "name": "极氪",
+    "package": "com.zeekrlife.mobile",
+    "activity": "",
+    "acknowledge": [],
+    "view": {
+     "scale": 0.5566,
+     "left": -35.7,
+     "top": -222.3,
+     "cropW": 608,
+     "cropH": 572,
+     "vw": 608,
+     "vh": 1324,
+     "vdpi": 259
+    },
+    "rules": {
+     "controls": "none",
+     "features": [],
+     "package": "com.zeekrlife.mobile",
+     "version": 1
+    }
+   }
+  },
+  {
+   "id": "lixiang",
+   "model": "通用",
+   "enabled": false,
+   "preset": {
+    "name": "理想汽车",
+    "package": "com.chehejia.oc.m01",
+    "activity": "",
+    "acknowledge": [],
+    "view": {
+     "scale": 0.4984,
+     "left": 0.0,
+     "top": -64.0,
+     "cropW": 608,
+     "cropH": 572,
+     "vw": 608,
+     "vh": 1324,
+     "vdpi": 259
+    },
+    "rules": {
+     "version": 1,
+     "package": "com.chehejia.oc.m01",
+     "controls": "none",
+     "features": []
+    }
+   }
+  },
+  {
+   "id": "deepal",
+   "model": "通用",
+   "enabled": false,
+   "preset": {
+    "name": "深蓝汽车",
+    "package": "deepal.com.cn.app",
+    "activity": "",
+    "acknowledge": [],
+    "view": {
+     "scale": 0.4984,
+     "left": 0.0,
+     "top": -64.0,
+     "cropW": 608,
+     "cropH": 572,
+     "vw": 608,
+     "vh": 1324,
+     "vdpi": 259
+    },
+    "rules": {
+     "version": 1,
+     "package": "deepal.com.cn.app",
+     "controls": "none",
+     "features": []
+    }
+   }
+  },
+  {
+   "id": "changan",
+   "model": "通用",
+   "enabled": false,
+   "preset": {
+    "name": "长安引力域",
+    "package": "com.changan.uni",
+    "activity": "",
+    "acknowledge": [],
+    "view": {
+     "scale": 0.4984,
+     "left": 0.0,
+     "top": -64.0,
+     "cropW": 608,
+     "cropH": 572,
+     "vw": 608,
+     "vh": 1324,
+     "vdpi": 259
+    },
+    "rules": {
+     "version": 1,
+     "package": "com.changan.uni",
+     "controls": "none",
+     "features": []
+    }
+   }
+  },
+  {
+   "id": "gwm",
+   "model": "通用",
+   "enabled": false,
+   "preset": {
+    "name": "长城汽车",
+    "package": "com.gwm.fusion",
+    "activity": "",
+    "acknowledge": [],
+    "view": {
+     "scale": 0.4984,
+     "left": 0.0,
+     "top": -64.0,
+     "cropW": 608,
+     "cropH": 572,
+     "vw": 608,
+     "vh": 1324,
+     "vdpi": 259
+    },
+    "rules": {
+     "version": 1,
+     "package": "com.gwm.fusion",
+     "controls": "none",
+     "features": []
+    }
+   }
+  },
+  {
+   "id": "nio",
+   "model": "通用",
+   "enabled": false,
+   "preset": {
+    "name": "蔚来",
+    "package": "cn.com.weilaihui3",
+    "activity": "",
+    "acknowledge": [],
+    "view": {
+     "scale": 0.4984,
+     "left": 0.0,
+     "top": -64.0,
+     "cropW": 608,
+     "cropH": 572,
+     "vw": 608,
+     "vh": 1324,
+     "vdpi": 259
+    },
+    "rules": {
+     "version": 1,
+     "package": "cn.com.weilaihui3",
+     "controls": "none",
+     "features": []
+    }
+   }
+  },
+  {
+   "id": "onvo",
+   "model": "通用",
+   "enabled": false,
+   "preset": {
+    "name": "乐道",
+    "package": "com.nio.alps",
+    "activity": "",
+    "acknowledge": [],
+    "view": {
+     "scale": 0.4984,
+     "left": 0.0,
+     "top": -64.0,
+     "cropW": 608,
+     "cropH": 572,
+     "vw": 608,
+     "vh": 1324,
+     "vdpi": 259
+    },
+    "rules": {
+     "version": 1,
+     "package": "com.nio.alps",
+     "controls": "none",
+     "features": []
+    }
+   }
+  },
+  {
+   "id": "leapmotor",
+   "model": "通用",
+   "enabled": false,
+   "preset": {
+    "name": "零跑",
+    "package": "com.dahua.leapmotor",
+    "activity": "",
+    "acknowledge": [],
+    "view": {
+     "scale": 0.4984,
+     "left": 0.0,
+     "top": -64.0,
+     "cropW": 608,
+     "cropH": 572,
+     "vw": 608,
+     "vh": 1324,
+     "vdpi": 259
+    },
+    "rules": {
+     "version": 1,
+     "package": "com.dahua.leapmotor",
+     "controls": "none",
+     "features": []
+    }
+   }
+  },
+  {
+   "id": "voyah",
+   "model": "通用",
+   "enabled": false,
+   "preset": {
+    "name": "岚图",
+    "package": "com.voyah.fassistant",
+    "activity": "",
+    "acknowledge": [],
+    "view": {
+     "scale": 0.4984,
+     "left": 0.0,
+     "top": -64.0,
+     "cropW": 608,
+     "cropH": 572,
+     "vw": 608,
+     "vh": 1324,
+     "vdpi": 259
+    },
+    "rules": {
+     "version": 1,
+     "package": "com.voyah.fassistant",
+     "controls": "none",
+     "features": []
+    }
+   }
+  },
+  {
+   "id": "byd",
+   "model": "通用",
+   "enabled": false,
+   "preset": {
+    "name": "比亚迪",
+    "package": "com.byd.aeri.caranywhere",
+    "activity": "",
+    "acknowledge": [],
+    "view": {
+     "scale": 0.4984,
+     "left": 0.0,
+     "top": -64.0,
+     "cropW": 608,
+     "cropH": 572,
+     "vw": 608,
+     "vh": 1324,
+     "vdpi": 259
+    },
+    "rules": {
+     "version": 1,
+     "package": "com.byd.aeri.caranywhere",
+     "controls": "none",
+     "features": []
+    }
+   }
+  },
+  {
+   "id": "chery",
+   "model": "通用",
+   "enabled": false,
+   "preset": {
+    "name": "奇瑞汽车",
+    "package": "com.digitalmall.chery",
+    "activity": "",
+    "acknowledge": [],
+    "view": {
+     "scale": 0.4984,
+     "left": 0.0,
+     "top": -64.0,
+     "cropW": 608,
+     "cropH": 572,
+     "vw": 608,
+     "vh": 1324,
+     "vdpi": 259
+    },
+    "rules": {
+     "version": 1,
+     "package": "com.digitalmall.chery",
+     "controls": "none",
+     "features": []
+    }
+   }
+  },
+  {
+   "id": "avatr",
+   "model": "通用",
+   "enabled": false,
+   "preset": {
+    "name": "阿维塔",
+    "package": "com.avatar.buyer.client",
+    "activity": "",
+    "acknowledge": [],
+    "view": {
+     "scale": 0.4984,
+     "left": 0.0,
+     "top": -64.0,
+     "cropW": 608,
+     "cropH": 572,
+     "vw": 608,
+     "vh": 1324,
+     "vdpi": 259
+    },
+    "rules": {
+     "version": 1,
+     "package": "com.avatar.buyer.client",
+     "controls": "none",
+     "features": []
+    }
+   }
+  },
+  {
+   "id": "xpeng",
+   "model": "通用",
+   "enabled": false,
+   "preset": {
+    "name": "小鹏汽车",
+    "package": "com.xiaopeng.mycarinfo",
+    "activity": "",
+    "acknowledge": [],
+    "view": {
+     "scale": 0.4984,
+     "left": 0.0,
+     "top": -64.0,
+     "cropW": 608,
+     "cropH": 572,
+     "vw": 608,
+     "vh": 1324,
+     "vdpi": 259
+    },
+    "rules": {
+     "version": 1,
+     "package": "com.xiaopeng.mycarinfo",
+     "controls": "none",
+     "features": []
+    }
+   }
+  },
+  {
+   "id": "mg",
+   "model": "通用",
+   "enabled": false,
+   "preset": {
+    "name": "MG",
+    "package": "com.saicmotor.mg",
+    "activity": "",
+    "acknowledge": [],
+    "view": {
+     "scale": 0.4984,
+     "left": 0.0,
+     "top": -64.0,
+     "cropW": 608,
+     "cropH": 572,
+     "vw": 608,
+     "vh": 1324,
+     "vdpi": 259
+    },
+    "rules": {
+     "version": 1,
+     "package": "com.saicmotor.mg",
+     "controls": "none",
+     "features": []
+    }
+   }
+  },
+  {
+   "id": "xiaomi",
+   "model": "通用",
+   "enabled": false,
+   "preset": {
+    "name": "小米汽车",
+    "package": "com.mi.car.mobile",
+    "activity": "",
+    "acknowledge": [],
+    "view": {
+     "scale": 0.4984,
+     "left": 0.0,
+     "top": -64.0,
+     "cropW": 608,
+     "cropH": 572,
+     "vw": 608,
+     "vh": 1324,
+     "vdpi": 259
+    },
+    "rules": {
+     "version": 1,
+     "package": "com.mi.car.mobile",
+     "controls": "none",
+     "features": []
+    }
+   }
+  },
+  {
+   "id": "qiyuan",
+   "model": "通用",
+   "enabled": false,
+   "preset": {
+    "name": "长安启源",
+    "package": "com.changan.oushangCos1",
+    "activity": "",
+    "acknowledge": [],
+    "view": {
+     "scale": 0.4984,
+     "left": 0.0,
+     "top": -64.0,
+     "cropW": 608,
+     "cropH": 572,
+     "vw": 608,
+     "vh": 1324,
+     "vdpi": 259
+    },
+    "rules": {
+     "version": 1,
+     "package": "com.changan.oushangCos1",
+     "controls": "none",
+     "features": []
+    }
+   }
+  },
+  {
+   "id": "volvo",
+   "model": "通用",
+   "enabled": false,
+   "preset": {
+    "name": "沃尔沃",
+    "package": "cn.volvo.vcc",
+    "activity": "",
+    "acknowledge": [],
+    "view": {
+     "scale": 0.4984,
+     "left": 0.0,
+     "top": -64.0,
+     "cropW": 608,
+     "cropH": 572,
+     "vw": 608,
+     "vh": 1324,
+     "vdpi": 259
+    },
+    "rules": {
+     "version": 1,
+     "package": "cn.volvo.vcc",
+     "controls": "none",
+     "features": []
+    }
+   }
+  },
+  {
+   "id": "roewe",
+   "model": "通用",
+   "enabled": false,
+   "preset": {
+    "name": "荣威",
+    "package": "com.saicmotor.tocapp",
+    "activity": "",
+    "acknowledge": [],
+    "view": {
+     "scale": 0.4984,
+     "left": 0.0,
+     "top": -64.0,
+     "cropW": 608,
+     "cropH": 572,
+     "vw": 608,
+     "vh": 1324,
+     "vdpi": 259
+    },
+    "rules": {
+     "version": 1,
+     "package": "com.saicmotor.tocapp",
+     "controls": "none",
+     "features": []
+    }
+   }
+  },
+  {
+   "id": "firefly",
+   "model": "通用",
+   "enabled": false,
+   "preset": {
+    "name": "萤火虫",
+    "package": "com.nio.fy",
+    "activity": "",
+    "acknowledge": [],
+    "view": {
+     "scale": 0.4984,
+     "left": 0.0,
+     "top": -64.0,
+     "cropW": 608,
+     "cropH": 572,
+     "vw": 608,
+     "vh": 1324,
+     "vdpi": 259
+    },
+    "rules": {
+     "version": 1,
+     "package": "com.nio.fy",
+     "controls": "none",
+     "features": []
+    }
+   }
+  },
+  {
+   "id": "zhiji",
+   "model": "通用",
+   "enabled": false,
+   "preset": {
+    "name": "智己汽车",
+    "package": "com.immotors.lapp",
+    "activity": "",
+    "acknowledge": [],
+    "view": {
+     "scale": 0.4984,
+     "left": 0.0,
+     "top": -64.0,
+     "cropW": 608,
+     "cropH": 572,
+     "vw": 608,
+     "vh": 1324,
+     "vdpi": 259
+    },
+    "rules": {
+     "version": 1,
+     "package": "com.immotors.lapp",
+     "controls": "none",
+     "features": []
+    }
+   }
+  },
+  {
+   "id": "hongqi",
+   "model": "通用",
+   "enabled": false,
+   "preset": {
+    "name": "红旗",
+    "package": "com.sunao.qm.qm_android",
+    "activity": "",
+    "acknowledge": [],
+    "view": {
+     "scale": 0.4984,
+     "left": 0.0,
+     "top": -64.0,
+     "cropW": 608,
+     "cropH": 572,
+     "vw": 608,
+     "vh": 1324,
+     "vdpi": 259
+    },
+    "rules": {
+     "version": 1,
+     "package": "com.sunao.qm.qm_android",
+     "controls": "none",
+     "features": []
+    }
+   }
+  },
+  {
+   "id": "icar",
+   "model": "通用",
+   "enabled": false,
+   "preset": {
+    "name": "iCAR",
+    "package": "com.chery.icar",
+    "activity": "",
+    "acknowledge": [],
+    "view": {
+     "scale": 0.4984,
+     "left": 0.0,
+     "top": -64.0,
+     "cropW": 608,
+     "cropH": 572,
+     "vw": 608,
+     "vh": 1324,
+     "vdpi": 259
+    },
+    "rules": {
+     "version": 1,
+     "package": "com.chery.icar",
+     "controls": "none",
+     "features": []
+    }
+   }
+  },
+  {
+   "id": "yipai",
+   "model": "通用",
+   "enabled": false,
+   "preset": {
+    "name": "东风奕派",
+    "package": "com.dfmc.dfpv.sapp",
+    "activity": "",
+    "acknowledge": [],
+    "view": {
+     "scale": 0.4984,
+     "left": 0.0,
+     "top": -64.0,
+     "cropW": 608,
+     "cropH": 572,
+     "vw": 608,
+     "vh": 1324,
+     "vdpi": 259
+    },
+    "rules": {
+     "version": 1,
+     "package": "com.dfmc.dfpv.sapp",
+     "controls": "none",
+     "features": []
+    }
+   }
+  },
+  {
+   "id": "arcfox",
+   "model": "通用",
+   "enabled": false,
+   "preset": {
+    "name": "极狐",
+    "package": "com.bjev.arcfox",
+    "activity": "",
+    "acknowledge": [],
+    "view": {
+     "scale": 0.4984,
+     "left": 0.0,
+     "top": -64.0,
+     "cropW": 608,
+     "cropH": 572,
+     "vw": 608,
+     "vh": 1324,
+     "vdpi": 259
+    },
+    "rules": {
+     "version": 1,
+     "package": "com.bjev.arcfox",
+     "controls": "none",
+     "features": []
+    }
+   }
+  },
+  {
+   "id": "aion",
+   "model": "通用",
+   "enabled": false,
+   "preset": {
+    "name": "广汽埃安",
+    "package": "com.gacne.www",
+    "activity": "",
+    "acknowledge": [],
+    "view": {
+     "scale": 0.4984,
+     "left": 0.0,
+     "top": -64.0,
+     "cropW": 608,
+     "cropH": 572,
+     "vw": 608,
+     "vh": 1324,
+     "vdpi": 259
+    },
+    "rules": {
+     "version": 1,
+     "package": "com.gacne.www",
+     "controls": "none",
+     "features": []
+    }
+   }
+  },
+  {
+   "id": "jiyue",
+   "model": "通用",
+   "enabled": false,
+   "preset": {
+    "name": "极越汽车",
+    "package": "com.jiduauto.app",
+    "activity": "",
+    "acknowledge": [],
+    "view": {
+     "scale": 0.4984,
+     "left": 0.0,
+     "top": -64.0,
+     "cropW": 608,
+     "cropH": 572,
+     "vw": 608,
+     "vh": 1324,
+     "vdpi": 259
+    },
+    "rules": {
+     "version": 1,
+     "package": "com.jiduauto.app",
+     "controls": "none",
+     "features": []
+    }
+   }
+  },
+  {
+   "id": "vwanhui",
+   "model": "通用",
+   "enabled": true,
+   "preset": {
+    "name": "大众安徽",
+    "package": "com.dssomobile.oneApp",
+    "activity": "",
+    "acknowledge": [],
+    "view": {
+     "scale": 0.4984,
+     "left": 0.0,
+     "top": -64.0,
+     "cropW": 608,
+     "cropH": 572,
+     "vw": 608,
+     "vh": 1324,
+     "vdpi": 259
+    },
+    "rules": {
+     "controls": "none",
+     "features": [
+      {
+       "extract": "text",
+       "key": "range",
+       "name": "剩余续航",
+       "slot": "range",
+       "suffix": "",
+       "type": "value",
+       "vid": "tvMileage"
+      },
+      {
+       "extract": "text",
+       "key": "unit",
+       "name": "续航单位",
+       "slot": "unit",
+       "suffix": "",
+       "type": "value",
+       "vid": "tvMileUnit"
+      },
+      {
+       "extract": "text",
+       "key": "updated",
+       "name": "车况更新时间",
+       "slot": "updated",
+       "suffix": "",
+       "type": "value",
+       "vid": "tvConditionUpdateTime"
+      },
+      {
+       "extract": "text",
+       "key": "park",
+       "name": "车辆状态",
+       "slot": "park",
+       "suffix": "",
+       "type": "value",
+       "vid": "tvVehicleStatus"
+      },
+      {
+       "extract": "text",
+       "icon": "battery",
+       "key": "soc",
+       "name": "电量",
+       "slot": "item",
+       "suffix": "",
+       "type": "value",
+       "vid": "tvProgress"
+      },
+      {
+       "extract": "text",
+       "key": "addr",
+       "name": "位置",
+       "slot": "item",
+       "suffix": "",
+       "type": "value",
+       "vid": "tvAddress"
+      }
+     ],
+     "package": "com.dssomobile.oneApp",
+     "version": 1
+    }
+   }
+  }
+ ]
+}

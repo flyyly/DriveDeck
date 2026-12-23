@@ -1,0 +1,16 @@
+# Build and release outputs
+.build/
+app/build/
+app/dist/
+releases/*.apk
+releases/*.idsig
+*.jks
+*.keystore
+*.p12
+*signing-password*
+local.properties
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+app/original/META-INF/
