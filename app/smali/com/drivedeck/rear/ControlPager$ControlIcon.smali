@@ -544,7 +544,7 @@
 
     int-to-float p1, p1
 
-    const p2, 0x3e75c28f    # 0.24f
+    const p2, 0x3e23d70a    # 0.16f
 
     mul-float/2addr p1, p2
 

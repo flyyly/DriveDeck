@@ -1,4 +1,4 @@
-# 驭屏 · DriveDeck 2.3.1
+# 驭屏 · DriveDeck 2.3.2
 
 适用于小米背屏的多品牌车控应用。背屏仅显示专用车控界面，连接车主已登录绑定的官方 App 车控卡片以读取车况并提交控车操作。
 
@@ -66,7 +66,7 @@ releases/                  本地 APK 输出目录
   -PasswordFile 'D:\path\signing-password.txt'
 ```
 
-签名 APK 输出为 `releases/DriveDeck-2.3.1.apk`。应用卡包使用 Python 标准库即可重新打包；只有修改卡面图片时才需要先运行 `scripts/make_appcard_art.py`（Pillow）。
+签名 APK 输出为 `releases/DriveDeck-2.3.2.apk`。应用卡包使用 Python 标准库即可重新打包；只有修改卡面图片时才需要先运行 `scripts/make_appcard_art.py`（Pillow）。
 
 ```powershell
 python .\scripts\build_app_card.py
@@ -84,6 +84,8 @@ python .\scripts\build_app_card.py
 ## 当前验证状态
 
 2.2.7 已安装至小米 17 Pro Max。已验证 30 个品牌的选择目录及滚动时固定的返回栏、独立官方小组件选择页、清理大众安徽旧的预览绑定、空调启动和关闭时的图标进度与状态动效，以及后备箱官方安全确认条的取消操作。此前 2.2.6 大众安徽与众 07 实车测试期间，官方返回 409 km、92% 的车辆读数。
+
+2.3.2 在同一台小米 17 Pro Max 上实测了大众安徽车锁。分别在解锁和上锁前将官方 App 切回主屏，背屏均成功接回官方车辆页，收到对应回执并确认锁状态。测试结束后车辆恢复锁闭。背屏按钮图案放大，原有四个触控区域保留。
 
 2.3.1 已在小米 17 Pro Max 真机验证主屏、两页背屏按钮、车况同步和应用卡入口。移除驭屏背屏任务后，约 3 秒自动建立新任务并恢复 402 km、90% 的官方读数。14 个快捷项均与官方车辆页的快捷车控编辑目录核对，新增项的车辆执行结果仍需实车验证。
 

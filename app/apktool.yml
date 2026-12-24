@@ -1,5 +1,5 @@
 version: 2.11.1
-apkFileName: DriveDeck-2.3.1.apk
+apkFileName: DriveDeck-2.3.2.apk
 isFrameworkApk: false
 usesFramework:
   ids:
@@ -12,8 +12,8 @@ packageInfo:
   forcedPackageId: 127
   renameManifestPackage: null
 versionInfo:
-  versionCode: 129
-  versionName: 2.3.1
+  versionCode: 130
+  versionName: 2.3.2
 sharedLibrary: false
 sparseResources: false
 compactEntries: false

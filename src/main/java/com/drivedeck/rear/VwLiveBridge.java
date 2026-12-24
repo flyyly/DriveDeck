@@ -193,7 +193,9 @@ final class VwLiveBridge {
     private static JSONObject command(FrameLayout root,String operation,int display,String key)throws Exception{
         Object result=helper(root.getContext(),operation,Integer.toString(display),key);
         String value=output(result);int start=value.indexOf("OK:{");
-        return success(result)&&start>=0?new JSONObject(value.substring(start+3).trim()):null;
+        if(success(result)&&start>=0)return new JSONObject(value.substring(start+3).trim());
+        Log.w("DriveDeckVW","official vehicle helper did not return a result for "+operation);
+        return null;
     }
 
     private static void finishAction(FrameLayout root,String key,int display,JSONObject result){
@@ -209,7 +211,7 @@ final class VwLiveBridge {
         }
         actionInProgress=false;lastRead=0;
         Snapshot current=snapshot;
-        if(current!=null&&current.display==display&&result!=null&&"success".equals(status)){
+        if(current!=null&&result!=null&&isTarget(root)&&"success".equals(status)){
             try{
                 if(result.has("doorUnlocked"))current.data.put("doorUnlocked",result.getBoolean("doorUnlocked"));
                 if(result.has("active")&&"window".equals(key))current.data.put("windowOpen",result.getBoolean("active"));

@@ -12,6 +12,9 @@ import java.nio.charset.StandardCharsets;
 import android.os.HandlerThread;
 import android.view.accessibility.AccessibilityNodeInfo;
 import java.lang.reflect.Method;
+import java.lang.reflect.InvocationTargetException;
+import java.io.IOException;
+import java.util.concurrent.TimeUnit;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.LinkedHashMap;
@@ -29,6 +32,7 @@ public final class VwLiveCommand {
     }
 
     private static final String PACKAGE="com.dssomobile.oneApp";
+    private static final String LAUNCHER=PACKAGE+"/com.dssomobile.oneapp.app.app.MainActivity";
     private static final String SHORTCUT_PREFIX="CarControlSwitchComponent_";
     private static final String UNLOCK_PROMPT="远程解锁，是否同时启动车辆？";
     private static final Pattern BATTERY=Pattern.compile("(?:100|[0-9]{1,2})\\s*[%％]");
@@ -62,6 +66,7 @@ public final class VwLiveCommand {
 
     private static void worker(String[] args){
         UiAutomation automation=null;HandlerThread thread=new HandlerThread("deck-action");int status=1;
+        Session session=null;
         try{
             thread.start();Class<?> dump=Class.forName("com.drivedeck.rear.UiDump");
             Method connect=dump.getDeclaredMethod("connect",android.os.Looper.class);connect.setAccessible(true);
@@ -70,7 +75,7 @@ public final class VwLiveCommand {
             Class<?> snap=Class.forName("com.drivedeck.rear.DebugSnapshot");
             Method method=snap.getDeclaredMethod("root",UiAutomation.class,int.class,String.class);method.setAccessible(true);
             int display=Integer.parseInt(args[1]);
-            Session session=new Session(automation,method,display);
+            session=new Session(automation,method,display);
             JSONObject result;
             switch(args[0]){
                 case "vw-read": result=read(session,args.length>2&&"climate".equals(args[2]));break;
@@ -80,7 +85,13 @@ public final class VwLiveCommand {
                 default: throw new IllegalArgumentException("unsupported");
             }
             System.out.println("OK:"+result);status=0;
-        }catch(Throwable e){System.out.println("FAIL:not_available");}
+        }catch(Exception error){
+            if("vw-action".equals(args[0])){
+                boolean submitted=session!=null&&session.submitted;
+                System.out.println("OK:"+failure(submitted));
+                status=0;
+            }else System.out.println("FAIL:not_available");
+        }
         finally{
             if(automation!=null)try{UiAutomation.class.getMethod("disconnect").invoke(automation);}catch(Throwable ignored){}
             thread.quitSafely();System.out.flush();System.exit(status);
@@ -89,11 +100,59 @@ public final class VwLiveCommand {
 
     private static final class Session {
         final UiAutomation automation;final Method method;final int display;
+        boolean submitted;
         Session(UiAutomation automation,Method method,int display){this.automation=automation;this.method=method;this.display=display;}
         AccessibilityNodeInfo root()throws Exception{
-            return (AccessibilityNodeInfo)method.invoke(null,automation,display,PACKAGE);
+            try{
+                return (AccessibilityNodeInfo)method.invoke(null,automation,display,PACKAGE);
+            }catch(InvocationTargetException error){
+                if(error.getCause() instanceof IOException)return null;
+                throw error;
+            }
         }
-        boolean tap(AccessibilityNodeInfo target)throws Exception{
+
+        AccessibilityNodeInfo reconnect()throws Exception{
+            if(display<=1)return null;
+            Process launch=new ProcessBuilder("am","start","--display",Integer.toString(display),
+                    "-f","0x10000000","-a","android.intent.action.MAIN",
+                    "-c","android.intent.category.LAUNCHER","-n",LAUNCHER)
+                    .redirectErrorStream(true).start();
+            try{
+                if(!launch.waitFor(1600,TimeUnit.MILLISECONDS)){
+                    launch.destroy();
+                    return null;
+                }
+                if(launch.exitValue()!=0)return null;
+            }finally{
+                launch.getInputStream().close();
+            }
+            // Reparenting can expose a valid accessibility tree before Flutter finishes
+            // resizing the controls and the display is ready to dispatch touch.
+            Rect previous=new Rect();
+            long stableSince=0;
+            for(int i=0;i<24;i++){
+                AccessibilityNodeInfo root=vehicleRoot(this);
+                if(mainPage(root)){
+                    Rect bounds=new Rect();
+                    AccessibilityNodeInfo anchor=findShortcut(root,"lock");
+                    (anchor==null?root:anchor).getBoundsInScreen(bounds);
+                    long now=SystemClock.elapsedRealtime();
+                    if(bounds.equals(previous)&&stableSince>0&&now-stableSince>=650)return root;
+                    if(!bounds.equals(previous)||stableSince==0){
+                        previous.set(bounds);
+                        stableSince=now;
+                    }
+                }else stableSince=0;
+                SystemClock.sleep(120);
+            }
+            return null;
+        }
+
+        boolean tap(AccessibilityNodeInfo target)throws Exception{return tap(target,false);}
+
+        boolean submit(AccessibilityNodeInfo target)throws Exception{return tap(target,true);}
+
+        private boolean tap(AccessibilityNodeInfo target,boolean vehicleControl)throws Exception{
             if(display<=1||target==null||!target.isVisibleToUser()||!target.isClickable()||!PACKAGE.equals(String.valueOf(target.getPackageName())))return false;
             Rect bounds=new Rect();target.getBoundsInScreen(bounds);
             if(bounds.width()<24||bounds.height()<24)return false;
@@ -101,7 +160,9 @@ public final class VwLiveCommand {
             int x=bounds.centerX(),y=bounds.centerY();
             if("android.widget.CheckBox".equals(String.valueOf(target.getClassName()))){y=bounds.top+Math.min(bounds.height()/2,bounds.width()/2);}
             if(label(target).startsWith("充电中心")){x=bounds.left+bounds.width()/3;y=bounds.top+Math.min(45,bounds.height()/3);}
-            return new ProcessBuilder("input","-d",Integer.toString(display),"tap",Integer.toString(x),Integer.toString(y)).start().waitFor()==0;
+            Process input=new ProcessBuilder("input","-d",Integer.toString(display),"tap",Integer.toString(x),Integer.toString(y)).start();
+            if(vehicleControl)submitted=true;
+            return input.waitFor()==0;
         }
         void back()throws Exception{
             if(display>1)new ProcessBuilder("input","-d",Integer.toString(display),"keyevent","4").start().waitFor();
@@ -274,8 +335,15 @@ public final class VwLiveCommand {
         AccessibilityNodeInfo node=findDescription(root,title,true,0);
         return node!=null&&node.isEnabled()&&node.isClickable()?node:null;
     }
-    private static JSONObject result(String state,String message)throws Exception{
+    private static JSONObject result(String state,String message)throws org.json.JSONException{
         return new JSONObject().put("status",state).put("message",message);
+    }
+
+    private static String failure(boolean submitted){
+        try{
+            return submitted?result("submitted","已提交官方车控，等待车辆反馈").toString()
+                    :result("not_ready","官方车控后台尚未连接").toString();
+        }catch(org.json.JSONException impossible){throw new IllegalStateException(impossible);}
     }
 
     private static boolean withinControls(AccessibilityNodeInfo root,AccessibilityNodeInfo target){
@@ -333,6 +401,7 @@ public final class VwLiveCommand {
         if(session.display<=1)return result("not_ready","车控后台尚未连接");
         if(!CONTROL_LABELS.containsKey(key))return result("unavailable","官方 App 未提供此功能");
         AccessibilityNodeInfo root=vehicleRoot(session);
+        if(root==null)root=session.reconnect();
         if(!mainPage(root))return result("not_ready","官方车辆页尚未连接");
         AccessibilityNodeInfo target=locate(session,key);
         if(target==null&&("warm".equals(key)||"cool".equals(key)))return climateAction(session,key);
@@ -343,7 +412,9 @@ public final class VwLiveCommand {
         if(!mainPage(root)||!withinControls(root,target))return result("not_ready","官方快捷入口正在更新");
         boolean before=target.isChecked();
         String baseline=feedback(root,key,before);
-        if(!session.tap(target))return result("unavailable","官方车控控件当前无法操作");
+        if(!session.submit(target))
+            return session.submitted?result("submitted","车控已发出，等待官方回执")
+                    :result("unavailable","官方车控控件当前无法操作");
         return receipt(session,key,isToggle(key)?before:null,baseline,true);
     }
 
@@ -364,7 +435,9 @@ public final class VwLiveCommand {
             AccessibilityNodeInfo mode=findId(root,id,0);
             if(!climateModeButton(mode,key))continue;
             boolean before=mode.isChecked();
-            if(!session.tap(mode))return result("unavailable","官方空调模式当前无法操作");
+            if(!session.submit(mode))
+                return session.submitted?result("submitted","车控已发出，等待官方回执")
+                        :result("unavailable","官方空调模式当前无法操作");
             JSONObject response=receipt(session,key,before,feedback(root,key,before),false);
             if(!"authorization".equals(response.optString("status"))){
                 AccessibilityNodeInfo current=session.root();
@@ -411,7 +484,7 @@ public final class VwLiveCommand {
     private static JSONObject receipt(Session session,String key,Boolean before,String baseline,boolean allowSafety)throws Exception{
         boolean unlocking="lock".equals(key)&&Boolean.FALSE.equals(before);
         boolean unlockChoiceSent=false;
-        String failure="";
+        String failure="",confirmed="";
         long changedSince=0,failedSince=0;
         long deadline=SystemClock.elapsedRealtime()+5600;
         while(SystemClock.elapsedRealtime()<deadline){
@@ -458,12 +531,14 @@ public final class VwLiveCommand {
                 }
             }
             long now=SystemClock.elapsedRealtime();
+            if(changedSince>0&&now-changedSince>=350&&!confirmed.isEmpty()&&failure.isEmpty())
+                return result("success",confirmed).put("doorUnlocked",unlocking);
             if(failedSince>0&&changedSince==0&&now-failedSince>=650)return result("failed",failure);
         }
         if(!failure.isEmpty())return result("failed",failure);
         if(changedSince>0&&SystemClock.elapsedRealtime()-changedSince>=800)
             return result("success",unlocking?"已同步解锁状态":"已同步上锁状态").put("doorUnlocked",unlocking);
-        return result("submitted","已提交官方车控，等待车辆反馈");
+        return result("submitted",confirmed.isEmpty()?"已提交官方车控，等待车辆反馈":confirmed+"，等待车锁状态更新");
     }
 
     private static String feedback(AccessibilityNodeInfo root,String key,Boolean before){

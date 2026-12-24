@@ -214,7 +214,7 @@ public final class ControlPager extends FrameLayout {
             if(!iconKey.equals(nextIcon)){iconKey=nextIcon;setImageBitmap(icon(nextIcon));}
             if(tint!=color||getImageTintList()==null){tint=color;setImageTintList(ColorStateList.valueOf(tint));}
             active=nextActive;available=nextAvailable;
-            int pad=Math.round(ControlPager.this.getHeight()*.24f);
+            int pad=Math.round(ControlPager.this.getHeight()*.16f);
             if(pad<=0)pad=DriveDeckUi.dp(getContext(),6);
             if(getPaddingLeft()!=pad)setPadding(pad,pad,pad,pad);
             if(changed)stateChanged=SystemClock.uptimeMillis();
