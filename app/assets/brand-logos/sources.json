@@ -1,0 +1,122 @@
+{
+  "lynk": {
+    "asset": "https://cdn.jsdelivr.net/gh/filippofilip95/car-logos-dataset@v2.9.0/logos/optimized/lynk-and-co.png",
+    "source": "https://www.carlogos.org/car-logos/lynkco-logo-2150x400-show.png"
+  },
+  "galaxy": {
+    "asset": "https://cdn.jsdelivr.net/gh/filippofilip95/car-logos-dataset@v2.9.0/logos/optimized/galaxy.png",
+    "source": "https://www.carlogos.org/car-logos/galaxy-logo-2023.png"
+  },
+  "geely": {
+    "asset": "https://cdn.jsdelivr.net/gh/filippofilip95/car-logos-dataset@v2.9.0/logos/optimized/geely.png",
+    "source": "https://www.carlogos.org/car-logos/geely-logo-2023.png"
+  },
+  "zeekr": {
+    "asset": "https://cdn.jsdelivr.net/gh/filippofilip95/car-logos-dataset@v2.9.0/logos/optimized/zeekr.png",
+    "source": "https://www.carlogos.org/car-logos/zeekr-logo-2300x700-show.png"
+  },
+  "lixiang": {
+    "asset": "https://cdn.jsdelivr.net/gh/filippofilip95/car-logos-dataset@v2.9.0/logos/optimized/li-auto.png",
+    "source": "https://www.carlogos.org/car-logos/lixiang-logo-1050x300-show.png"
+  },
+  "deepal": {
+    "asset": "https://cdn.jsdelivr.net/gh/filippofilip95/car-logos-dataset@v2.9.0/logos/optimized/deepal.png",
+    "source": "https://www.carlogos.org/car-logos/deepal-logo-2022.png"
+  },
+  "changan": {
+    "asset": "https://cdn.jsdelivr.net/gh/filippofilip95/car-logos-dataset@v2.9.0/logos/optimized/changan.png",
+    "source": "https://www.carlogos.org/logo/Changan-logo-2010-2560x1440.png"
+  },
+  "gwm": {
+    "asset": "https://cdn.jsdelivr.net/gh/filippofilip95/car-logos-dataset@v2.9.0/logos/optimized/great-wall.png",
+    "source": "https://www.carlogos.org/logo/Great-Wall-logo-2007-2048x2048.png"
+  },
+  "nio": {
+    "asset": "https://cdn.jsdelivr.net/gh/filippofilip95/car-logos-dataset@v2.9.0/logos/optimized/nio.png",
+    "source": "https://www.carlogos.org/car-logos/nio-logo-1800x700-show.png"
+  },
+  "onvo": {
+    "asset": "https://cdn.jsdelivr.net/gh/filippofilip95/car-logos-dataset@v2.9.0/logos/optimized/onvo.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Onvo_logo.svg"
+  },
+  "leapmotor": {
+    "asset": "https://cdn.jsdelivr.net/gh/filippofilip95/car-logos-dataset@v2.9.0/logos/optimized/leapmotor.png",
+    "source": "https://www.carlogos.org/car-logos/leapmotor-logo-1000x650-show.png"
+  },
+  "voyah": {
+    "asset": "https://cdn.jsdelivr.net/gh/filippofilip95/car-logos-dataset@v2.9.0/logos/optimized/voyah.png",
+    "source": "https://www.carlogos.org/car-logos/voyah-logo-2020.png"
+  },
+  "byd": {
+    "asset": "https://cdn.jsdelivr.net/gh/filippofilip95/car-logos-dataset@v2.9.0/logos/optimized/byd.png",
+    "source": "https://www.carlogos.org/car-logos/byd-logo-2022.png"
+  },
+  "chery": {
+    "asset": "https://cdn.jsdelivr.net/gh/filippofilip95/car-logos-dataset@v2.9.0/logos/optimized/chery.png",
+    "source": "https://www.carlogos.org/logo/Chery-logo-2013-3840x2160.png"
+  },
+  "avatr": {
+    "asset": "https://cdn.jsdelivr.net/gh/filippofilip95/car-logos-dataset@v2.9.0/logos/optimized/avatr.png",
+    "source": "https://www.carlogos.org/car-logos/avatr-logo-2021.png"
+  },
+  "xpeng": {
+    "asset": "https://cdn.jsdelivr.net/gh/filippofilip95/car-logos-dataset@v2.9.0/logos/optimized/xpeng.png",
+    "source": "https://www.carlogos.org/car-logos/xpeng-logo-2021-2700x1100-show.png"
+  },
+  "mg": {
+    "asset": "https://cdn.jsdelivr.net/gh/filippofilip95/car-logos-dataset@v2.9.0/logos/optimized/mg.png",
+    "source": "https://www.carlogos.org/logo/MG-logo-red-2010-1920x1080.png"
+  },
+  "xiaomi": {
+    "asset": "https://cdn.jsdelivr.net/gh/filippofilip95/car-logos-dataset@v2.9.0/logos/optimized/xiaomi.png",
+    "source": "https://www.carlogos.org/car-logos/xiaomi-logo-2023.png"
+  },
+  "volvo": {
+    "asset": "https://cdn.jsdelivr.net/gh/filippofilip95/car-logos-dataset@v2.9.0/logos/optimized/volvo.png",
+    "source": "https://www.carlogos.org/car-logos/volvo-logo-2021.png"
+  },
+  "roewe": {
+    "asset": "https://cdn.jsdelivr.net/gh/filippofilip95/car-logos-dataset@v2.9.0/logos/optimized/roewe.png",
+    "source": "https://www.carlogos.org/logo/Roewe-logo-2006-1920x1080.png"
+  },
+  "zhiji": {
+    "asset": "https://cdn.jsdelivr.net/gh/filippofilip95/car-logos-dataset@v2.9.0/logos/optimized/im.png",
+    "source": "https://www.carlogos.org/car-logos/im-logo-2020.png"
+  },
+  "hongqi": {
+    "asset": "https://cdn.jsdelivr.net/gh/filippofilip95/car-logos-dataset@v2.9.0/logos/optimized/hongqi.png",
+    "source": "https://www.carlogos.org/car-logos/hongqi-logo-2018-800x600-show.png"
+  },
+  "icar": {
+    "asset": "https://cdn.jsdelivr.net/gh/filippofilip95/car-logos-dataset@v2.9.0/logos/optimized/icar.png",
+    "source": "https://www.carlogos.org/car-logos/icar-logo-2023.png"
+  },
+  "arcfox": {
+    "asset": "https://cdn.jsdelivr.net/gh/filippofilip95/car-logos-dataset@v2.9.0/logos/optimized/arcfox.png",
+    "source": "https://www.carlogos.org/car-logos/arcfox-logo-1250x220-show.png"
+  },
+  "aion": {
+    "asset": "https://cdn.jsdelivr.net/gh/filippofilip95/car-logos-dataset@v2.9.0/logos/optimized/aion.png",
+    "source": "https://www.carlogos.org/car-logos/aion-logo-2024.png"
+  },
+  "vwanhui": {
+    "asset": "https://cdn.jsdelivr.net/gh/filippofilip95/car-logos-dataset@v2.9.0/logos/optimized/volkswagen.png",
+    "source": "https://www.carlogos.org/logo/Volkswagen-logo-2019-1500x1500.png"
+  },
+  "qiyuan": {
+    "asset": "https://carbrandindex.com/carthumb/changan-qiyuan.png",
+    "source": "https://carbrandindex.com/zh/brands/changan-qiyuan"
+  },
+  "jiyue": {
+    "asset": "https://carbrandindex.com/carthumb/jiyue.png",
+    "source": "https://carbrandindex.com/zh/brands/jiyue"
+  },
+  "yipai": {
+    "asset": "https://www.yipai.com.cn/assets/imgs/clipboard.png",
+    "source": "https://www.yipai.com.cn/brand"
+  },
+  "firefly": {
+    "asset": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Firefly_%28Nio%29_logotype.svg/330px-Firefly_%28Nio%29_logotype.svg.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Firefly_(Nio)_logotype.svg"
+  }
+}

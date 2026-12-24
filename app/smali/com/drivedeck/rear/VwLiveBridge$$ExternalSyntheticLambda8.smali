@@ -3,7 +3,7 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Landroid/content/DialogInterface$OnClickListener;
+.implements Ljava/lang/Runnable;
 
 
 # instance fields
@@ -32,7 +32,7 @@
 
 
 # virtual methods
-.method public final onClick(Landroid/content/DialogInterface;I)V
+.method public final run()V
     .locals 3
 
     .line 0
@@ -42,7 +42,7 @@
 
     iget v2, p0, Lcom/drivedeck/rear/VwLiveBridge$$ExternalSyntheticLambda8;->f$2:I
 
-    invoke-static {v0, v1, v2, p1, p2}, Lcom/drivedeck/rear/VwLiveBridge;->lambda$finishAction$9(Landroid/widget/FrameLayout;Ljava/lang/String;ILandroid/content/DialogInterface;I)V
+    invoke-static {v0, v1, v2}, Lcom/drivedeck/rear/VwLiveBridge;->lambda$finishAction$9(Landroid/widget/FrameLayout;Ljava/lang/String;I)V
 
     return-void
 .end method

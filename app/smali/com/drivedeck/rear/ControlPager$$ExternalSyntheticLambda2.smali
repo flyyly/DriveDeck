@@ -3,19 +3,17 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Landroid/view/View$OnClickListener;
 
 
 # instance fields
 .field public final synthetic f$0:Lcom/drivedeck/rear/ControlPager;
 
-.field public final synthetic f$1:Z
-
-.field public final synthetic f$2:I
+.field public final synthetic f$1:Ljava/lang/Runnable;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/drivedeck/rear/ControlPager;ZI)V
+.method public synthetic constructor <init>(Lcom/drivedeck/rear/ControlPager;Ljava/lang/Runnable;)V
     .locals 0
 
     .line 0
@@ -23,26 +21,22 @@
 
     iput-object p1, p0, Lcom/drivedeck/rear/ControlPager$$ExternalSyntheticLambda2;->f$0:Lcom/drivedeck/rear/ControlPager;
 
-    iput-boolean p2, p0, Lcom/drivedeck/rear/ControlPager$$ExternalSyntheticLambda2;->f$1:Z
-
-    iput p3, p0, Lcom/drivedeck/rear/ControlPager$$ExternalSyntheticLambda2;->f$2:I
+    iput-object p2, p0, Lcom/drivedeck/rear/ControlPager$$ExternalSyntheticLambda2;->f$1:Ljava/lang/Runnable;
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final run()V
-    .locals 3
+.method public final onClick(Landroid/view/View;)V
+    .locals 2
 
     .line 0
     iget-object v0, p0, Lcom/drivedeck/rear/ControlPager$$ExternalSyntheticLambda2;->f$0:Lcom/drivedeck/rear/ControlPager;
 
-    iget-boolean v1, p0, Lcom/drivedeck/rear/ControlPager$$ExternalSyntheticLambda2;->f$1:Z
+    iget-object v1, p0, Lcom/drivedeck/rear/ControlPager$$ExternalSyntheticLambda2;->f$1:Ljava/lang/Runnable;
 
-    iget v2, p0, Lcom/drivedeck/rear/ControlPager$$ExternalSyntheticLambda2;->f$2:I
-
-    invoke-virtual {v0, v1, v2}, Lcom/drivedeck/rear/ControlPager;->lambda$settle$1$com-drivedeck-rear-ControlPager(ZI)V
+    invoke-virtual {v0, v1, p1}, Lcom/drivedeck/rear/ControlPager;->lambda$presentSafety$0$com-drivedeck-rear-ControlPager(Ljava/lang/Runnable;Landroid/view/View;)V
 
     return-void
 .end method

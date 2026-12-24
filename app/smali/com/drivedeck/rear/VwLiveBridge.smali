@@ -35,7 +35,7 @@
 .method static constructor <clinit>()V
     .locals 10
 
-    .line 24
+    .line 21
     new-instance v0, Landroid/os/Handler;
 
     invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
@@ -46,7 +46,7 @@
 
     sput-object v0, Lcom/drivedeck/rear/VwLiveBridge;->MAIN:Landroid/os/Handler;
 
-    .line 26
+    .line 23
     const-string v8, "air"
 
     const-string v9, "charge"
@@ -75,16 +75,182 @@
 .method private constructor <init>()V
     .locals 0
 
-    .line 34
+    .line 31
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
 .end method
 
+.method static active(Landroid/widget/FrameLayout;Ljava/lang/String;)Z
+    .locals 2
+
+    .line 108
+    invoke-static {p0}, Lcom/drivedeck/rear/VwLiveBridge;->data(Landroid/widget/FrameLayout;)Lorg/json/JSONObject;
+
+    move-result-object p0
+
+    const/4 v0, 0x0
+
+    if-nez p0, :cond_0
+
+    return v0
+
+    .line 109
+    :cond_0
+    invoke-virtual {p1}, Ljava/lang/String;->hashCode()I
+
+    move-result v1
+
+    sparse-switch v1, :sswitch_data_0
+
+    :cond_1
+    goto :goto_0
+
+    :sswitch_0
+    const-string v1, "trunk"
+
+    invoke-virtual {p1, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p1
+
+    if-eqz p1, :cond_1
+
+    const/4 p1, 0x4
+
+    goto :goto_1
+
+    :sswitch_1
+    const-string v1, "lock"
+
+    invoke-virtual {p1, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p1
+
+    if-eqz p1, :cond_1
+
+    const/4 p1, 0x1
+
+    goto :goto_1
+
+    :sswitch_2
+    const-string v1, "air"
+
+    invoke-virtual {p1, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p1
+
+    if-eqz p1, :cond_1
+
+    move p1, v0
+
+    goto :goto_1
+
+    :sswitch_3
+    const-string v1, "window"
+
+    invoke-virtual {p1, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p1
+
+    if-eqz p1, :cond_1
+
+    const/4 p1, 0x3
+
+    goto :goto_1
+
+    :sswitch_4
+    const-string v1, "unlock"
+
+    invoke-virtual {p1, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p1
+
+    if-eqz p1, :cond_1
+
+    const/4 p1, 0x2
+
+    goto :goto_1
+
+    :goto_0
+    const/4 p1, -0x1
+
+    :goto_1
+    packed-switch p1, :pswitch_data_0
+
+    .line 114
+    return v0
+
+    .line 113
+    :pswitch_0
+    const-string p1, "trunkOpen"
+
+    invoke-virtual {p0, p1}, Lorg/json/JSONObject;->optBoolean(Ljava/lang/String;)Z
+
+    move-result p0
+
+    return p0
+
+    .line 112
+    :pswitch_1
+    const-string p1, "windowOpen"
+
+    invoke-virtual {p0, p1}, Lorg/json/JSONObject;->optBoolean(Ljava/lang/String;)Z
+
+    move-result p0
+
+    return p0
+
+    .line 111
+    :pswitch_2
+    const-string p1, "doorUnlocked"
+
+    invoke-virtual {p0, p1}, Lorg/json/JSONObject;->optBoolean(Ljava/lang/String;)Z
+
+    move-result p0
+
+    return p0
+
+    .line 110
+    :pswitch_3
+    const-string p1, "climatePower"
+
+    invoke-virtual {p0, p1}, Lorg/json/JSONObject;->optString(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
+    const-string p1, "on"
+
+    invoke-virtual {p1, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p0
+
+    return p0
+
+    nop
+
+    :sswitch_data_0
+    .sparse-switch
+        -0x321820bc -> :sswitch_4
+        -0x2ef42410 -> :sswitch_3
+        0x1794a -> :sswitch_2
+        0x32c52b -> :sswitch_1
+        0x6983db4 -> :sswitch_0
+    .end sparse-switch
+
+    :pswitch_data_0
+    .packed-switch 0x0
+        :pswitch_3
+        :pswitch_2
+        :pswitch_2
+        :pswitch_1
+        :pswitch_0
+    .end packed-switch
+.end method
+
 .method static available(Landroid/widget/FrameLayout;Ljava/lang/String;)Z
     .locals 5
 
-    .line 73
+    .line 70
     sget-object v0, Lcom/drivedeck/rear/VwLiveBridge;->snapshot:Lcom/drivedeck/rear/VwLiveBridge$Snapshot;
 
     invoke-static {p0}, Lcom/drivedeck/rear/VwLiveBridge;->isTarget(Landroid/widget/FrameLayout;)Z
@@ -137,7 +303,7 @@
 .method static climate(Landroid/widget/FrameLayout;)Ljava/lang/String;
     .locals 1
 
-    .line 98
+    .line 95
     invoke-static {p0}, Lcom/drivedeck/rear/VwLiveBridge;->data(Landroid/widget/FrameLayout;)Lorg/json/JSONObject;
 
     move-result-object p0
@@ -162,14 +328,14 @@
 .method static climateMode(Ljava/lang/String;)Ljava/lang/String;
     .locals 2
 
-    .line 103
+    .line 100
     const-string v0, ""
 
     if-nez p0, :cond_0
 
     return-object v0
 
-    .line 104
+    .line 101
     :cond_0
     sget-object v1, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
 
@@ -177,7 +343,7 @@
 
     move-result-object p0
 
-    .line 105
+    .line 102
     const-string v1, "\u5236\u51b7\u4e2d"
 
     invoke-virtual {p0, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
@@ -220,7 +386,7 @@
 
     goto :goto_1
 
-    .line 106
+    .line 103
     :cond_1
     const-string v1, "\u5236\u70ed\u4e2d"
 
@@ -272,18 +438,18 @@
 
     goto :goto_0
 
-    .line 107
+    .line 104
     :cond_2
     return-object v0
 
-    .line 106
+    .line 103
     :cond_3
     :goto_0
     const-string p0, "heat"
 
     return-object p0
 
-    .line 105
+    .line 102
     :cond_4
     :goto_1
     const-string p0, "cool"
@@ -299,7 +465,7 @@
         }
     .end annotation
 
-    .line 165
+    .line 173
     invoke-virtual {p0}, Landroid/widget/FrameLayout;->getContext()Landroid/content/Context;
 
     move-result-object p0
@@ -316,7 +482,7 @@
 
     move-result-object p0
 
-    .line 166
+    .line 174
     invoke-static {p0}, Lcom/drivedeck/rear/VwLiveBridge;->output(Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object p1
@@ -327,7 +493,7 @@
 
     move-result p2
 
-    .line 167
+    .line 175
     invoke-static {p0}, Lcom/drivedeck/rear/VwLiveBridge;->success(Ljava/lang/Object;)Z
 
     move-result p0
@@ -362,7 +528,7 @@
 .method static confirm(Landroid/widget/FrameLayout;Ljava/lang/String;Ljava/lang/String;)V
     .locals 4
 
-    .line 111
+    .line 119
     invoke-static {p0, p1}, Lcom/drivedeck/rear/VwLiveBridge;->supports(Landroid/widget/FrameLayout;Ljava/lang/String;)Z
 
     move-result p2
@@ -375,7 +541,7 @@
 
     goto :goto_2
 
-    .line 115
+    .line 123
     :cond_0
     :try_start_0
     const-string p2, "panel"
@@ -384,7 +550,7 @@
 
     move-result-object p2
 
-    .line 116
+    .line 124
     const-string v0, "prefs"
 
     invoke-static {p2, v0}, Lcom/drivedeck/rear/DriveDeckUi;->field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
@@ -393,14 +559,14 @@
 
     check-cast v0, Landroid/content/SharedPreferences;
 
-    .line 117
+    .line 125
     const-string v1, "com.drivedeck.rear.PinPad"
 
     invoke-static {v1}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
 
     move-result-object v1
 
-    .line 118
+    .line 126
     const-string v2, "needed"
 
     const-class v3, Landroid/content/SharedPreferences;
@@ -417,7 +583,7 @@
 
     invoke-virtual {v1, v2}, Ljava/lang/reflect/Method;->setAccessible(Z)V
 
-    .line 119
+    .line 127
     filled-new-array {v0}, [Ljava/lang/Object;
 
     move-result-object v0
@@ -436,14 +602,14 @@
 
     if-eqz v0, :cond_1
 
-    .line 120
+    .line 128
     const-string v0, "pinPad"
 
     invoke-static {p2, v0}, Lcom/drivedeck/rear/DriveDeckUi;->field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
 
     move-result-object p2
 
-    .line 121
+    .line 129
     if-eqz p2, :cond_2
 
     const-string v0, "ask"
@@ -466,7 +632,7 @@
 
     goto :goto_0
 
-    .line 122
+    .line 130
     :cond_1
     invoke-static {p0, p1}, Lcom/drivedeck/rear/VwLiveBridge;->execute(Landroid/widget/FrameLayout;Ljava/lang/String;)V
     :try_end_0
@@ -476,7 +642,7 @@
     :goto_0
     nop
 
-    .line 123
+    .line 131
     goto :goto_1
 
     :catch_0
@@ -488,36 +654,38 @@
 
     invoke-static {p1, p2, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 124
+    .line 132
     :goto_1
     return-void
 
-    .line 112
+    .line 120
     :cond_3
     :goto_2
-    invoke-virtual {p0}, Landroid/widget/FrameLayout;->getContext()Landroid/content/Context;
+    sget-boolean p2, Lcom/drivedeck/rear/VwLiveBridge;->actionInProgress:Z
 
-    move-result-object p0
+    if-eqz p2, :cond_4
 
-    sget-boolean p1, Lcom/drivedeck/rear/VwLiveBridge;->actionInProgress:Z
-
-    if-eqz p1, :cond_4
-
-    const-string p1, "\u6b63\u5728\u6267\u884c\u8f66\u63a7\uff0c\u8bf7\u7a0d\u5019"
+    const-string p2, "busy"
 
     goto :goto_3
 
     :cond_4
-    const-string p1, "\u5b98\u65b9\u8f66\u63a7\u6682\u4e0d\u53ef\u7528"
+    const-string p2, "unavailable"
 
     :goto_3
-    const/4 p2, 0x0
+    sget-boolean v0, Lcom/drivedeck/rear/VwLiveBridge;->actionInProgress:Z
 
-    invoke-static {p0, p1, p2}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+    if-eqz v0, :cond_5
 
-    move-result-object p0
+    const-string v0, "\u6b63\u5728\u6267\u884c\u8f66\u63a7"
 
-    invoke-virtual {p0}, Landroid/widget/Toast;->show()V
+    goto :goto_4
+
+    :cond_5
+    const-string v0, "\u5b98\u65b9\u8f66\u63a7\u6682\u4e0d\u53ef\u7528"
+
+    :goto_4
+    invoke-static {p0, p1, p2, v0}, Lcom/drivedeck/rear/ControlPager;->feedback(Landroid/widget/FrameLayout;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     return-void
 .end method
@@ -525,7 +693,7 @@
 .method static data(Landroid/widget/FrameLayout;)Lorg/json/JSONObject;
     .locals 5
 
-    .line 72
+    .line 69
     sget-object v0, Lcom/drivedeck/rear/VwLiveBridge;->snapshot:Lcom/drivedeck/rear/VwLiveBridge$Snapshot;
 
     invoke-static {p0}, Lcom/drivedeck/rear/VwLiveBridge;->isTarget(Landroid/widget/FrameLayout;)Z
@@ -564,7 +732,7 @@
 .method private static display(Ljava/lang/Object;)I
     .locals 2
 
-    .line 41
+    .line 38
     const/4 v0, -0x1
 
     :try_start_0
@@ -612,9 +780,9 @@
 .end method
 
 .method private static execute(Landroid/widget/FrameLayout;Ljava/lang/String;)V
-    .locals 2
+    .locals 3
 
-    .line 127
+    .line 135
     invoke-static {p0, p1}, Lcom/drivedeck/rear/VwLiveBridge;->supports(Landroid/widget/FrameLayout;Ljava/lang/String;)Z
 
     move-result v0
@@ -627,16 +795,22 @@
 
     goto :goto_0
 
-    .line 128
+    .line 136
     :cond_0
     const/4 v0, 0x1
 
     sput-boolean v0, Lcom/drivedeck/rear/VwLiveBridge;->actionInProgress:Z
 
-    .line 129
+    const-string v1, "pending"
+
+    const-string v2, "\u6b63\u5728\u6267\u884c\u8f66\u63a7"
+
+    invoke-static {p0, p1, v1, v2}, Lcom/drivedeck/rear/ControlPager;->feedback(Landroid/widget/FrameLayout;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+
+    .line 137
     sget-object v1, Lcom/drivedeck/rear/VwLiveBridge;->snapshot:Lcom/drivedeck/rear/VwLiveBridge$Snapshot;
 
-    .line 130
+    .line 138
     if-eqz v1, :cond_1
 
     iget v1, v1, Lcom/drivedeck/rear/VwLiveBridge$Snapshot;->display:I
@@ -647,14 +821,14 @@
 
     return-void
 
-    .line 131
+    .line 139
     :cond_1
     invoke-static {p0, p1, v0}, Lcom/drivedeck/rear/VwLiveBridge;->executeOnce(Landroid/widget/FrameLayout;Ljava/lang/String;Z)V
 
-    .line 132
+    .line 140
     return-void
 
-    .line 127
+    .line 135
     :cond_2
     :goto_0
     return-void
@@ -663,7 +837,7 @@
 .method private static executeOnce(Landroid/widget/FrameLayout;Ljava/lang/String;Z)V
     .locals 2
 
-    .line 145
+    .line 153
     new-instance v0, Ljava/lang/Thread;
 
     new-instance v1, Lcom/drivedeck/rear/VwLiveBridge$$ExternalSyntheticLambda7;
@@ -674,17 +848,17 @@
 
     invoke-direct {v0, v1, p0}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;Ljava/lang/String;)V
 
-    .line 161
+    .line 169
     invoke-virtual {v0}, Ljava/lang/Thread;->start()V
 
-    .line 162
+    .line 170
     return-void
 .end method
 
 .method private static finishAction(Landroid/widget/FrameLayout;Ljava/lang/String;ILorg/json/JSONObject;)V
     .locals 3
 
-    .line 171
+    .line 179
     if-nez p3, :cond_0
 
     const-string v0, "unavailable"
@@ -698,7 +872,7 @@
 
     move-result-object v0
 
-    .line 172
+    .line 180
     :goto_0
     if-nez p3, :cond_1
 
@@ -715,7 +889,7 @@
 
     move-result-object p3
 
-    .line 173
+    .line 181
     :goto_1
     new-instance v1, Ljava/lang/StringBuilder;
 
@@ -759,163 +933,56 @@
 
     invoke-static {v2, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 174
+    .line 182
     const-string v1, "confirm"
 
     invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    move-result v0
+    move-result v1
 
-    if-eqz v0, :cond_3
+    const/4 v2, 0x0
 
-    invoke-virtual {p0}, Landroid/widget/FrameLayout;->isAttachedToWindow()Z
+    if-eqz v1, :cond_3
 
-    move-result v0
+    const-string v1, "trunk"
 
-    if-eqz v0, :cond_3
+    invoke-virtual {v1, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    const-string v0, "trunk"
+    move-result v1
 
-    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    if-eqz v1, :cond_3
 
-    move-result v0
+    .line 183
+    new-instance v0, Lcom/drivedeck/rear/VwLiveBridge$$ExternalSyntheticLambda8;
 
-    if-eqz v0, :cond_3
-
-    .line 176
-    invoke-virtual {p0}, Landroid/widget/FrameLayout;->getContext()Landroid/content/Context;
-
-    move-result-object v0
-
-    check-cast v0, Landroid/app/Activity;
-
-    .line 177
-    new-instance v1, Landroid/app/AlertDialog$Builder;
-
-    invoke-direct {v1, v0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
-
-    const-string v2, "\u540e\u5907\u7bb1"
-
-    invoke-virtual {v1, v2}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
-
-    move-result-object v1
-
-    invoke-virtual {v1, p3}, Landroid/app/AlertDialog$Builder;->setMessage(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
-
-    move-result-object p3
-
-    new-instance v1, Lcom/drivedeck/rear/VwLiveBridge$$ExternalSyntheticLambda8;
-
-    invoke-direct {v1, p0, p1, p2}, Lcom/drivedeck/rear/VwLiveBridge$$ExternalSyntheticLambda8;-><init>(Landroid/widget/FrameLayout;Ljava/lang/String;I)V
-
-    .line 178
-    const-string v2, "\u786e\u8ba4"
-
-    invoke-virtual {p3, v2, v1}, Landroid/app/AlertDialog$Builder;->setPositiveButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
-
-    move-result-object p3
+    invoke-direct {v0, p0, p1, p2}, Lcom/drivedeck/rear/VwLiveBridge$$ExternalSyntheticLambda8;-><init>(Landroid/widget/FrameLayout;Ljava/lang/String;I)V
 
     new-instance v1, Lcom/drivedeck/rear/VwLiveBridge$$ExternalSyntheticLambda9;
 
     invoke-direct {v1, p0, p1, p2}, Lcom/drivedeck/rear/VwLiveBridge$$ExternalSyntheticLambda9;-><init>(Landroid/widget/FrameLayout;Ljava/lang/String;I)V
 
-    .line 179
-    const-string v2, "\u53d6\u6d88"
+    invoke-static {p0, p1, p3, v0, v1}, Lcom/drivedeck/rear/ControlPager;->showSafety(Landroid/widget/FrameLayout;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;Ljava/lang/Runnable;)Z
 
-    invoke-virtual {p3, v2, v1}, Landroid/app/AlertDialog$Builder;->setNegativeButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
-
-    move-result-object p3
-
-    invoke-virtual {p3}, Landroid/app/AlertDialog$Builder;->create()Landroid/app/AlertDialog;
-
-    move-result-object p3
-
-    .line 180
-    new-instance v1, Lcom/drivedeck/rear/VwLiveBridge$$ExternalSyntheticLambda10;
-
-    invoke-direct {v1, p0, p1, p2}, Lcom/drivedeck/rear/VwLiveBridge$$ExternalSyntheticLambda10;-><init>(Landroid/widget/FrameLayout;Ljava/lang/String;I)V
-
-    invoke-virtual {p3, v1}, Landroid/app/AlertDialog;->setOnCancelListener(Landroid/content/DialogInterface$OnCancelListener;)V
-
-    .line 181
-    invoke-virtual {p3}, Landroid/app/AlertDialog;->show()V
-
-    .line 182
-    new-instance p0, Landroid/graphics/drawable/GradientDrawable;
-
-    invoke-direct {p0}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
-
-    .line 183
-    const p1, -0xebdbd6
-
-    invoke-virtual {p0, p1}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
-
-    const/high16 p1, 0x41a00000    # 20.0f
-
-    invoke-static {v0, p1}, Lcom/drivedeck/rear/DriveDeckUi;->dp(Landroid/content/Context;F)I
-
-    move-result p1
-
-    int-to-float p1, p1
-
-    invoke-virtual {p0, p1}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
-
-    const/4 p1, 0x1
-
-    const p2, -0xcaaca8
-
-    invoke-virtual {p0, p1, p2}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
-
-    .line 184
-    invoke-virtual {p3}, Landroid/app/AlertDialog;->getWindow()Landroid/view/Window;
-
-    move-result-object p1
-
-    if-eqz p1, :cond_2
-
-    invoke-virtual {p3}, Landroid/app/AlertDialog;->getWindow()Landroid/view/Window;
-
-    move-result-object p1
-
-    invoke-virtual {p1, p0}, Landroid/view/Window;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
-
-    .line 185
-    :cond_2
-    const/4 p0, -0x1
-
-    invoke-virtual {p3, p0}, Landroid/app/AlertDialog;->getButton(I)Landroid/widget/Button;
-
-    move-result-object p0
-
-    const p1, -0x971e3b
-
-    invoke-virtual {p0, p1}, Landroid/widget/Button;->setTextColor(I)V
+    move-result p3
 
     .line 186
-    const/4 p0, -0x2
+    if-nez p3, :cond_2
 
-    invoke-virtual {p3, p0}, Landroid/app/AlertDialog;->getButton(I)Landroid/widget/Button;
-
-    move-result-object p0
-
-    const p1, -0x50383f
-
-    invoke-virtual {p0, p1}, Landroid/widget/Button;->setTextColor(I)V
+    invoke-static {p0, p1, p2, v2}, Lcom/drivedeck/rear/VwLiveBridge;->resolveSafety(Landroid/widget/FrameLayout;Ljava/lang/String;IZ)V
 
     .line 187
+    :cond_2
     return-void
 
     .line 189
     :cond_3
-    const/4 p1, 0x0
+    sput-boolean v2, Lcom/drivedeck/rear/VwLiveBridge;->actionInProgress:Z
 
-    sput-boolean p1, Lcom/drivedeck/rear/VwLiveBridge;->actionInProgress:Z
+    const-wide/16 v1, 0x0
 
-    const-wide/16 v0, 0x0
+    sput-wide v1, Lcom/drivedeck/rear/VwLiveBridge;->lastClimateRead:J
 
-    sput-wide v0, Lcom/drivedeck/rear/VwLiveBridge;->lastClimateRead:J
-
-    sput-wide v0, Lcom/drivedeck/rear/VwLiveBridge;->lastRead:J
+    sput-wide v1, Lcom/drivedeck/rear/VwLiveBridge;->lastRead:J
 
     .line 190
     invoke-virtual {p0}, Landroid/widget/FrameLayout;->isAttachedToWindow()Z
@@ -925,15 +992,7 @@
     if-eqz p2, :cond_4
 
     .line 191
-    invoke-virtual {p0}, Landroid/widget/FrameLayout;->getContext()Landroid/content/Context;
-
-    move-result-object p2
-
-    invoke-static {p2, p3, p1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
-
-    move-result-object p1
-
-    invoke-virtual {p1}, Landroid/widget/Toast;->show()V
+    invoke-static {p0, p1, v0, p3}, Lcom/drivedeck/rear/ControlPager;->feedback(Landroid/widget/FrameLayout;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 192
     invoke-static {p0}, Lcom/drivedeck/rear/VwLiveBridge;->poll(Landroid/widget/FrameLayout;)V
@@ -951,7 +1010,7 @@
         }
     .end annotation
 
-    .line 36
+    .line 33
     const-string v0, "com.drivedeck.rear.Shizuku"
 
     invoke-static {v0}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
@@ -996,7 +1055,7 @@
 .method private static isTarget(Landroid/widget/FrameLayout;)Z
     .locals 5
 
-    .line 40
+    .line 37
     const/4 v0, 0x0
 
     :try_start_0
@@ -1035,7 +1094,7 @@
 .method static synthetic lambda$confirm$4(Landroid/widget/FrameLayout;Ljava/lang/String;)V
     .locals 0
 
-    .line 121
+    .line 129
     invoke-static {p0, p1}, Lcom/drivedeck/rear/VwLiveBridge;->execute(Landroid/widget/FrameLayout;Ljava/lang/String;)V
 
     return-void
@@ -1044,7 +1103,7 @@
 .method static synthetic lambda$executeOnce$7(ZLandroid/widget/FrameLayout;ILorg/json/JSONObject;Ljava/lang/String;)V
     .locals 1
 
-    .line 156
+    .line 164
     if-eqz p0, :cond_1
 
     invoke-virtual {p1}, Landroid/widget/FrameLayout;->isAttachedToWindow()Z
@@ -1073,27 +1132,27 @@
 
     if-eqz p0, :cond_1
 
-    .line 157
+    .line 165
     :cond_0
     invoke-static {p1, p4}, Lcom/drivedeck/rear/VwLiveBridge;->prepareAction(Landroid/widget/FrameLayout;Ljava/lang/String;)V
 
     return-void
 
-    .line 159
+    .line 167
     :cond_1
     invoke-static {p1, p4, p2, p3}, Lcom/drivedeck/rear/VwLiveBridge;->finishAction(Landroid/widget/FrameLayout;Ljava/lang/String;ILorg/json/JSONObject;)V
 
-    .line 160
+    .line 168
     return-void
 .end method
 
 .method static synthetic lambda$executeOnce$8(Landroid/widget/FrameLayout;Ljava/lang/String;Z)V
     .locals 11
 
-    .line 146
+    .line 154
     nop
 
-    .line 149
+    .line 157
     const/4 v0, 0x0
 
     :goto_0
@@ -1118,7 +1177,7 @@
 
     goto :goto_0
 
-    .line 150
+    .line 158
     :cond_0
     const-string v0, "panel"
 
@@ -1130,7 +1189,7 @@
 
     move-result v2
 
-    .line 151
+    .line 159
     sget-boolean v0, Lcom/drivedeck/rear/VwLiveBridge;->busy:Z
 
     if-nez v0, :cond_1
@@ -1149,7 +1208,7 @@
 
     move-object v1, v0
 
-    .line 152
+    .line 160
     :cond_1
     goto :goto_1
 
@@ -1167,10 +1226,10 @@
 
     move v8, v2
 
-    .line 153
+    .line 161
     nop
 
-    .line 154
+    .line 162
     sget-object v0, Lcom/drivedeck/rear/VwLiveBridge;->MAIN:Landroid/os/Handler;
 
     new-instance v5, Lcom/drivedeck/rear/VwLiveBridge$$ExternalSyntheticLambda3;
@@ -1185,39 +1244,28 @@
 
     invoke-virtual {v0, v5}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 161
+    .line 169
     return-void
 .end method
 
-.method static synthetic lambda$finishAction$10(Landroid/widget/FrameLayout;Ljava/lang/String;ILandroid/content/DialogInterface;I)V
-    .locals 0
+.method static synthetic lambda$finishAction$10(Landroid/widget/FrameLayout;Ljava/lang/String;I)V
+    .locals 1
 
-    .line 179
-    const/4 p3, 0x0
+    .line 185
+    const/4 v0, 0x0
 
-    invoke-static {p0, p1, p2, p3}, Lcom/drivedeck/rear/VwLiveBridge;->resolveSafety(Landroid/widget/FrameLayout;Ljava/lang/String;IZ)V
-
-    return-void
-.end method
-
-.method static synthetic lambda$finishAction$11(Landroid/widget/FrameLayout;Ljava/lang/String;ILandroid/content/DialogInterface;)V
-    .locals 0
-
-    .line 180
-    const/4 p3, 0x0
-
-    invoke-static {p0, p1, p2, p3}, Lcom/drivedeck/rear/VwLiveBridge;->resolveSafety(Landroid/widget/FrameLayout;Ljava/lang/String;IZ)V
+    invoke-static {p0, p1, p2, v0}, Lcom/drivedeck/rear/VwLiveBridge;->resolveSafety(Landroid/widget/FrameLayout;Ljava/lang/String;IZ)V
 
     return-void
 .end method
 
-.method static synthetic lambda$finishAction$9(Landroid/widget/FrameLayout;Ljava/lang/String;ILandroid/content/DialogInterface;I)V
-    .locals 0
+.method static synthetic lambda$finishAction$9(Landroid/widget/FrameLayout;Ljava/lang/String;I)V
+    .locals 1
 
-    .line 178
-    const/4 p3, 0x1
+    .line 184
+    const/4 v0, 0x1
 
-    invoke-static {p0, p1, p2, p3}, Lcom/drivedeck/rear/VwLiveBridge;->resolveSafety(Landroid/widget/FrameLayout;Ljava/lang/String;IZ)V
+    invoke-static {p0, p1, p2, v0}, Lcom/drivedeck/rear/VwLiveBridge;->resolveSafety(Landroid/widget/FrameLayout;Ljava/lang/String;IZ)V
 
     return-void
 .end method
@@ -1225,7 +1273,7 @@
 .method static synthetic lambda$poll$0(Landroid/widget/FrameLayout;)V
     .locals 1
 
-    .line 93
+    .line 90
     invoke-virtual {p0}, Landroid/widget/FrameLayout;->isAttachedToWindow()Z
 
     move-result v0
@@ -1241,7 +1289,7 @@
 .method static synthetic lambda$poll$1(Landroid/widget/FrameLayout;Ljava/lang/Boolean;)V
     .locals 3
 
-    .line 93
+    .line 90
     invoke-virtual {p1}, Ljava/lang/Boolean;->booleanValue()Z
 
     move-result p1
@@ -1254,9 +1302,9 @@
 
     sget-object p1, Lcom/drivedeck/rear/VwLiveBridge;->MAIN:Landroid/os/Handler;
 
-    new-instance v0, Lcom/drivedeck/rear/VwLiveBridge$$ExternalSyntheticLambda13;
+    new-instance v0, Lcom/drivedeck/rear/VwLiveBridge$$ExternalSyntheticLambda12;
 
-    invoke-direct {v0, p0}, Lcom/drivedeck/rear/VwLiveBridge$$ExternalSyntheticLambda13;-><init>(Landroid/widget/FrameLayout;)V
+    invoke-direct {v0, p0}, Lcom/drivedeck/rear/VwLiveBridge$$ExternalSyntheticLambda12;-><init>(Landroid/widget/FrameLayout;)V
 
     const-wide/16 v1, 0x5dc
 
@@ -1269,7 +1317,7 @@
 .method static synthetic lambda$poll$2(Landroid/widget/FrameLayout;Lcom/drivedeck/rear/VwLiveBridge$Snapshot;)V
     .locals 5
 
-    .line 91
+    .line 88
     const/4 v0, 0x0
 
     sput-boolean v0, Lcom/drivedeck/rear/VwLiveBridge;->busy:Z
@@ -1288,7 +1336,7 @@
 
     goto :goto_1
 
-    .line 92
+    .line 89
     :cond_0
     const-string v0, "DriveDeckVW"
 
@@ -1332,7 +1380,7 @@
 
     goto :goto_0
 
-    .line 93
+    .line 90
     :cond_1
     invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
 
@@ -1379,9 +1427,9 @@
 
     const-string v3, "com.dssomobile.oneApp"
 
-    new-instance v4, Lcom/drivedeck/rear/VwLiveBridge$$ExternalSyntheticLambda11;
+    new-instance v4, Lcom/drivedeck/rear/VwLiveBridge$$ExternalSyntheticLambda10;
 
-    invoke-direct {v4, p0}, Lcom/drivedeck/rear/VwLiveBridge$$ExternalSyntheticLambda11;-><init>(Landroid/widget/FrameLayout;)V
+    invoke-direct {v4, p0}, Lcom/drivedeck/rear/VwLiveBridge$$ExternalSyntheticLambda10;-><init>(Landroid/widget/FrameLayout;)V
 
     filled-new-array {v3, v4}, [Ljava/lang/Object;
 
@@ -1400,12 +1448,12 @@
 
     invoke-static {v0, p1, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 94
+    .line 91
     :cond_2
     :goto_0
     return-void
 
-    .line 91
+    .line 88
     :cond_3
     :goto_1
     return-void
@@ -1414,10 +1462,10 @@
 .method static synthetic lambda$poll$3(Landroid/widget/FrameLayout;)V
     .locals 4
 
-    .line 87
+    .line 84
     nop
 
-    .line 88
+    .line 85
     const/4 v0, 0x0
 
     :try_start_0
@@ -1464,12 +1512,12 @@
 
     invoke-static {v2, v3, v1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 89
+    .line 86
     :cond_0
     :goto_0
     nop
 
-    .line 90
+    .line 87
     sget-object v1, Lcom/drivedeck/rear/VwLiveBridge;->MAIN:Landroid/os/Handler;
 
     new-instance v2, Lcom/drivedeck/rear/VwLiveBridge$$ExternalSyntheticLambda5;
@@ -1478,14 +1526,14 @@
 
     invoke-virtual {v1, v2}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 95
+    .line 92
     return-void
 .end method
 
 .method static synthetic lambda$prepareAction$5(Landroid/widget/FrameLayout;Ljava/lang/String;)V
     .locals 1
 
-    .line 138
+    .line 146
     const/4 v0, 0x0
 
     invoke-static {p0, p1, v0}, Lcom/drivedeck/rear/VwLiveBridge;->executeOnce(Landroid/widget/FrameLayout;Ljava/lang/String;Z)V
@@ -1496,7 +1544,7 @@
 .method static synthetic lambda$prepareAction$6(Landroid/widget/FrameLayout;Ljava/lang/String;Ljava/lang/Boolean;)V
     .locals 1
 
-    .line 138
+    .line 146
     invoke-virtual {p2}, Ljava/lang/Boolean;->booleanValue()Z
 
     move-result p2
@@ -1521,7 +1569,7 @@
 
     goto :goto_0
 
-    .line 139
+    .line 147
     :cond_0
     const/4 p2, -0x1
 
@@ -1529,27 +1577,27 @@
 
     invoke-static {p0, p1, p2, v0}, Lcom/drivedeck/rear/VwLiveBridge;->finishAction(Landroid/widget/FrameLayout;Ljava/lang/String;ILorg/json/JSONObject;)V
 
-    .line 140
+    .line 148
     :goto_0
     return-void
 .end method
 
-.method static synthetic lambda$resolveSafety$12(Landroid/widget/FrameLayout;Ljava/lang/String;ILorg/json/JSONObject;)V
+.method static synthetic lambda$resolveSafety$11(Landroid/widget/FrameLayout;Ljava/lang/String;ILorg/json/JSONObject;)V
     .locals 0
 
-    .line 201
+    .line 202
     invoke-static {p0, p1, p2, p3}, Lcom/drivedeck/rear/VwLiveBridge;->finishAction(Landroid/widget/FrameLayout;Ljava/lang/String;ILorg/json/JSONObject;)V
 
     return-void
 .end method
 
-.method static synthetic lambda$resolveSafety$13(Landroid/widget/FrameLayout;ZILjava/lang/String;)V
+.method static synthetic lambda$resolveSafety$12(Landroid/widget/FrameLayout;ZILjava/lang/String;)V
     .locals 2
 
-    .line 198
+    .line 199
     nop
 
-    .line 199
+    .line 200
     if-eqz p1, :cond_0
 
     :try_start_0
@@ -1567,7 +1615,7 @@
     :try_end_0
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
 
-    .line 200
+    .line 201
     goto :goto_1
 
     :catch_0
@@ -1581,17 +1629,17 @@
 
     const/4 p1, 0x0
 
-    .line 201
+    .line 202
     :goto_1
     sget-object v0, Lcom/drivedeck/rear/VwLiveBridge;->MAIN:Landroid/os/Handler;
 
-    new-instance v1, Lcom/drivedeck/rear/VwLiveBridge$$ExternalSyntheticLambda0;
+    new-instance v1, Lcom/drivedeck/rear/VwLiveBridge$$ExternalSyntheticLambda1;
 
-    invoke-direct {v1, p0, p3, p2, p1}, Lcom/drivedeck/rear/VwLiveBridge$$ExternalSyntheticLambda0;-><init>(Landroid/widget/FrameLayout;Ljava/lang/String;ILorg/json/JSONObject;)V
+    invoke-direct {v1, p0, p3, p2, p1}, Lcom/drivedeck/rear/VwLiveBridge$$ExternalSyntheticLambda1;-><init>(Landroid/widget/FrameLayout;Ljava/lang/String;ILorg/json/JSONObject;)V
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 202
+    .line 203
     return-void
 .end method
 
@@ -1603,7 +1651,7 @@
         }
     .end annotation
 
-    .line 38
+    .line 35
     const-string v0, "out"
 
     invoke-static {p0, v0}, Lcom/drivedeck/rear/DriveDeckUi;->field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
@@ -1618,7 +1666,7 @@
 .method static poll(Landroid/widget/FrameLayout;)V
     .locals 4
 
-    .line 84
+    .line 81
     invoke-static {p0}, Lcom/drivedeck/rear/VwLiveBridge;->isTarget(Landroid/widget/FrameLayout;)Z
 
     move-result v0
@@ -1649,7 +1697,7 @@
 
     goto :goto_0
 
-    .line 85
+    .line 82
     :cond_0
     invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
 
@@ -1661,24 +1709,24 @@
 
     sput-boolean v0, Lcom/drivedeck/rear/VwLiveBridge;->busy:Z
 
-    .line 86
+    .line 83
     new-instance v0, Ljava/lang/Thread;
 
-    new-instance v1, Lcom/drivedeck/rear/VwLiveBridge$$ExternalSyntheticLambda12;
+    new-instance v1, Lcom/drivedeck/rear/VwLiveBridge$$ExternalSyntheticLambda11;
 
-    invoke-direct {v1, p0}, Lcom/drivedeck/rear/VwLiveBridge$$ExternalSyntheticLambda12;-><init>(Landroid/widget/FrameLayout;)V
+    invoke-direct {v1, p0}, Lcom/drivedeck/rear/VwLiveBridge$$ExternalSyntheticLambda11;-><init>(Landroid/widget/FrameLayout;)V
 
     const-string p0, "deck-car-read"
 
     invoke-direct {v0, v1, p0}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;Ljava/lang/String;)V
 
-    .line 95
+    .line 92
     invoke-virtual {v0}, Ljava/lang/Thread;->start()V
 
-    .line 96
+    .line 93
     return-void
 
-    .line 84
+    .line 81
     :cond_1
     :goto_0
     return-void
@@ -1687,7 +1735,7 @@
 .method private static prepareAction(Landroid/widget/FrameLayout;Ljava/lang/String;)V
     .locals 5
 
-    .line 136
+    .line 144
     :try_start_0
     const-string v0, "panel"
 
@@ -1701,7 +1749,7 @@
 
     move-result-object v0
 
-    .line 137
+    .line 145
     const-string v1, "wake"
 
     const-class v2, Ljava/lang/String;
@@ -1714,9 +1762,9 @@
 
     const-string v3, "com.dssomobile.oneApp"
 
-    new-instance v4, Lcom/drivedeck/rear/VwLiveBridge$$ExternalSyntheticLambda1;
+    new-instance v4, Lcom/drivedeck/rear/VwLiveBridge$$ExternalSyntheticLambda0;
 
-    invoke-direct {v4, p0, p1}, Lcom/drivedeck/rear/VwLiveBridge$$ExternalSyntheticLambda1;-><init>(Landroid/widget/FrameLayout;Ljava/lang/String;)V
+    invoke-direct {v4, p0, p1}, Lcom/drivedeck/rear/VwLiveBridge$$ExternalSyntheticLambda0;-><init>(Landroid/widget/FrameLayout;Ljava/lang/String;)V
 
     filled-new-array {v3, v4}, [Ljava/lang/Object;
 
@@ -1726,7 +1774,7 @@
     :try_end_0
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
 
-    .line 141
+    .line 149
     goto :goto_0
 
     :catch_0
@@ -1744,7 +1792,7 @@
 
     invoke-static {p0, p1, v0, v1}, Lcom/drivedeck/rear/VwLiveBridge;->finishAction(Landroid/widget/FrameLayout;Ljava/lang/String;ILorg/json/JSONObject;)V
 
-    .line 142
+    .line 150
     :goto_0
     return-void
 .end method
@@ -1757,7 +1805,7 @@
         }
     .end annotation
 
-    .line 43
+    .line 40
     move-object/from16 v0, p0
 
     move/from16 v1, p1
@@ -1768,7 +1816,7 @@
 
     return-object v2
 
-    .line 44
+    .line 41
     :cond_0
     const-wide/16 v3, 0x3a98
 
@@ -1795,7 +1843,7 @@
     :cond_1
     const/4 v7, 0x0
 
-    .line 45
+    .line 42
     :goto_0
     const-string v8, "vw-read"
 
@@ -1873,7 +1921,7 @@
 
     return-object v2
 
-    .line 46
+    .line 43
     :cond_3
     invoke-static {v0}, Lcom/drivedeck/rear/VwLiveBridge;->output(Ljava/lang/Object;)Ljava/lang/String;
 
@@ -1889,7 +1937,7 @@
 
     return-object v2
 
-    .line 47
+    .line 44
     :cond_4
     new-instance v10, Lorg/json/JSONObject;
 
@@ -1905,7 +1953,7 @@
 
     invoke-direct {v10, v0}, Lorg/json/JSONObject;-><init>(Ljava/lang/String;)V
 
-    .line 48
+    .line 45
     const-string v0, "range"
 
     invoke-virtual {v10, v0}, Lorg/json/JSONObject;->optString(Ljava/lang/String;)Ljava/lang/String;
@@ -1926,7 +1974,7 @@
 
     move-result-object v14
 
-    .line 49
+    .line 46
     new-instance v15, Ljava/util/HashMap;
 
     invoke-direct {v15}, Ljava/util/HashMap;-><init>()V
@@ -1979,7 +2027,7 @@
     :cond_5
     move-wide/from16 v19, v3
 
-    .line 50
+    .line 47
     invoke-virtual {v8}, Ljava/lang/String;->isEmpty()Z
 
     move-result v2
@@ -1994,7 +2042,7 @@
 
     return-object v16
 
-    .line 51
+    .line 48
     :cond_6
     new-instance v2, Lorg/json/JSONArray;
 
@@ -2032,7 +2080,7 @@
 
     invoke-virtual {v2, v3}, Lorg/json/JSONArray;->put(Ljava/lang/Object;)Lorg/json/JSONArray;
 
-    .line 52
+    .line 49
     :cond_7
     invoke-virtual {v10, v9}, Lorg/json/JSONObject;->optString(Ljava/lang/String;)Ljava/lang/String;
 
@@ -2044,10 +2092,10 @@
 
     move-result-object v5
 
-    .line 53
+    .line 50
     sget-object v13, Lcom/drivedeck/rear/VwLiveBridge;->snapshot:Lcom/drivedeck/rear/VwLiveBridge$Snapshot;
 
-    .line 54
+    .line 51
     if-eqz v13, :cond_8
 
     iget v14, v13, Lcom/drivedeck/rear/VwLiveBridge$Snapshot;->display:I
@@ -2061,7 +2109,7 @@
     :cond_8
     const/4 v14, 0x0
 
-    .line 55
+    .line 52
     :goto_3
     const-string v6, "targetTemp"
 
@@ -2083,7 +2131,7 @@
 
     move-result-wide v24
 
-    .line 56
+    .line 53
     if-eqz v18, :cond_9
 
     invoke-virtual {v10, v6}, Lorg/json/JSONObject;->has(Ljava/lang/String;)Z
@@ -2114,7 +2162,7 @@
     :cond_a
     const/16 v17, 0x0
 
-    .line 57
+    .line 54
     :goto_4
     const-string v7, "on"
 
@@ -2128,7 +2176,7 @@
 
     if-eqz v7, :cond_10
 
-    .line 58
+    .line 55
     if-eqz v26, :cond_b
 
     invoke-virtual/range {v23 .. v23}, Ljava/lang/String;->isEmpty()Z
@@ -2145,13 +2193,13 @@
 
     goto :goto_5
 
-    .line 59
+    .line 56
     :cond_b
     if-eqz v17, :cond_c
 
     sput-wide v27, Lcom/drivedeck/rear/VwLiveBridge;->lastClimateRead:J
 
-    .line 60
+    .line 57
     :cond_c
     :goto_5
     invoke-virtual/range {v23 .. v23}, Ljava/lang/String;->isEmpty()Z
@@ -2184,7 +2232,7 @@
 
     move-object/from16 v23, v7
 
-    .line 61
+    .line 58
     :cond_d
     invoke-virtual/range {v23 .. v23}, Ljava/lang/String;->isEmpty()Z
 
@@ -2204,7 +2252,7 @@
 
     if-eqz v7, :cond_f
 
-    .line 62
+    .line 59
     sub-double v17, v21, v24
 
     const-wide/high16 v19, 0x3fe0000000000000L    # 0.5
@@ -2231,13 +2279,13 @@
 
     goto :goto_6
 
-    .line 68
+    .line 65
     :cond_f
     move-object v15, v6
 
     goto :goto_7
 
-    .line 64
+    .line 61
     :cond_10
     const-string v7, "off"
 
@@ -2255,7 +2303,7 @@
 
     goto :goto_8
 
-    .line 65
+    .line 62
     :cond_11
     if-eqz v18, :cond_12
 
@@ -2277,7 +2325,7 @@
 
     if-gez v5, :cond_13
 
-    .line 66
+    .line 63
     iget-object v5, v13, Lcom/drivedeck/rear/VwLiveBridge$Snapshot;->data:Lorg/json/JSONObject;
 
     invoke-virtual {v5, v9}, Lorg/json/JSONObject;->optString(Ljava/lang/String;)Ljava/lang/String;
@@ -2296,13 +2344,13 @@
 
     goto :goto_8
 
-    .line 65
+    .line 62
     :cond_12
     move-object v7, v5
 
     move-object v15, v6
 
-    .line 68
+    .line 65
     :cond_13
     move-object v5, v7
 
@@ -2342,7 +2390,7 @@
 
     move-result-object v0
 
-    .line 69
+    .line 66
     const-string v2, "windowOpen"
 
     const-string v4, "trunkOpen"
@@ -2379,7 +2427,7 @@
 
     goto :goto_9
 
-    .line 70
+    .line 67
     :cond_15
     new-instance v2, Lcom/drivedeck/rear/VwLiveBridge$Snapshot;
 
@@ -2393,7 +2441,7 @@
 .method static refresh(Landroid/widget/FrameLayout;)V
     .locals 2
 
-    .line 82
+    .line 79
     const-wide/16 v0, 0x0
 
     sput-wide v0, Lcom/drivedeck/rear/VwLiveBridge;->lastRead:J
@@ -2409,6 +2457,29 @@
     .locals 2
 
     .line 197
+    if-eqz p3, :cond_0
+
+    const-string v0, "pending"
+
+    goto :goto_0
+
+    :cond_0
+    const-string v0, "cancelled"
+
+    :goto_0
+    if-eqz p3, :cond_1
+
+    const-string v1, "\u6b63\u5728\u6267\u884c"
+
+    goto :goto_1
+
+    :cond_1
+    const-string v1, "\u5df2\u53d6\u6d88"
+
+    :goto_1
+    invoke-static {p0, p1, v0, v1}, Lcom/drivedeck/rear/ControlPager;->feedback(Landroid/widget/FrameLayout;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+
+    .line 198
     new-instance v0, Ljava/lang/Thread;
 
     new-instance v1, Lcom/drivedeck/rear/VwLiveBridge$$ExternalSyntheticLambda6;
@@ -2419,10 +2490,10 @@
 
     invoke-direct {v0, v1, p0}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;Ljava/lang/String;)V
 
-    .line 202
+    .line 203
     invoke-virtual {v0}, Ljava/lang/Thread;->start()V
 
-    .line 203
+    .line 204
     return-void
 .end method
 
@@ -2434,7 +2505,7 @@
         }
     .end annotation
 
-    .line 39
+    .line 36
     const-string v0, "code"
 
     invoke-static {p0, v0}, Lcom/drivedeck/rear/DriveDeckUi;->field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
@@ -2463,7 +2534,7 @@
 .method static supports(Landroid/widget/FrameLayout;Ljava/lang/String;)Z
     .locals 4
 
-    .line 75
+    .line 72
     invoke-static {p0}, Lcom/drivedeck/rear/VwLiveBridge;->isTarget(Landroid/widget/FrameLayout;)Z
 
     move-result p0
@@ -2474,7 +2545,7 @@
 
     return v0
 
-    .line 76
+    .line 73
     :cond_0
     sget-object p0, Lcom/drivedeck/rear/VwLiveBridge;->SUPPORTED:[Ljava/lang/String;
 
@@ -2502,7 +2573,7 @@
 
     goto :goto_0
 
-    .line 77
+    .line 74
     :cond_2
     return v0
 .end method
@@ -2510,7 +2581,7 @@
 .method static unlocked(Landroid/widget/FrameLayout;)Z
     .locals 1
 
-    .line 80
+    .line 77
     invoke-static {p0}, Lcom/drivedeck/rear/VwLiveBridge;->data(Landroid/widget/FrameLayout;)Lorg/json/JSONObject;
 
     move-result-object p0

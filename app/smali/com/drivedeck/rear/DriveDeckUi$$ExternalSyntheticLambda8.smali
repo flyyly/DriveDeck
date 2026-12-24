@@ -30,7 +30,7 @@
     .line 0
     iget-object v0, p0, Lcom/drivedeck/rear/DriveDeckUi$$ExternalSyntheticLambda8;->f$0:Landroid/app/Activity;
 
-    invoke-static {v0}, Lcom/drivedeck/rear/DriveDeckUi;->lambda$home$5(Landroid/app/Activity;)V
+    invoke-static {v0}, Lcom/drivedeck/rear/DriveDeckUi;->lambda$home$4(Landroid/app/Activity;)V
 
     return-void
 .end method

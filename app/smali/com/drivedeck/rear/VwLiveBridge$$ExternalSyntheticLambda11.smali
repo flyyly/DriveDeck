@@ -3,7 +3,7 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Ljava/util/function/Consumer;
+.implements Ljava/lang/Runnable;
 
 
 # instance fields
@@ -24,15 +24,13 @@
 
 
 # virtual methods
-.method public final accept(Ljava/lang/Object;)V
+.method public final run()V
     .locals 1
 
     .line 0
     iget-object v0, p0, Lcom/drivedeck/rear/VwLiveBridge$$ExternalSyntheticLambda11;->f$0:Landroid/widget/FrameLayout;
 
-    check-cast p1, Ljava/lang/Boolean;
-
-    invoke-static {v0, p1}, Lcom/drivedeck/rear/VwLiveBridge;->lambda$poll$1(Landroid/widget/FrameLayout;Ljava/lang/Boolean;)V
+    invoke-static {v0}, Lcom/drivedeck/rear/VwLiveBridge;->lambda$poll$3(Landroid/widget/FrameLayout;)V
 
     return-void
 .end method

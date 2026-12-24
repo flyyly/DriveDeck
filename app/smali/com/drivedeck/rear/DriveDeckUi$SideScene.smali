@@ -24,10 +24,10 @@
 .method constructor <init>(Landroid/graphics/Bitmap;)V
     .locals 2
 
-    .line 557
+    .line 791
     invoke-direct {p0}, Landroid/graphics/drawable/Drawable;-><init>()V
 
-    .line 556
+    .line 790
     new-instance v0, Landroid/graphics/Paint;
 
     const/4 v1, 0x3
@@ -36,7 +36,7 @@
 
     iput-object v0, p0, Lcom/drivedeck/rear/DriveDeckUi$SideScene;->paint:Landroid/graphics/Paint;
 
-    .line 557
+    .line 791
     iput-object p1, p0, Lcom/drivedeck/rear/DriveDeckUi$SideScene;->image:Landroid/graphics/Bitmap;
 
     return-void
@@ -47,7 +47,7 @@
 .method public draw(Landroid/graphics/Canvas;)V
     .locals 23
 
-    .line 559
+    .line 793
     move-object/from16 v0, p0
 
     invoke-virtual {v0}, Lcom/drivedeck/rear/DriveDeckUi$SideScene;->getBounds()Landroid/graphics/Rect;
@@ -78,7 +78,7 @@
 
     goto/16 :goto_0
 
-    .line 560
+    .line 794
     :cond_0
     const v4, 0x3f2b851f    # 0.67f
 
@@ -94,7 +94,7 @@
 
     div-float/2addr v4, v5
 
-    .line 561
+    .line 795
     iget v5, v1, Landroid/graphics/Rect;->left:I
 
     int-to-float v5, v5
@@ -127,7 +127,7 @@
 
     add-float/2addr v2, v14
 
-    .line 562
+    .line 796
     new-instance v3, Landroid/graphics/BitmapShader;
 
     iget-object v5, v0, Lcom/drivedeck/rear/DriveDeckUi$SideScene;->image:Landroid/graphics/Bitmap;
@@ -138,7 +138,7 @@
 
     invoke-direct {v3, v5, v6, v7}, Landroid/graphics/BitmapShader;-><init>(Landroid/graphics/Bitmap;Landroid/graphics/Shader$TileMode;Landroid/graphics/Shader$TileMode;)V
 
-    .line 563
+    .line 797
     new-instance v5, Landroid/graphics/Matrix;
 
     invoke-direct {v5}, Landroid/graphics/Matrix;-><init>()V
@@ -149,7 +149,7 @@
 
     invoke-virtual {v3, v5}, Landroid/graphics/BitmapShader;->setLocalMatrix(Landroid/graphics/Matrix;)V
 
-    .line 565
+    .line 799
     iget-object v4, v0, Lcom/drivedeck/rear/DriveDeckUi$SideScene;->paint:Landroid/graphics/Paint;
 
     invoke-virtual {v4, v3}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
@@ -166,7 +166,7 @@
 
     invoke-virtual {v6, v1, v3}, Landroid/graphics/Canvas;->drawRect(Landroid/graphics/Rect;Landroid/graphics/Paint;)V
 
-    .line 567
+    .line 801
     iget v3, v1, Landroid/graphics/Rect;->top:I
 
     int-to-float v3, v3
@@ -221,7 +221,7 @@
 
     invoke-virtual/range {v10 .. v15}, Landroid/graphics/Canvas;->drawRect(FFFFLandroid/graphics/Paint;)V
 
-    .line 568
+    .line 802
     :cond_1
     iget v3, v1, Landroid/graphics/Rect;->bottom:I
 
@@ -295,7 +295,7 @@
 
     invoke-virtual/range {v15 .. v20}, Landroid/graphics/Canvas;->drawRect(FFFFLandroid/graphics/Paint;)V
 
-    .line 569
+    .line 803
     :cond_2
     iget-object v2, v0, Lcom/drivedeck/rear/DriveDeckUi$SideScene;->paint:Landroid/graphics/Paint;
 
@@ -343,17 +343,17 @@
 
     invoke-virtual/range {v6 .. v11}, Landroid/graphics/Canvas;->drawRect(FFFFLandroid/graphics/Paint;)V
 
-    .line 570
+    .line 804
     iget-object v0, v0, Lcom/drivedeck/rear/DriveDeckUi$SideScene;->paint:Landroid/graphics/Paint;
 
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
-    .line 571
+    .line 805
     return-void
 
-    .line 559
+    .line 793
     :cond_3
     :goto_0
     return-void
@@ -371,7 +371,7 @@
 .method public getOpacity()I
     .locals 1
 
-    .line 574
+    .line 808
     const/4 v0, -0x1
 
     return v0
@@ -380,7 +380,7 @@
 .method public setAlpha(I)V
     .locals 1
 
-    .line 572
+    .line 806
     iget-object v0, p0, Lcom/drivedeck/rear/DriveDeckUi$SideScene;->paint:Landroid/graphics/Paint;
 
     invoke-virtual {v0, p1}, Landroid/graphics/Paint;->setAlpha(I)V
@@ -391,7 +391,7 @@
 .method public setColorFilter(Landroid/graphics/ColorFilter;)V
     .locals 1
 
-    .line 573
+    .line 807
     iget-object v0, p0, Lcom/drivedeck/rear/DriveDeckUi$SideScene;->paint:Landroid/graphics/Paint;
 
     invoke-virtual {v0, p1}, Landroid/graphics/Paint;->setColorFilter(Landroid/graphics/ColorFilter;)Landroid/graphics/ColorFilter;

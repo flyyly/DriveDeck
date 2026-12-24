@@ -30,7 +30,7 @@
         }
     .end annotation
 
-    .line 527
+    .line 761
     iput-object p1, p0, Lcom/drivedeck/rear/DriveDeckUi$1;->val$day:Landroid/widget/TextView;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -43,24 +43,24 @@
 .method public afterTextChanged(Landroid/text/Editable;)V
     .locals 0
 
-    .line 527
+    .line 761
     return-void
 .end method
 
 .method public beforeTextChanged(Ljava/lang/CharSequence;III)V
     .locals 0
 
-    .line 527
+    .line 761
     return-void
 .end method
 
 .method public onTextChanged(Ljava/lang/CharSequence;III)V
     .locals 0
 
-    .line 527
+    .line 761
     iget-object p1, p0, Lcom/drivedeck/rear/DriveDeckUi$1;->val$day:Landroid/widget/TextView;
 
-    invoke-static {}, Lcom/drivedeck/rear/DriveDeckUi;->access$600()Ljava/lang/String;
+    invoke-static {}, Lcom/drivedeck/rear/DriveDeckUi;->access$700()Ljava/lang/String;
 
     move-result-object p2
 

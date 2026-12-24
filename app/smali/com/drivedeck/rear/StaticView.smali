@@ -6877,37 +6877,8 @@
 .end method
 
 .method toast(Ljava/lang/String;)V
-    .locals 3
-
-    .line 885
-    iget-object v0, p0, Lcom/drivedeck/rear/StaticView;->receipt:Landroid/widget/TextView;
-
-    invoke-virtual {v0, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-
-    .line 886
-    iget-object p1, p0, Lcom/drivedeck/rear/StaticView;->receipt:Landroid/widget/TextView;
-
-    const/4 v0, 0x0
-
-    invoke-virtual {p1, v0}, Landroid/widget/TextView;->setVisibility(I)V
-
-    .line 887
-    iget-object p1, p0, Lcom/drivedeck/rear/StaticView;->receipt:Landroid/widget/TextView;
-
-    iget-object v0, p0, Lcom/drivedeck/rear/StaticView;->hideReceipt:Ljava/lang/Runnable;
-
-    invoke-virtual {p1, v0}, Landroid/widget/TextView;->removeCallbacks(Ljava/lang/Runnable;)Z
-
-    .line 888
-    iget-object p1, p0, Lcom/drivedeck/rear/StaticView;->receipt:Landroid/widget/TextView;
-
-    iget-object v0, p0, Lcom/drivedeck/rear/StaticView;->hideReceipt:Ljava/lang/Runnable;
-
-    const-wide/16 v1, 0xbb8
-
-    invoke-virtual {p1, v0, v1, v2}, Landroid/widget/TextView;->postDelayed(Ljava/lang/Runnable;J)Z
-
-    .line 889
+    .locals 0
+    invoke-static {p0, p1}, Lcom/drivedeck/rear/DriveDeckUi;->rearFeedback(Landroid/widget/FrameLayout;Ljava/lang/String;)V
     return-void
 .end method
 

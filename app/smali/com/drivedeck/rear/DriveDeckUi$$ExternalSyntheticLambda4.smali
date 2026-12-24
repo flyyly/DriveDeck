@@ -9,9 +9,11 @@
 # instance fields
 .field public final synthetic f$0:Landroid/app/Activity;
 
+.field public final synthetic f$1:Z
+
 
 # direct methods
-.method public synthetic constructor <init>(Landroid/app/Activity;)V
+.method public synthetic constructor <init>(Landroid/app/Activity;Z)V
     .locals 0
 
     .line 0
@@ -19,18 +21,22 @@
 
     iput-object p1, p0, Lcom/drivedeck/rear/DriveDeckUi$$ExternalSyntheticLambda4;->f$0:Landroid/app/Activity;
 
+    iput-boolean p2, p0, Lcom/drivedeck/rear/DriveDeckUi$$ExternalSyntheticLambda4;->f$1:Z
+
     return-void
 .end method
 
 
 # virtual methods
 .method public final onClick(Landroid/view/View;)V
-    .locals 1
+    .locals 2
 
     .line 0
     iget-object v0, p0, Lcom/drivedeck/rear/DriveDeckUi$$ExternalSyntheticLambda4;->f$0:Landroid/app/Activity;
 
-    invoke-static {v0, p1}, Lcom/drivedeck/rear/DriveDeckUi;->lambda$home$1(Landroid/app/Activity;Landroid/view/View;)V
+    iget-boolean v1, p0, Lcom/drivedeck/rear/DriveDeckUi$$ExternalSyntheticLambda4;->f$1:Z
+
+    invoke-static {v0, v1, p1}, Lcom/drivedeck/rear/DriveDeckUi;->lambda$navItem$6(Landroid/app/Activity;ZLandroid/view/View;)V
 
     return-void
 .end method

@@ -1,14 +1,11 @@
 package com.drivedeck.rear;
 
-import android.app.Activity;
-import android.app.AlertDialog;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.os.SystemClock;
 import android.util.Log;
 import android.view.View;
 import android.widget.FrameLayout;
-import android.widget.Toast;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import java.lang.reflect.Method;
@@ -107,9 +104,20 @@ final class VwLiveBridge {
         return "";
     }
 
+    static boolean active(FrameLayout root,String key){
+        JSONObject data=data(root);if(data==null)return false;
+        switch(key){
+            case "air":return "on".equals(data.optString("climatePower"));
+            case "lock":case "unlock":return data.optBoolean("doorUnlocked");
+            case "window":return data.optBoolean("windowOpen");
+            case "trunk":return data.optBoolean("trunkOpen");
+            default:return false;
+        }
+    }
+
     static void confirm(FrameLayout root,String key,String label){
         if(!supports(root,key)||actionInProgress){
-            Toast.makeText(root.getContext(),actionInProgress?"正在执行车控，请稍候":"官方车控暂不可用",Toast.LENGTH_SHORT).show();return;
+            ControlPager.feedback(root,key,actionInProgress?"busy":"unavailable",actionInProgress?"正在执行车控":"官方车控暂不可用");return;
         }
         try{
             Object panel=DriveDeckUi.field(root,"panel");
@@ -125,7 +133,7 @@ final class VwLiveBridge {
 
     private static void execute(FrameLayout root,String key){
         if(!supports(root,key)||actionInProgress)return;
-        actionInProgress=true;
+        actionInProgress=true;ControlPager.feedback(root,key,"pending","正在执行车控");
         Snapshot current=snapshot;
         if(current!=null&&current.display==0){prepareAction(root,key);return;}
         executeOnce(root,key,true);
@@ -171,29 +179,22 @@ final class VwLiveBridge {
         String status=result==null?"unavailable":result.optString("status");
         String message=result==null?"车控后台尚未连接":result.optString("message","官方车控当前不可用");
         Log.i("DriveDeckVW","vehicle action "+key+": "+status+" "+message);
-        if("confirm".equals(status)&&root.isAttachedToWindow()&&"trunk".equals(key)){
-            // Present the manufacturer's safety prompt, without adding a DriveDeck confirmation.
-            Activity activity=(Activity)root.getContext();
-            AlertDialog dialog=new AlertDialog.Builder(activity).setTitle("后备箱").setMessage(message)
-                    .setPositiveButton("确认",(d,w)->resolveSafety(root,key,display,true))
-                    .setNegativeButton("取消",(d,w)->resolveSafety(root,key,display,false)).create();
-            dialog.setOnCancelListener(d->resolveSafety(root,key,display,false));
-            dialog.show();
-            android.graphics.drawable.GradientDrawable background=new android.graphics.drawable.GradientDrawable();
-            background.setColor(0xff14242a);background.setCornerRadius(DriveDeckUi.dp(activity,20));background.setStroke(1,0xff355358);
-            if(dialog.getWindow()!=null)dialog.getWindow().setBackgroundDrawable(background);
-            dialog.getButton(AlertDialog.BUTTON_POSITIVE).setTextColor(0xff68e1c5);
-            dialog.getButton(AlertDialog.BUTTON_NEGATIVE).setTextColor(0xffafc7c1);
+        if("confirm".equals(status)&&"trunk".equals(key)){
+            boolean displayed=ControlPager.showSafety(root,key,message,
+                    ()->resolveSafety(root,key,display,true),
+                    ()->resolveSafety(root,key,display,false));
+            if(!displayed)resolveSafety(root,key,display,false);
             return;
         }
         actionInProgress=false;lastClimateRead=0;lastRead=0;
         if(root.isAttachedToWindow()){
-            Toast.makeText(root.getContext(),message,Toast.LENGTH_SHORT).show();
+            ControlPager.feedback(root,key,status,message);
             poll(root);
         }
     }
 
     private static void resolveSafety(FrameLayout root,String key,int display,boolean confirm){
+        ControlPager.feedback(root,key,confirm?"pending":"cancelled",confirm?"正在执行":"已取消");
         new Thread(()->{
             JSONObject response=null;
             try{response=command(root,confirm?"vw-confirm":"vw-cancel",display,key);}

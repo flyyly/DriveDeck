@@ -19,6 +19,7 @@ import android.graphics.ColorFilter;
 import android.graphics.PixelFormat;
 import android.graphics.drawable.Drawable;
 import android.appwidget.AppWidgetHostView;
+import android.appwidget.AppWidgetProviderInfo;
 import org.json.JSONObject;
 import org.json.JSONArray;
 import java.io.InputStream;
@@ -275,11 +276,14 @@ public final class DriveDeckUi {
             LinearLayout root=(LinearLayout)field(panel,"homeBody");
             View editor=root.findViewWithTag("deck-button-editor");
             if(editor!=null)root.removeView(editor);
+            View picker=root.findViewWithTag("deck-picker");
+            if(picker!=null)root.removeView(picker);
             View vehicle=root.findViewWithTag("deck-vehicle"),options=root.findViewWithTag("deck-settings-page");
             if(vehicle==null||options==null)return;
             vehicle.setVisibility(settings?View.GONE:View.VISIBLE);options.setVisibility(settings?View.VISIBLE:View.GONE);
             android.widget.ScrollView scroll=(android.widget.ScrollView)field(panel,"homeScroll");
             FrameLayout frame=(FrameLayout)scroll.getParent();LinearLayout nav=frame.findViewWithTag("deck-navigation");
+            View pickerHeader=frame.findViewWithTag("deck-picker-header");if(pickerHeader!=null)frame.removeView(pickerHeader);
             if(nav!=null){
                 nav.setVisibility(View.VISIBLE);
                 for(int i=0;i<2;i++){
@@ -288,7 +292,7 @@ public final class DriveDeckUi {
                     View glyph=item.getChildAt(0);glyph.setSelected(active);glyph.invalidate();((TextView)item.getChildAt(1)).setTextColor(active?TEAL:MUTED);
                 }
             }
-            FrameLayout.LayoutParams lp=(FrameLayout.LayoutParams)scroll.getLayoutParams();lp.bottomMargin=dp(panel,86);scroll.setLayoutParams(lp);
+            FrameLayout.LayoutParams lp=(FrameLayout.LayoutParams)scroll.getLayoutParams();lp.topMargin=0;lp.bottomMargin=dp(panel,86);scroll.setLayoutParams(lp);
             scroll.scrollTo(0,0);refreshAuthorization(panel);
         }catch(Exception e){Log.w("DriveDeck","switch tab",e);}
     }
@@ -309,6 +313,8 @@ public final class DriveDeckUi {
         try{
             LinearLayout root=(LinearLayout)field(panel,"homeBody");
             if(root.findViewWithTag("deck-button-editor")!=null){selectTab(panel,true);return true;}
+            PickerPage picker=root.findViewWithTag("deck-picker");
+            if(picker!=null){selectTab(panel,picker.returnToSettings);return true;}
             View settings=root.findViewWithTag("deck-settings-page");
             if(settings!=null&&settings.getVisibility()==View.VISIBLE){selectTab(panel,false);return true;}
         }catch(Exception ignored){}
@@ -324,6 +330,234 @@ public final class DriveDeckUi {
             }
             refreshAuthorization(panel);
         }catch(Exception e){Log.w("DriveDeck","home style",e);}
+    }
+
+    private static final class PickerPage extends LinearLayout{
+        final Activity panel;final boolean returnToSettings;final LinearLayout header;
+        PickerPage(Activity panel,String title,boolean returnToSettings){
+            super(panel);this.panel=panel;this.returnToSettings=returnToSettings;
+            setOrientation(VERTICAL);setTag("deck-picker");
+            header=new LinearLayout(panel);header.setGravity(Gravity.CENTER_VERTICAL);header.setTag("deck-picker-header");
+            header.setBackgroundColor(BG);header.setPadding(dp(panel,20),dp(panel,12),dp(panel,20),dp(panel,6));
+            TextView back=button(panel,"‹",this::close);back.setContentDescription("返回");
+            header.addView(back,new LinearLayout.LayoutParams(dp(panel,44),dp(panel,44)));
+            TextView heading=text(panel,title,22,WHITE,true);
+            LinearLayout.LayoutParams hp=new LinearLayout.LayoutParams(0,-2,1);hp.leftMargin=dp(panel,14);
+            header.addView(heading,hp);
+        }
+        void close(){selectTab(panel,returnToSettings);}
+    }
+
+    private static PickerPage openPicker(Activity panel,String title)throws Exception{
+        LinearLayout root=(LinearLayout)field(panel,"homeBody");
+        View vehicle=root.findViewWithTag("deck-vehicle"),settings=root.findViewWithTag("deck-settings-page");
+        PickerPage prior=root.findViewWithTag("deck-picker");
+        boolean fromSettings=prior!=null?prior.returnToSettings:settings.getVisibility()==View.VISIBLE;
+        if(prior!=null)root.removeView(prior);
+        vehicle.setVisibility(View.GONE);settings.setVisibility(View.GONE);
+        android.widget.ScrollView scroll=(android.widget.ScrollView)field(panel,"homeScroll");
+        FrameLayout frame=(FrameLayout)scroll.getParent();
+        frame.findViewWithTag("deck-navigation").setVisibility(View.GONE);
+        View oldHeader=frame.findViewWithTag("deck-picker-header");if(oldHeader!=null)frame.removeView(oldHeader);
+        FrameLayout.LayoutParams lp=(FrameLayout.LayoutParams)scroll.getLayoutParams();lp.topMargin=dp(panel,64);lp.bottomMargin=0;scroll.setLayoutParams(lp);
+        PickerPage picker=new PickerPage(panel,title,fromSettings);add(root,picker,0);
+        frame.addView(picker.header,new FrameLayout.LayoutParams(-1,dp(panel,64),Gravity.TOP));
+        scroll.scrollTo(0,0);return picker;
+    }
+
+    private static final class VehicleApp{
+        final Object preset;
+        final String name,pkg,sort;
+        final boolean installed,selected;
+        VehicleApp(Activity panel,Object preset,String active)throws Exception{
+            this.preset=preset;name=String.valueOf(field(preset,"name"));pkg=String.valueOf(field(preset,"pkg"));
+            selected=pkg.equals(active);installed=panel.getPackageManager().getLaunchIntentForPackage(pkg)!=null;
+            sort=alphabetical(name);
+        }
+        VehicleApp(Activity panel,JSONObject item,String active)throws Exception{
+            preset=null;JSONObject entry=item.getJSONObject("preset");
+            name=entry.getString("name");pkg=entry.getString("package");selected=pkg.equals(active);
+            installed=panel.getPackageManager().getLaunchIntentForPackage(pkg)!=null;
+            sort=alphabetical(name);
+        }
+    }
+
+    private static String alphabetical(String name){
+        if(name.startsWith("长安"))return "changan"+alphabetical(name.substring(2));
+        if(name.startsWith("长城"))return "changcheng"+alphabetical(name.substring(2));
+        if(name.startsWith("乐道"))return "ledao";
+        try{
+            return android.icu.text.Transliterator.getInstance("Han-Latin; NFD; [:Nonspacing Mark:] Remove; NFC; Lower()")
+                    .transliterate(name).replaceAll("[^a-z0-9]","");
+        }catch(Exception ignored){return name.toLowerCase(java.util.Locale.ROOT);}
+    }
+
+    private static List<VehicleApp> vehicleApps(Activity panel)throws Exception{
+        Class<?> type=Class.forName("com.drivedeck.rear.PresetStore");
+        Method apps=type.getDeclaredMethod("apps",Context.class,android.content.SharedPreferences.class);apps.setAccessible(true);
+        List<?> presets=(List<?>)apps.invoke(null,panel,field(panel,"prefs"));
+        String active=(String)call(panel,"castPackage",new Class<?>[0]);
+        java.util.LinkedHashMap<String,VehicleApp> byPackage=new java.util.LinkedHashMap<>();
+        for(Object preset:presets){
+            VehicleApp app=new VehicleApp(panel,preset,active);byPackage.put(app.pkg,app);
+        }
+        // Keep catalog entries visible even before an integration has been enabled.
+        try(InputStream input=panel.getAssets().open("drivedeck-presets.json")){
+            java.io.ByteArrayOutputStream bytes=new java.io.ByteArrayOutputStream();
+            byte[] buffer=new byte[4096];int count;while((count=input.read(buffer))!=-1)bytes.write(buffer,0,count);
+            JSONArray catalog=new JSONObject(new String(bytes.toByteArray(),java.nio.charset.StandardCharsets.UTF_8)).getJSONArray("items");
+            for(int i=0;i<catalog.length();i++){
+                VehicleApp app=new VehicleApp(panel,catalog.getJSONObject(i),active);
+                byPackage.putIfAbsent(app.pkg,app);
+            }
+        }
+        java.util.ArrayList<VehicleApp> result=new java.util.ArrayList<>(byPackage.values());
+        result.sort(java.util.Comparator.comparing((VehicleApp app)->app.sort).thenComparing(app->app.name));
+        return result;
+    }
+
+    private static final java.util.Map<String,String> BRAND_IDS=new java.util.HashMap<>();
+    static{
+        String[][] brands={{"com.lynkco.customer","lynk"},{"com.geelygalaxy.customer","galaxy"},{"com.geely.consumer","geely"},{"com.zeekrlife.mobile","zeekr"},
+                {"com.chehejia.oc.m01","lixiang"},{"deepal.com.cn.app","deepal"},{"com.changan.uni","changan"},{"com.gwm.fusion","gwm"},{"cn.com.weilaihui3","nio"},
+                {"com.nio.alps","onvo"},{"com.dahua.leapmotor","leapmotor"},{"com.voyah.fassistant","voyah"},{"com.byd.aeri.caranywhere","byd"},{"com.digitalmall.chery","chery"},
+                {"com.avatar.buyer.client","avatr"},{"com.xiaopeng.mycarinfo","xpeng"},{"com.saicmotor.mg","mg"},{"com.mi.car.mobile","xiaomi"},{"com.changan.oushangCos1","qiyuan"},
+                {"cn.volvo.vcc","volvo"},{"com.saicmotor.tocapp","roewe"},{"com.nio.fy","firefly"},{"com.immotors.lapp","zhiji"},{"com.sunao.qm.qm_android","hongqi"},
+                {"com.chery.icar","icar"},{"com.dfmc.dfpv.sapp","yipai"},{"com.bjev.arcfox","arcfox"},{"com.gacne.www","aion"},{"com.jiduauto.app","jiyue"},{VW,"vwanhui"}};
+        for(String[] brand:brands)BRAND_IDS.put(brand[0],brand[1]);
+    }
+
+    private static ImageView brandBadge(Activity panel,String pkg,int size){
+        ImageView icon=new ImageView(panel);icon.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        String id=BRAND_IDS.get(pkg);
+        icon.setBackground(shape("yipai".equals(id)?0xff27333e:0xffeef2f2,0,dp(panel,13)));
+        int pad=dp(panel,5);icon.setPadding(pad,pad,pad,pad);
+        boolean supplied=false;
+        if(id!=null)try(InputStream input=panel.getAssets().open("brand-logos/"+id+".png")){
+            Bitmap bitmap=BitmapFactory.decodeStream(input);if(bitmap!=null){icon.setImageBitmap(bitmap);supplied=true;}
+        }catch(Exception ignored){}
+        if(!supplied)try{icon.setImageDrawable(panel.getPackageManager().getApplicationIcon(pkg));}catch(Exception ignored){}
+        icon.setLayoutParams(new LinearLayout.LayoutParams(dp(panel,size),dp(panel,size)));
+        return icon;
+    }
+
+    public static void showVehiclePicker(Activity panel){
+        try{
+            PickerPage page=openPicker(panel,"选择应用");
+            List<VehicleApp> apps=vehicleApps(panel);
+            final TextView summary=text(panel,"",13,MUTED,false);
+            // Alphabetical grid stays expanded so every vehicle app is available in one list.
+            for(int start=0;start<apps.size();start+=3){
+                LinearLayout row=new LinearLayout(panel);
+                for(int column=0;column<3;column++){
+                    int index=start+column;
+                    LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(0,dp(panel,118),1);
+                    if(column>0)lp.leftMargin=dp(panel,9);
+                    if(index>=apps.size()){row.addView(new View(panel),lp);continue;}
+                    VehicleApp app=apps.get(index);
+                    LinearLayout tile=column(panel);tile.setGravity(Gravity.CENTER);tile.setPadding(dp(panel,3),dp(panel,8),dp(panel,3),dp(panel,8));
+                    tile.setBackground(shape(app.selected?0xff203b3d:CARD,app.selected?TEAL:LINE,dp(panel,15)));
+                    tile.addView(brandBadge(panel,app.pkg,54));
+                    TextView label=text(panel,app.name,13,WHITE,true);label.setGravity(Gravity.CENTER);label.setSingleLine(true);
+                    add(tile,label,dp(panel,7));
+                    TextView status=text(panel,app.selected?"当前应用":app.installed?(app.preset==null?"待适配":"已安装"):"未安装",11,app.selected?TEAL:MUTED,false);status.setGravity(Gravity.CENTER);
+                    add(tile,status,dp(panel,4));
+                    tile.setContentDescription(app.name+" "+status.getText());
+                    if(app.installed&&app.preset!=null){
+                        tile.setOnClickListener(v->{
+                            try{page.close();call(panel,"switchPreset",new Class<?>[]{app.preset.getClass()},app.preset);}
+                            catch(Exception e){Log.w("DriveDeck","switch vehicle",e);}
+                        });
+                    }
+                    row.addView(tile,lp);
+                }
+                add(page,row,dp(panel,start==0?0:10));
+            }
+            if(apps.isEmpty()){summary.setText("暂无车辆应用");add(page,summary,dp(panel,24));}
+        }catch(Exception e){Log.w("DriveDeck","vehicle picker",e);}
+    }
+
+    private static Object profile(AppWidgetProviderInfo info)throws Exception{
+        Class<?> type=Class.forName("com.drivedeck.rear.CarWidgetProfile");
+        Method match=type.getDeclaredMethod("forProvider",AppWidgetProviderInfo.class);match.setAccessible(true);return match.invoke(null,info);
+    }
+
+    private static AppWidgetProviderInfo boundWidget(Activity panel,String pkg)throws Exception{
+        android.content.SharedPreferences prefs=(android.content.SharedPreferences)field(panel,"prefs");
+        Method key=panel.getClass().getDeclaredMethod("carWidgetKey",String.class);key.setAccessible(true);
+        int id=prefs.getInt((String)key.invoke(null,pkg),0);
+        return android.appwidget.AppWidgetManager.getInstance(panel).getAppWidgetInfo(id);
+    }
+
+    public static boolean skipVwMakerPreview(Activity panel){
+        boolean vw=false;
+        try{
+            String pkg=(String)call(panel,"castPackage",new Class<?>[0]);vw=VW.equals(pkg);if(!vw)return false;
+            android.content.SharedPreferences prefs=(android.content.SharedPreferences)field(panel,"prefs");
+            int actual=prefs.getInt("carWidget:"+pkg,0);
+            android.appwidget.AppWidgetManager manager=android.appwidget.AppWidgetManager.getInstance(panel);
+            android.appwidget.AppWidgetHost host=(android.appwidget.AppWidgetHost)field(panel,"makerHost");
+            if(host!=null){
+                host.stopListening();setField(panel,"makerHost",null);setField(panel,"makerCard",null);
+            }
+            // Only the former home-preview host is examined; the live rear host is separate.
+            int preview=prefs.getInt("homeWidget:"+pkg,0);
+            if(preview>0&&preview!=actual){
+                AppWidgetProviderInfo info=manager.getAppWidgetInfo(preview);
+                if(info!=null&&pkg.equals(info.provider.getPackageName())){
+                    android.appwidget.AppWidgetHost retired=new android.appwidget.AppWidgetHost(panel,0x4359);
+                    for(int id:retired.getAppWidgetIds())if(id==preview){retired.deleteAppWidgetId(id);break;}
+                }
+                prefs.edit().remove("homeWidget:"+pkg).apply();
+            }
+            View box=(View)field(panel,"makerBox");if(box!=null)box.setVisibility(View.GONE);
+            return true;
+        }catch(Exception e){Log.w("DriveDeck","retired VW widget preview",e);return vw;}
+    }
+
+    public static void showWidgetPicker(Activity panel){
+        try{
+            PickerPage page=openPicker(panel,"官方车况小组件");
+            String pkg=(String)call(panel,"castPackage",new Class<?>[0]);
+            String name=(String)call(panel,"castAppName",new Class<?>[0]);
+            android.appwidget.AppWidgetManager manager=android.appwidget.AppWidgetManager.getInstance(panel);
+            AppWidgetProviderInfo current=boundWidget(panel,pkg);
+            java.util.LinkedHashMap<String,AppWidgetProviderInfo> choices=new java.util.LinkedHashMap<>();
+            for(AppWidgetProviderInfo info:manager.getInstalledProviders()){
+                if(info.provider==null||!pkg.equals(info.provider.getPackageName())||profile(info)==null)continue;
+                String label=info.loadLabel(panel.getPackageManager());
+                AppWidgetProviderInfo previous=choices.get(label);
+                boolean selected=current!=null&&current.provider.equals(info.provider);
+                boolean priorSelected=current!=null&&previous!=null&&current.provider.equals(previous.provider);
+                boolean prefer=previous==null||selected||(!priorSelected&&(VW.equals(pkg)?info.provider.getClassName().contains(".mid."):info.minHeight>previous.minHeight));
+                if(prefer)choices.put(label,info);
+            }
+            if(choices.isEmpty()){
+                LinearLayout empty=section(panel);add(empty,text(panel,name,18,WHITE,true),0);
+                add(empty,text(panel,"暂无可用车况小组件",14,MUTED,false),dp(panel,10));
+                add(page,empty,0);return;
+            }
+            for(java.util.Map.Entry<String,AppWidgetProviderInfo> entry:choices.entrySet()){
+                final AppWidgetProviderInfo widget=entry.getValue();
+                boolean selected=current!=null&&current.provider.equals(widget.provider);
+                LinearLayout card=new LinearLayout(panel);card.setGravity(Gravity.CENTER_VERTICAL);int pad=dp(panel,16);
+                card.setPadding(pad,pad,pad,pad);card.setBackground(shape(selected?0xff203b3d:CARD,selected?TEAL:LINE,dp(panel,18)));
+                card.addView(brandBadge(panel,pkg,58));
+                LinearLayout copy=column(panel);LinearLayout.LayoutParams cp=new LinearLayout.LayoutParams(0,-2,1);cp.leftMargin=dp(panel,14);
+                add(copy,text(panel,entry.getKey(),17,WHITE,true),0);
+                add(copy,text(panel,name,13,MUTED,false),dp(panel,6));card.addView(copy,cp);
+                TextView state=text(panel,selected?"已连接":"连接",13,TEAL,true);state.setGravity(Gravity.CENTER);card.addView(state);
+                card.setContentDescription(name+" "+entry.getKey()+" "+state.getText());
+                card.setOnClickListener(v->{
+                    try{
+                        call(panel,"dropPendingBind",new Class<?>[0]);setField(panel,"bindingCarWidget",true);
+                        call(panel,"bindRearWidget",new Class<?>[]{AppWidgetProviderInfo.class},widget);
+                        page.close();
+                    }catch(Exception e){Log.w("DriveDeck","connect vehicle widget",e);}
+                });
+                add(page,card,dp(panel,page.getChildCount()==0?0:12));
+            }
+        }catch(Exception e){Log.w("DriveDeck","widget picker",e);}
     }
 
     static void showButtonEditor(Activity panel){
@@ -616,6 +850,16 @@ public final class DriveDeckUi {
     }
 
     private static void refreshPanel(FrameLayout root){try{Object panel=field(root,"panel");if(VW.equals(call(panel,"castPackage",new Class<?>[0]))){VwLiveBridge.refresh(root);AppWidgetHostView host=(AppWidgetHostView)field(panel,"staticWidget");VwWidgetAdapter.requestUpdate(host);}else refresh(panel);}catch(Exception e){Log.w("DriveDeck","refresh",e);}}
+
+    public static void rearFeedback(FrameLayout root,String message){
+        ControlPager.legacyFeedback(root,message);
+    }
+    public static boolean panelFeedback(Activity panel,String message){
+        try{
+            FrameLayout root=(FrameLayout)field(panel,"staticView");
+            return root!=null&&root.isAttachedToWindow()&&ControlPager.legacyFeedback(root,message);
+        }catch(Exception ignored){return false;}
+    }
 
     public static void rearControls(FrameLayout root){
         try{

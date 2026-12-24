@@ -12,7 +12,12 @@ import android.view.View;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.Toast;
+import android.widget.TextView;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.GradientDrawable;
+import android.os.SystemClock;
 import java.io.InputStream;
 import java.util.List;
 import java.util.Locale;
@@ -30,7 +35,10 @@ public final class ControlPager extends FrameLayout {
     private boolean swiping, animating;
     private int direction;
     private final LinearLayout[] rows=new LinearLayout[2];
-    private final String[] lastState={"",""};
+    private final Map<String,Feedback> feedback=new HashMap<>();
+    private String legacyKey;
+    private LinearLayout safetyBar;
+    private Runnable safetyCancel;
     boolean forwarded;
 
     ControlPager(FrameLayout root){
@@ -106,52 +114,218 @@ public final class ControlPager extends FrameLayout {
         return 0xffe0f1eb;
     }
 
+    private static final int DEFAULT=0xffe0f1eb,ACCENT=0xff68e1c5,AMBER=0xffffbb6b,ERROR=0xffff7775;
+
+    private static final class Feedback{
+        final String phase,message;final long time=SystemClock.uptimeMillis();
+        Feedback(String phase,String message){this.phase=phase;this.message=message;}
+    }
+
+    static void feedback(FrameLayout root,String key,String phase,String message){
+        ControlPager pager=root.findViewWithTag("deck-controls");
+        if(pager!=null)pager.setFeedback(key,phase,message);
+    }
+
+    private void setFeedback(String key,String phase,String message){
+        Feedback prior=feedback.get(key);
+        if("busy".equals(phase)&&prior!=null&&"pending".equals(prior.phase))return;
+        feedback.put(key,new Feedback(phase,message==null?"":message));
+        for(LinearLayout row:rows)for(int i=0;i<row.getChildCount();i++){
+            View child=row.getChildAt(i);
+            if(child instanceof ControlIcon&&key.equals(((ControlIcon)child).key)){
+                child.setContentDescription(TITLES[index(key)]+(message==null||message.isEmpty()?"":"，"+message));child.invalidate();
+            }
+        }
+    }
+
+    static boolean legacyFeedback(FrameLayout root,String message){
+        ControlPager pager=root.findViewWithTag("deck-controls");
+        if(pager==null||pager.legacyKey==null)return false;
+        boolean pending=message.contains("正在")||message.contains("请稍候")||message.contains("稍等");
+        String phase=pending?"pending":message.contains("失败")||message.contains("不可用")||message.contains("无法")?"failed":
+                message.contains("成功")||message.contains("已开启")||message.contains("已关闭")?"success":"submitted";
+        pager.setFeedback(pager.legacyKey,phase,message);
+        if(!pending)pager.legacyKey=null;
+        return true;
+    }
+
+    private boolean active(String key){
+        return VwLiveBridge.active(root,key);
+    }
+
     void update(){
         try{
             List<?> actions=(List<?>)DriveDeckUi.field(root,"allControls");
             for(int p=0;p<2;p++){
-                StringBuilder state=new StringBuilder();
-                boolean[] available=new boolean[4];
-                String[] keys=new String[4];
-                int[] colors=new int[4];
-                for(int i=0;i<4;i++){
-                    keys[i]=slot(getContext(),p*4+i);
-                    int mapped=actualIndex(keys[i],actions);
-                    available[i]=(mapped>=0&&(Boolean)DriveDeckUi.field(actions.get(mapped),"enabled"))||VwLiveBridge.available(root,keys[i]);
-                    colors[i]=color(keys[i],actions,mapped);
-                    state.append('|').append(keys[i]).append(':').append(available[i]).append(':').append(colors[i]);
-                    if("lock".equals(keys[i]))state.append(':').append(VwLiveBridge.unlocked(root));
-                }
                 LinearLayout row=rows[p];
-                if(state.toString().equals(lastState[p])&&row.getChildCount()==4)continue;
-                lastState[p]=state.toString();row.removeAllViews();
                 for(int i=0;i<4;i++){
-                    String key=keys[i];
-                    ImageView iconView=new ImageView(getContext());
-                    iconView.setImageBitmap(icon("lock".equals(key)&&VwLiveBridge.unlocked(root)?"unlock":key));iconView.setImageTintList(ColorStateList.valueOf(colors[i]));
-                    iconView.setScaleType(ImageView.ScaleType.FIT_CENTER);iconView.setAlpha(1f);
-                    iconView.setContentDescription(TITLES[index(key)]+(available[i]?"":"，暂不可用"));
-                    int pad=Math.round(getHeight()*.24f);if(pad<=0)pad=DriveDeckUi.dp(getContext(),6);
-                    iconView.setPadding(pad,pad,pad,pad);
-                    iconView.setOnClickListener(v->{if(!animating&&!swiping){v.performHapticFeedback(android.view.HapticFeedbackConstants.CONTEXT_CLICK);activate(key);}});
-                    row.addView(iconView,new LinearLayout.LayoutParams(0,-1,1));
+                    String key=slot(getContext(),p*4+i);
+                    int mapped=actualIndex(key,actions);
+                    boolean available=(mapped>=0&&(Boolean)DriveDeckUi.field(actions.get(mapped),"enabled"))||VwLiveBridge.available(root,key);
+                    ControlIcon child=i<row.getChildCount()?(ControlIcon)row.getChildAt(i):null;
+                    if(child==null||!key.equals(child.key)){
+                        if(child!=null)row.removeViewAt(i);
+                        child=new ControlIcon(key);
+                        row.addView(child,i,new LinearLayout.LayoutParams(0,-1,1));
+                    }
+                    child.updateIcon("lock".equals(key)&&VwLiveBridge.unlocked(root)?"unlock":key,color(key,actions,mapped),active(key),available);
                 }
             }
         }catch(Exception error){android.util.Log.w("DriveDeck","control pager",error);}
     }
 
+    private final class ControlIcon extends ImageView{
+        final String key;final Paint paint=new Paint(Paint.ANTI_ALIAS_FLAG);
+        String iconKey="";int tint=DEFAULT;boolean active,available;
+        long stateChanged;
+        ControlIcon(String key){
+            super(ControlPager.this.getContext());this.key=key;
+            setScaleType(ScaleType.FIT_CENTER);
+            setOnClickListener(v->{
+                if(!animating&&!swiping&&safetyBar==null){
+                    performHapticFeedback(android.view.HapticFeedbackConstants.CONTEXT_CLICK);
+                    setFeedback(key,"tap","");
+                    activate(key);
+                }
+            });
+        }
+        void updateIcon(String nextIcon,int color,boolean nextActive,boolean nextAvailable){
+            boolean changed=!iconKey.isEmpty()&&(!iconKey.equals(nextIcon)||color!=tint||active!=nextActive);
+            if(!iconKey.equals(nextIcon)){iconKey=nextIcon;setImageBitmap(icon(nextIcon));}
+            if(tint!=color||getImageTintList()==null){tint=color;setImageTintList(ColorStateList.valueOf(tint));}
+            active=nextActive;available=nextAvailable;
+            int pad=Math.round(ControlPager.this.getHeight()*.24f);
+            if(pad<=0)pad=DriveDeckUi.dp(getContext(),6);
+            if(getPaddingLeft()!=pad)setPadding(pad,pad,pad,pad);
+            if(changed)stateChanged=SystemClock.uptimeMillis();
+            setContentDescription(TITLES[index(key)]+(active?"，已开启":"")+(available?"":"，当前状态待同步"));
+            invalidate();
+        }
+        private void ring(Canvas canvas,float x,float y,float radius,float start,float sweep,int color,int alpha,float width){
+            paint.setStyle(Paint.Style.STROKE);paint.setStrokeCap(Paint.Cap.ROUND);
+            paint.setStrokeWidth(width);paint.setColor(color);paint.setAlpha(alpha);
+            canvas.drawArc(new RectF(x-radius,y-radius,x+radius,y+radius),start,sweep,false,paint);
+        }
+        @Override protected void onDraw(Canvas canvas){
+            long now=SystemClock.uptimeMillis();Feedback f=feedback.get(key);
+            long elapsed=f==null?Long.MAX_VALUE:now-f.time;
+            String phase=f==null?"":f.phase;
+            boolean pending="pending".equals(phase)&&elapsed<25000;
+            boolean tapped="tap".equals(phase)&&elapsed<280;
+            boolean success=("success".equals(phase)||"already".equals(phase))&&elapsed<1150;
+            boolean uncertain=("submitted".equals(phase)||"busy".equals(phase))&&elapsed<1050;
+            boolean failed=("failed".equals(phase)||"unavailable".equals(phase)||"authorization".equals(phase)||"not_ready".equals(phase))&&elapsed<1100;
+            boolean cancelled="cancelled".equals(phase)&&elapsed<550;
+            boolean transition=now-stateChanged<380;
+            float cx=getWidth()/2f,cy=getHeight()/2f,r=Math.min(getWidth(),getHeight())*.38f;
+            float scale=1f;
+            if(tapped)scale=.88f+.12f*Math.min(1,elapsed/160f);
+            if(pending)scale=.94f+.035f*(float)Math.sin(elapsed*Math.PI/550);
+            if(success){
+                float t=Math.min(1,elapsed/430f);
+                boolean closing=f.message.contains("关闭")||f.message.contains("上锁")||f.message.contains("停止");
+                scale=1+(closing?-.16f:.18f)*(float)Math.sin(Math.PI*t);
+            }
+            if(transition)scale*=.86f+.14f*Math.min(1,(now-stateChanged)/300f);
+            float dx=failed&&elapsed<330?4f*(float)Math.sin(elapsed*Math.PI/55)*(1-elapsed/330f):0;
+            canvas.save();canvas.translate(dx,0);canvas.scale(scale,scale,cx,cy);
+            if("air".equals(key)&&active)canvas.rotate((now%1800)*.2f,cx,cy);
+            super.onDraw(canvas);canvas.restore();
+
+            if(pending){
+                ring(canvas,cx,cy,r,0,360,ACCENT,55,2f);
+                ring(canvas,cx,cy,r,(elapsed%950)*360f/950-90,92,ACCENT,225,3f);
+            }else if(success){
+                float t=Math.min(1,elapsed/980f);
+                boolean closing=f.message.contains("关闭")||f.message.contains("上锁")||f.message.contains("停止");
+                float radius=r*(closing?1.10f-.3f*t:.80f+.3f*t);
+                ring(canvas,cx,cy,radius,-90,360*Math.min(1,elapsed/220f),ACCENT,(int)(220*(1-t)),3f);
+                if(elapsed<820){
+                    float a=r*.73f,x=cx+a,y=cy-a;
+                    paint.setColor(ACCENT);paint.setAlpha((int)(240*(1-elapsed/820f)));
+                    paint.setStyle(Paint.Style.STROKE);paint.setStrokeWidth(2.5f);paint.setStrokeCap(Paint.Cap.ROUND);
+                    canvas.drawLine(x-5,y,x-1,y+4,paint);canvas.drawLine(x-1,y+4,x+7,y-6,paint);
+                }
+            }else if(uncertain){
+                float fade=1-Math.min(1,elapsed/1050f);
+                ring(canvas,cx,cy,r,-90,245,AMBER,(int)(225*fade),2.8f);
+            }else if(failed){
+                float fade=1-Math.min(1,elapsed/1100f);
+                ring(canvas,cx,cy,r,-90,360,ERROR,(int)(225*fade),3f);
+            }else if(tapped||cancelled){
+                float t=Math.min(1,elapsed/(tapped?280f:550f));
+                ring(canvas,cx,cy,r*(.78f+.23f*t),0,360,tapped?ACCENT:AMBER,(int)(150*(1-t)),2f);
+            }
+            if(isShown()&&isAttachedToWindow()&&(pending||tapped||success||uncertain||failed||cancelled||transition||("air".equals(key)&&active)))postInvalidateDelayed(32);
+        }
+    }
+
     private void activate(String key){
         try{
-            if(key.equals("refresh")){DriveDeckUi.refresh(DriveDeckUi.field(root,"panel"));return;}
             List<?> actions=(List<?>)DriveDeckUi.field(root,"allControls");int idx=actualIndex(key,actions);
-            if(idx<0||!(Boolean)DriveDeckUi.field(actions.get(idx),"enabled")){if(VwLiveBridge.supports(root,key)){VwLiveBridge.confirm(root,key,TITLES[index(key)]);return;}Toast.makeText(getContext(),"官方车控暂不可用「"+TITLES[index(key)]+"」",Toast.LENGTH_SHORT).show();return;}
-            DriveDeckUi.call(root,"cancelControlConfirmation",new Class<?>[0]);DriveDeckUi.setField(root,"dockPage",idx/4);DriveDeckUi.call(root,"buildDock",new Class<?>[]{List.class},actions);
+            if(idx<0||!(Boolean)DriveDeckUi.field(actions.get(idx),"enabled")){
+                if(VwLiveBridge.supports(root,key)){VwLiveBridge.confirm(root,key,TITLES[index(key)]);return;}
+                setFeedback(key,"unavailable","官方车控暂不可用");return;
+            }
+            legacyKey=key;setFeedback(key,"pending","正在提交给官方控件");
+            DriveDeckUi.call(root,"cancelControlConfirmation",new Class<?>[0]);
+            DriveDeckUi.setField(root,"dockPage",idx/4);DriveDeckUi.call(root,"buildDock",new Class<?>[]{List.class},actions);
             LinearLayout dock=(LinearLayout)DriveDeckUi.field(root,"dock");dock.setVisibility(View.VISIBLE);dock.setAlpha(0f);
-            View target=dock.getChildAt(idx%4);if(target!=null)target.performClick();
-        }catch(Exception error){android.util.Log.w("DriveDeck","control activation",error);Toast.makeText(getContext(),"车控卡片暂不可用",Toast.LENGTH_SHORT).show();}
+            View target=dock.getChildAt(idx%4);
+            if(target==null||!target.performClick()){legacyKey=null;setFeedback(key,"failed","官方控件未响应");}
+        }catch(Exception error){legacyKey=null;android.util.Log.w("DriveDeck","control activation",error);setFeedback(key,"failed","车控卡片暂不可用");}
+    }
+
+    static boolean showSafety(FrameLayout root,String key,String message,Runnable confirm,Runnable cancel){
+        ControlPager pager=root.findViewWithTag("deck-controls");
+        if(pager==null||!pager.isAttachedToWindow())return false;
+        pager.presentSafety(key,message,confirm,cancel);return true;
+    }
+
+    private GradientDrawable rounded(int color,int radius,int stroke){
+        GradientDrawable d=new GradientDrawable();d.setColor(color);d.setCornerRadius(DriveDeckUi.dp(getContext(),radius));
+        if(stroke!=0)d.setStroke(1,stroke);
+        return d;
+    }
+
+    private void presentSafety(String key,String message,Runnable confirm,Runnable cancel){
+        if(safetyBar!=null)removeView(safetyBar);
+        safetyCancel=cancel;
+        LinearLayout bar=new LinearLayout(getContext());bar.setGravity(Gravity.CENTER_VERTICAL);
+        int pad=DriveDeckUi.dp(getContext(),8);bar.setPadding(pad,0,pad,0);
+        bar.setBackground(rounded(0xff112529,16,0xff8f6a39));bar.setClickable(true);
+        ImageView glyph=new ImageView(getContext());glyph.setImageBitmap(icon(key));glyph.setImageTintList(ColorStateList.valueOf(AMBER));glyph.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        bar.addView(glyph,new LinearLayout.LayoutParams(DriveDeckUi.dp(getContext(),29),-1));
+        TextView label=new TextView(getContext());label.setText("确认周边安全");label.setTextColor(AMBER);label.setTextSize(13);label.setGravity(Gravity.CENTER);
+        bar.addView(label,new LinearLayout.LayoutParams(0,-1,1));
+        TextView no=safetyButton("×",DEFAULT,"取消");TextView yes=safetyButton("✓",ACCENT,message+" 确认");
+        bar.addView(no,new LinearLayout.LayoutParams(DriveDeckUi.dp(getContext(),41),-1));
+        bar.addView(yes,new LinearLayout.LayoutParams(DriveDeckUi.dp(getContext(),41),-1));
+        no.setOnClickListener(v->{dismissSafety();cancel.run();});
+        yes.setOnClickListener(v->{dismissSafety();confirm.run();});
+        safetyBar=bar;
+        addView(bar,new FrameLayout.LayoutParams(-1,-1));
+        bar.setAlpha(0);bar.setTranslationY(getHeight()*.18f);
+        bar.animate().alpha(1).translationY(0).setDuration(180).start();
+        setFeedback(key,"confirm",message);
+    }
+
+    private TextView safetyButton(String glyph,int color,String description){
+        TextView button=new TextView(getContext());button.setText(glyph);button.setTextSize(26);button.setTextColor(color);
+        button.setGravity(Gravity.CENTER);button.setContentDescription(description);return button;
+    }
+
+    private void dismissSafety(){
+        if(safetyBar!=null){removeView(safetyBar);safetyBar=null;}
+        safetyCancel=null;
+    }
+    @Override protected void onDetachedFromWindow(){
+        Runnable cancel=safetyCancel;dismissSafety();if(cancel!=null)cancel.run();
+        super.onDetachedFromWindow();
     }
 
     @Override public boolean onInterceptTouchEvent(MotionEvent event){
+        if(safetyBar!=null)return false;
         if(animating)return true;
         if(event.getActionMasked()==MotionEvent.ACTION_DOWN){
             touchX=event.getX();touchY=event.getY();swiping=false;direction=0;return false;
@@ -203,6 +377,6 @@ public final class ControlPager extends FrameLayout {
     }
     @Override protected void onSizeChanged(int w,int h,int ow,int oh){
         super.onSizeChanged(w,h,ow,oh);
-        if(h!=oh){lastState[0]="";lastState[1]="";post(this::update);}
+        if(h!=oh)post(this::update);
     }
 }
