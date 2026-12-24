@@ -92,7 +92,7 @@ final class VwLiveBridge {
         if("off".equals(power))mode="";
         JSONObject resultData=new JSONObject().put("range",range).put("unit",unit).put("readings",facts)
                 .put("climate",mode).put("climatePower",power).put("updated","");
-        for(String name:new String[]{"doorUnlocked","windowOpen","trunkOpen","targetTemp","cabinTemp"}){
+        for(String name:new String[]{"doorUnlocked","windowOpen","trunkOpen","remoteStartPending","targetTemp","cabinTemp"}){
             if(tree.has(name))resultData.put(name,tree.get(name));
             else if(sameSession&&prior.data.has(name))resultData.put(name,prior.data.get(name));
         }
@@ -159,6 +159,7 @@ final class VwLiveBridge {
             case "lock":return data.optBoolean("doorUnlocked");
             case "window":return data.optBoolean("windowOpen");
             case "trunk":return data.optBoolean("trunkOpen");
+            case "start":return data.optBoolean("remoteStartPending");
             default:return false;
         }
     }
@@ -233,7 +234,7 @@ final class VwLiveBridge {
                     +"; triggerMs="+Math.max(0,result.optLong("triggerAt")-actionStartedAt);
         }
         Log.i("DriveDeckVW","vehicle action "+key+": "+status+" "+message+timing);
-        if("confirm".equals(status)&&"trunk".equals(key)){
+        if("confirm".equals(status)){
             boolean displayed=ControlPager.showSafety(root,key,message,
                     ()->resolveSafety(root,key,display,true),
                     ()->resolveSafety(root,key,display,false));
@@ -258,6 +259,7 @@ final class VwLiveBridge {
             try{
                 if(result.has("active")&&"window".equals(key))current.data.put("windowOpen",result.getBoolean("active"));
                 if(result.has("active")&&"trunk".equals(key))current.data.put("trunkOpen",result.getBoolean("active"));
+                if(result.has("active")&&"start".equals(key))current.data.put("remoteStartPending",result.getBoolean("active"));
                 if(("warm".equals(key)||"cool".equals(key))&&result.has("active")){
                     boolean active=result.getBoolean("active");
                     current.data.put("climate",active?("warm".equals(key)?"heat":"cool"):"");

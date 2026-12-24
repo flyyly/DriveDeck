@@ -280,7 +280,9 @@ public final class ControlPager extends FrameLayout {
         bar.setBackground(rounded(0xff112529,16,0xff8f6a39));bar.setClickable(true);
         ImageView glyph=new ImageView(getContext());glyph.setImageBitmap(icon(key));glyph.setImageTintList(ColorStateList.valueOf(AMBER));glyph.setScaleType(ImageView.ScaleType.FIT_CENTER);
         bar.addView(glyph,new LinearLayout.LayoutParams(DriveDeckUi.dp(getContext(),29),-1));
-        TextView label=new TextView(getContext());label.setText("确认周边安全");label.setTextColor(AMBER);label.setTextSize(13);label.setGravity(Gravity.CENTER);
+        TextView label=new TextView(getContext());
+        label.setText(message);label.setTextColor(AMBER);label.setTextSize(13);
+        label.setMaxLines(2);label.setGravity(Gravity.CENTER);
         bar.addView(label,new LinearLayout.LayoutParams(0,-1,1));
         TextView no=safetyButton("×",DEFAULT,"取消");TextView yes=safetyButton("确认",ACCENT,message+" 确认");
         bar.addView(no,new LinearLayout.LayoutParams(DriveDeckUi.dp(getContext(),41),-1));

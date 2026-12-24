@@ -762,7 +762,7 @@
 .method private dismissSafety()V
     .locals 2
 
-    .line 303
+    .line 305
     iget-object v0, p0, Lcom/drivedeck/rear/ControlPager;->safetyBar:Landroid/widget/LinearLayout;
 
     const/4 v1, 0x0
@@ -775,18 +775,18 @@
 
     iput-object v1, p0, Lcom/drivedeck/rear/ControlPager;->safetyBar:Landroid/widget/LinearLayout;
 
-    .line 304
+    .line 306
     :cond_0
     iput-object v1, p0, Lcom/drivedeck/rear/ControlPager;->safetyCancel:Ljava/lang/Runnable;
 
-    .line 305
+    .line 307
     return-void
 .end method
 
 .method private drag(F)V
     .locals 5
 
-    .line 340
+    .line 342
     invoke-virtual {p0}, Lcom/drivedeck/rear/ControlPager;->getWidth()I
 
     move-result v0
@@ -795,7 +795,7 @@
 
     return-void
 
-    .line 341
+    .line 343
     :cond_0
     const/4 v1, 0x0
 
@@ -815,7 +815,7 @@
     :goto_0
     iput v1, p0, Lcom/drivedeck/rear/ControlPager;->direction:I
 
-    .line 342
+    .line 344
     neg-int v1, v0
 
     int-to-float v1, v1
@@ -830,7 +830,7 @@
 
     move-result p1
 
-    .line 343
+    .line 345
     iget-object v1, p0, Lcom/drivedeck/rear/ControlPager;->rows:[Landroid/widget/LinearLayout;
 
     iget v3, p0, Lcom/drivedeck/rear/ControlPager;->page:I
@@ -845,15 +845,15 @@
 
     aget-object v2, v3, v2
 
-    .line 344
+    .line 346
     const/4 v3, 0x0
 
     invoke-virtual {v2, v3}, Landroid/widget/LinearLayout;->setVisibility(I)V
 
-    .line 345
+    .line 347
     invoke-virtual {v1, p1}, Landroid/widget/LinearLayout;->setTranslationX(F)V
 
-    .line 346
+    .line 348
     iget v1, p0, Lcom/drivedeck/rear/ControlPager;->direction:I
 
     mul-int/2addr v1, v0
@@ -864,7 +864,7 @@
 
     invoke-virtual {v2, p1}, Landroid/widget/LinearLayout;->setTranslationX(F)V
 
-    .line 347
+    .line 349
     return-void
 .end method
 
@@ -1491,9 +1491,8 @@
 
     invoke-direct {v1, v4}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    const-string v4, "\u786e\u8ba4\u5468\u8fb9\u5b89\u5168"
-
-    invoke-virtual {v1, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    .line 284
+    invoke-virtual {v1, p2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     invoke-virtual {v1, v2}, Landroid/widget/TextView;->setTextColor(I)V
 
@@ -1501,11 +1500,16 @@
 
     invoke-virtual {v1, v2}, Landroid/widget/TextView;->setTextSize(F)V
 
+    .line 285
+    const/4 v2, 0x2
+
+    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setMaxLines(I)V
+
     const/16 v2, 0x11
 
     invoke-virtual {v1, v2}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 284
+    .line 286
     new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
 
     const/high16 v4, 0x3f800000    # 1.0f
@@ -1514,7 +1518,7 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 285
+    .line 287
     const v1, -0xc0d11
 
     const-string v2, "\u53d6\u6d88"
@@ -1551,7 +1555,7 @@
 
     move-result-object v2
 
-    .line 286
+    .line 288
     new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-virtual {p0}, Lcom/drivedeck/rear/ControlPager;->getContext()Landroid/content/Context;
@@ -1568,7 +1572,7 @@
 
     invoke-virtual {v0, v1, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 287
+    .line 289
     new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-virtual {p0}, Lcom/drivedeck/rear/ControlPager;->getContext()Landroid/content/Context;
@@ -1583,31 +1587,31 @@
 
     invoke-virtual {v0, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 288
+    .line 290
     new-instance v3, Lcom/drivedeck/rear/ControlPager$$ExternalSyntheticLambda2;
 
     invoke-direct {v3, p0, p4}, Lcom/drivedeck/rear/ControlPager$$ExternalSyntheticLambda2;-><init>(Lcom/drivedeck/rear/ControlPager;Ljava/lang/Runnable;)V
 
     invoke-virtual {v1, v3}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 289
+    .line 291
     new-instance p4, Lcom/drivedeck/rear/ControlPager$$ExternalSyntheticLambda3;
 
     invoke-direct {p4, p0, p3}, Lcom/drivedeck/rear/ControlPager$$ExternalSyntheticLambda3;-><init>(Lcom/drivedeck/rear/ControlPager;Ljava/lang/Runnable;)V
 
     invoke-virtual {v2, p4}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 290
+    .line 292
     iput-object v0, p0, Lcom/drivedeck/rear/ControlPager;->safetyBar:Landroid/widget/LinearLayout;
 
-    .line 291
+    .line 293
     new-instance p3, Landroid/widget/FrameLayout$LayoutParams;
 
     invoke-direct {p3, v6, v6}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
 
     invoke-virtual {p0, v0, p3}, Lcom/drivedeck/rear/ControlPager;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 292
+    .line 294
     const/4 p3, 0x0
 
     invoke-virtual {v0, p3}, Landroid/widget/LinearLayout;->setAlpha(F)V
@@ -1624,7 +1628,7 @@
 
     invoke-virtual {v0, p4}, Landroid/widget/LinearLayout;->setTranslationY(F)V
 
-    .line 293
+    .line 295
     invoke-virtual {v0}, Landroid/widget/LinearLayout;->animate()Landroid/view/ViewPropertyAnimator;
 
     move-result-object p4
@@ -1645,12 +1649,12 @@
 
     invoke-virtual {p3}, Landroid/view/ViewPropertyAnimator;->start()V
 
-    .line 294
+    .line 296
     const-string p3, "confirm"
 
     invoke-direct {p0, p1, p3, p2}, Lcom/drivedeck/rear/ControlPager;->setFeedback(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 295
+    .line 297
     return-void
 .end method
 
@@ -1693,7 +1697,7 @@
 .method private safetyButton(Ljava/lang/String;ILjava/lang/String;)Landroid/widget/TextView;
     .locals 2
 
-    .line 298
+    .line 300
     new-instance v0, Landroid/widget/TextView;
 
     invoke-virtual {p0}, Lcom/drivedeck/rear/ControlPager;->getContext()Landroid/content/Context;
@@ -1724,7 +1728,7 @@
 
     invoke-virtual {v0, p2}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 299
+    .line 301
     const/16 p1, 0x11
 
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setGravity(I)V
@@ -1795,12 +1799,12 @@
 .method private scheduleVehicleRead()V
     .locals 1
 
-    .line 317
+    .line 319
     iget-object v0, p0, Lcom/drivedeck/rear/ControlPager;->readVehicle:Ljava/lang/Runnable;
 
     invoke-virtual {p0, v0}, Lcom/drivedeck/rear/ControlPager;->removeCallbacks(Ljava/lang/Runnable;)Z
 
-    .line 318
+    .line 320
     invoke-virtual {p0}, Lcom/drivedeck/rear/ControlPager;->isAttachedToWindow()Z
 
     move-result v0
@@ -1825,7 +1829,7 @@
 
     invoke-virtual {p0, v0}, Lcom/drivedeck/rear/ControlPager;->post(Ljava/lang/Runnable;)Z
 
-    .line 319
+    .line 321
     :cond_0
     return-void
 .end method
@@ -2355,14 +2359,14 @@
 .method private settle(Z)V
     .locals 7
 
-    .line 350
+    .line 352
     iget-boolean v0, p0, Lcom/drivedeck/rear/ControlPager;->swiping:Z
 
     if-nez v0, :cond_0
 
     return-void
 
-    .line 351
+    .line 353
     :cond_0
     iget v0, p0, Lcom/drivedeck/rear/ControlPager;->page:I
 
@@ -2372,7 +2376,7 @@
 
     rsub-int/lit8 v1, v1, 0x1
 
-    .line 352
+    .line 354
     iget v3, p0, Lcom/drivedeck/rear/ControlPager;->direction:I
 
     invoke-virtual {p0}, Lcom/drivedeck/rear/ControlPager;->getWidth()I
@@ -2383,21 +2387,21 @@
 
     int-to-float v3, v3
 
-    .line 353
+    .line 355
     iput-boolean v2, p0, Lcom/drivedeck/rear/ControlPager;->animating:Z
 
     const/4 v2, 0x0
 
     iput-boolean v2, p0, Lcom/drivedeck/rear/ControlPager;->swiping:Z
 
-    .line 354
+    .line 356
     new-instance v2, Landroid/view/animation/DecelerateInterpolator;
 
     const/high16 v4, 0x3fc00000    # 1.5f
 
     invoke-direct {v2, v4}, Landroid/view/animation/DecelerateInterpolator;-><init>(F)V
 
-    .line 355
+    .line 357
     iget-object v4, p0, Lcom/drivedeck/rear/ControlPager;->rows:[Landroid/widget/LinearLayout;
 
     aget-object v0, v4, v0
@@ -2434,7 +2438,7 @@
 
     invoke-virtual {v0}, Landroid/view/ViewPropertyAnimator;->start()V
 
-    .line 356
+    .line 358
     iget-object v0, p0, Lcom/drivedeck/rear/ControlPager;->rows:[Landroid/widget/LinearLayout;
 
     aget-object v0, v0, v1
@@ -2468,10 +2472,10 @@
 
     move-result-object p1
 
-    .line 361
+    .line 363
     invoke-virtual {p1}, Landroid/view/ViewPropertyAnimator;->start()V
 
-    .line 362
+    .line 364
     return-void
 .end method
 
@@ -2530,7 +2534,7 @@
 .method synthetic lambda$presentSafety$0$com-drivedeck-rear-ControlPager(Ljava/lang/Runnable;Landroid/view/View;)V
     .locals 0
 
-    .line 288
+    .line 290
     invoke-direct {p0}, Lcom/drivedeck/rear/ControlPager;->dismissSafety()V
 
     invoke-interface {p1}, Ljava/lang/Runnable;->run()V
@@ -2541,7 +2545,7 @@
 .method synthetic lambda$presentSafety$1$com-drivedeck-rear-ControlPager(Ljava/lang/Runnable;Landroid/view/View;)V
     .locals 0
 
-    .line 289
+    .line 291
     invoke-direct {p0}, Lcom/drivedeck/rear/ControlPager;->dismissSafety()V
 
     invoke-interface {p1}, Ljava/lang/Runnable;->run()V
@@ -2552,7 +2556,7 @@
 .method synthetic lambda$settle$2$com-drivedeck-rear-ControlPager(ZI)V
     .locals 2
 
-    .line 357
+    .line 359
     if-eqz p1, :cond_0
 
     iput p2, p0, Lcom/drivedeck/rear/ControlPager;->page:I
@@ -2581,7 +2585,7 @@
 
     invoke-static {p2, p1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 358
+    .line 360
     :cond_0
     iget-object p1, p0, Lcom/drivedeck/rear/ControlPager;->rows:[Landroid/widget/LinearLayout;
 
@@ -2603,7 +2607,7 @@
 
     invoke-virtual {p1, v0}, Landroid/widget/LinearLayout;->setVisibility(I)V
 
-    .line 359
+    .line 361
     iget-object p1, p0, Lcom/drivedeck/rear/ControlPager;->rows:[Landroid/widget/LinearLayout;
 
     iget v1, p0, Lcom/drivedeck/rear/ControlPager;->page:I
@@ -2626,39 +2630,39 @@
 
     invoke-virtual {p1, p2}, Landroid/widget/LinearLayout;->setTranslationX(F)V
 
-    .line 360
+    .line 362
     iput-boolean v0, p0, Lcom/drivedeck/rear/ControlPager;->animating:Z
 
     iput v0, p0, Lcom/drivedeck/rear/ControlPager;->direction:I
 
     invoke-virtual {p0}, Lcom/drivedeck/rear/ControlPager;->update()V
 
-    .line 361
+    .line 363
     return-void
 .end method
 
 .method protected onAttachedToWindow()V
     .locals 0
 
-    .line 307
+    .line 309
     invoke-super {p0}, Landroid/widget/FrameLayout;->onAttachedToWindow()V
 
-    .line 308
+    .line 310
     invoke-direct {p0}, Lcom/drivedeck/rear/ControlPager;->scheduleVehicleRead()V
 
-    .line 309
+    .line 311
     return-void
 .end method
 
 .method protected onDetachedFromWindow()V
     .locals 1
 
-    .line 322
+    .line 324
     iget-object v0, p0, Lcom/drivedeck/rear/ControlPager;->readVehicle:Ljava/lang/Runnable;
 
     invoke-virtual {p0, v0}, Lcom/drivedeck/rear/ControlPager;->removeCallbacks(Ljava/lang/Runnable;)Z
 
-    .line 323
+    .line 325
     iget-object v0, p0, Lcom/drivedeck/rear/ControlPager;->safetyCancel:Ljava/lang/Runnable;
 
     invoke-direct {p0}, Lcom/drivedeck/rear/ControlPager;->dismissSafety()V
@@ -2667,18 +2671,18 @@
 
     invoke-interface {v0}, Ljava/lang/Runnable;->run()V
 
-    .line 324
+    .line 326
     :cond_0
     invoke-super {p0}, Landroid/widget/FrameLayout;->onDetachedFromWindow()V
 
-    .line 325
+    .line 327
     return-void
 .end method
 
 .method public onInterceptTouchEvent(Landroid/view/MotionEvent;)Z
     .locals 5
 
-    .line 328
+    .line 330
     iget-object v0, p0, Lcom/drivedeck/rear/ControlPager;->safetyBar:Landroid/widget/LinearLayout;
 
     const/4 v1, 0x0
@@ -2687,7 +2691,7 @@
 
     return v1
 
-    .line 329
+    .line 331
     :cond_0
     iget-boolean v0, p0, Lcom/drivedeck/rear/ControlPager;->animating:Z
 
@@ -2697,7 +2701,7 @@
 
     return v2
 
-    .line 330
+    .line 332
     :cond_1
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getActionMasked()I
 
@@ -2705,7 +2709,7 @@
 
     if-nez v0, :cond_2
 
-    .line 331
+    .line 333
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getX()F
 
     move-result v0
@@ -2724,7 +2728,7 @@
 
     return v1
 
-    .line 333
+    .line 335
     :cond_2
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getActionMasked()I
 
@@ -2792,7 +2796,7 @@
 
     if-lez v0, :cond_3
 
-    .line 334
+    .line 336
     iput-boolean v2, p0, Lcom/drivedeck/rear/ControlPager;->swiping:Z
 
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getX()F
@@ -2807,7 +2811,7 @@
 
     return v2
 
-    .line 336
+    .line 338
     :cond_3
     return v1
 .end method
@@ -2815,10 +2819,10 @@
 .method protected onSizeChanged(IIII)V
     .locals 0
 
-    .line 379
+    .line 381
     invoke-super {p0, p1, p2, p3, p4}, Landroid/widget/FrameLayout;->onSizeChanged(IIII)V
 
-    .line 380
+    .line 382
     if-eq p2, p4, :cond_0
 
     new-instance p1, Lcom/drivedeck/rear/ControlPager$$ExternalSyntheticLambda0;
@@ -2827,7 +2831,7 @@
 
     invoke-virtual {p0, p1}, Lcom/drivedeck/rear/ControlPager;->post(Ljava/lang/Runnable;)Z
 
-    .line 381
+    .line 383
     :cond_0
     return-void
 .end method
@@ -2835,7 +2839,7 @@
 .method public onTouchEvent(Landroid/view/MotionEvent;)Z
     .locals 4
 
-    .line 365
+    .line 367
     iget-boolean v0, p0, Lcom/drivedeck/rear/ControlPager;->animating:Z
 
     const/4 v1, 0x1
@@ -2844,7 +2848,7 @@
 
     return v1
 
-    .line 366
+    .line 368
     :cond_0
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getActionMasked()I
 
@@ -2854,16 +2858,16 @@
 
     packed-switch v0, :pswitch_data_0
 
-    .line 375
+    .line 377
     return v1
 
-    .line 374
+    .line 376
     :pswitch_0
     invoke-direct {p0, v2}, Lcom/drivedeck/rear/ControlPager;->settle(Z)V
 
     return v1
 
-    .line 369
+    .line 371
     :pswitch_1
     iget-boolean v0, p0, Lcom/drivedeck/rear/ControlPager;->swiping:Z
 
@@ -2899,7 +2903,7 @@
 
     if-lez v0, :cond_2
 
-    .line 370
+    .line 372
     :cond_1
     iput-boolean v1, p0, Lcom/drivedeck/rear/ControlPager;->swiping:Z
 
@@ -2913,11 +2917,11 @@
 
     invoke-direct {p0, p1}, Lcom/drivedeck/rear/ControlPager;->drag(F)V
 
-    .line 371
+    .line 373
     :cond_2
     return v1
 
-    .line 373
+    .line 375
     :pswitch_2
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getX()F
 
@@ -2958,7 +2962,7 @@
 
     return v1
 
-    .line 367
+    .line 369
     :pswitch_3
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getX()F
 
@@ -2988,13 +2992,13 @@
 .method protected onWindowVisibilityChanged(I)V
     .locals 0
 
-    .line 312
+    .line 314
     invoke-super {p0, p1}, Landroid/widget/FrameLayout;->onWindowVisibilityChanged(I)V
 
-    .line 313
+    .line 315
     invoke-direct {p0}, Lcom/drivedeck/rear/ControlPager;->scheduleVehicleRead()V
 
-    .line 314
+    .line 316
     return-void
 .end method
 
