@@ -48,6 +48,8 @@
 
 .field private static final TEMP:Ljava/util/regex/Pattern;
 
+.field private static final UNLOCK_AND_START:Ljava/lang/String; = "\u89e3\u9501\u542f\u52a8"
+
 .field private static final UNLOCK_PROMPT:Ljava/lang/String; = "\u8fdc\u7a0b\u89e3\u9501\uff0c\u662f\u5426\u540c\u65f6\u542f\u52a8\u8f66\u8f86\uff1f"
 
 
@@ -55,7 +57,7 @@
 .method static constructor <clinit>()V
     .locals 3
 
-    .line 38
+    .line 42
     const-string v0, "(?:100|[0-9]{1,2})\\s*[%\uff05]"
 
     invoke-static {v0}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
@@ -64,7 +66,7 @@
 
     sput-object v0, Lcom/drivedeck/rear/VwLiveCommand;->BATTERY:Ljava/util/regex/Pattern;
 
-    .line 39
+    .line 43
     const-string v0, "^\\s*([0-9]{1,4})\\s*km\\s*\u5269\u4f59\u7535\u91cf\\s*((?:100|[0-9]{1,2})\\s*[%\uff05])"
 
     const/4 v1, 0x2
@@ -75,21 +77,21 @@
 
     sput-object v0, Lcom/drivedeck/rear/VwLiveCommand;->COMPACT:Ljava/util/regex/Pattern;
 
-    .line 41
+    .line 45
     new-instance v0, Ljava/util/LinkedHashMap;
 
     invoke-direct {v0}, Ljava/util/LinkedHashMap;-><init>()V
 
     sput-object v0, Lcom/drivedeck/rear/VwLiveCommand;->CONTROL_IDS:Ljava/util/Map;
 
-    .line 42
+    .line 46
     new-instance v0, Ljava/util/LinkedHashMap;
 
     invoke-direct {v0}, Ljava/util/LinkedHashMap;-><init>()V
 
     sput-object v0, Lcom/drivedeck/rear/VwLiveCommand;->CONTROL_LABELS:Ljava/util/Map;
 
-    .line 44
+    .line 48
     const-string v0, "door"
 
     const-string v1, "\u8f66\u9501"
@@ -98,21 +100,21 @@
 
     invoke-static {v2, v0, v1}, Lcom/drivedeck/rear/VwLiveCommand;->register(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 45
+    .line 49
     const-string v0, "window"
 
     const-string v1, "\u8f66\u7a97"
 
     invoke-static {v0, v0, v1}, Lcom/drivedeck/rear/VwLiveCommand;->register(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 46
+    .line 50
     const-string v0, "trunk"
 
     const-string v1, "\u540e\u5907\u7bb1"
 
     invoke-static {v0, v0, v1}, Lcom/drivedeck/rear/VwLiveCommand;->register(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 47
+    .line 51
     const-string v0, "honk"
 
     const-string v1, "\u9e23\u7b1b"
@@ -121,21 +123,21 @@
 
     invoke-static {v2, v0, v1}, Lcom/drivedeck/rear/VwLiveCommand;->register(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 48
+    .line 52
     const-string v0, "flash"
 
     const-string v1, "\u95ea\u706f"
 
     invoke-static {v0, v0, v1}, Lcom/drivedeck/rear/VwLiveCommand;->register(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 49
+    .line 53
     const-string v0, "start"
 
     const-string v1, "\u8fdc\u7a0b\u542f\u52a8"
 
     invoke-static {v0, v0, v1}, Lcom/drivedeck/rear/VwLiveCommand;->register(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 50
+    .line 54
     const-string v0, "tempLock"
 
     const-string v1, "\u4e34\u505c"
@@ -144,7 +146,7 @@
 
     invoke-static {v2, v0, v1}, Lcom/drivedeck/rear/VwLiveCommand;->register(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 51
+    .line 55
     const-string v0, "closeAllWindows"
 
     const-string v1, "\u4e00\u952e\u5347\u7a97"
@@ -153,7 +155,7 @@
 
     invoke-static {v2, v0, v1}, Lcom/drivedeck/rear/VwLiveCommand;->register(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 52
+    .line 56
     const-string v0, "behindSkySunShade"
 
     const-string v1, "\u906e\u9633\u5e18"
@@ -162,14 +164,14 @@
 
     invoke-static {v2, v0, v1}, Lcom/drivedeck/rear/VwLiveCommand;->register(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 53
+    .line 57
     const-string v0, "sunroof"
 
     const-string v1, "\u5929\u7a97"
 
     invoke-static {v0, v0, v1}, Lcom/drivedeck/rear/VwLiveCommand;->register(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 54
+    .line 58
     const-string v0, "trunkPower"
 
     const-string v1, "12V\u7535\u6e90"
@@ -178,7 +180,7 @@
 
     invoke-static {v2, v0, v1}, Lcom/drivedeck/rear/VwLiveCommand;->register(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 55
+    .line 59
     const-string v0, "batteryWarm"
 
     const-string v1, "\u7535\u6c60\u9884\u70ed"
@@ -187,7 +189,7 @@
 
     invoke-static {v2, v0, v1}, Lcom/drivedeck/rear/VwLiveCommand;->register(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 56
+    .line 60
     const-string v0, "quickWarm"
 
     const-string v1, "\u6781\u901f\u5347\u6e29"
@@ -196,7 +198,7 @@
 
     invoke-static {v2, v0, v1}, Lcom/drivedeck/rear/VwLiveCommand;->register(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 57
+    .line 61
     const-string v0, "quickCool"
 
     const-string v1, "\u6781\u901f\u964d\u6e29"
@@ -205,7 +207,7 @@
 
     invoke-static {v2, v0, v1}, Lcom/drivedeck/rear/VwLiveCommand;->register(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 299
+    .line 360
     const-string v0, "(-?[0-9]{1,2}(?:\\.[0-9]+)?)\\s*(?:\u2103|\u00b0C)"
 
     invoke-static {v0}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
@@ -214,7 +216,7 @@
 
     sput-object v0, Lcom/drivedeck/rear/VwLiveCommand;->TEMP:Ljava/util/regex/Pattern;
 
-    .line 475
+    .line 549
     const-string v0, "\u8bf7\u786e\u8ba4\u5468\u8fb9\u5b89\u5168\uff0c\u662f\u5426\u5f00\u542f\uff1f"
 
     const-string v1, "\u8bf7\u786e\u8ba4\u5468\u8fb9\u5b89\u5168\uff0c\u662f\u5426\u5173\u95ed\uff1f"
@@ -231,7 +233,7 @@
 .method public constructor <init>()V
     .locals 0
 
-    .line 27
+    .line 30
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -245,7 +247,7 @@
         }
     .end annotation
 
-    .line 27
+    .line 30
     invoke-static {p0}, Lcom/drivedeck/rear/VwLiveCommand;->vehicleRoot(Lcom/drivedeck/rear/VwLiveCommand$Session;)Landroid/view/accessibility/AccessibilityNodeInfo;
 
     move-result-object p0
@@ -256,7 +258,7 @@
 .method static synthetic access$100(Landroid/view/accessibility/AccessibilityNodeInfo;)Z
     .locals 0
 
-    .line 27
+    .line 30
     invoke-static {p0}, Lcom/drivedeck/rear/VwLiveCommand;->mainPage(Landroid/view/accessibility/AccessibilityNodeInfo;)Z
 
     move-result p0
@@ -267,7 +269,7 @@
 .method static synthetic access$200(Landroid/view/accessibility/AccessibilityNodeInfo;Ljava/lang/String;)Landroid/view/accessibility/AccessibilityNodeInfo;
     .locals 0
 
-    .line 27
+    .line 30
     invoke-static {p0, p1}, Lcom/drivedeck/rear/VwLiveCommand;->findShortcut(Landroid/view/accessibility/AccessibilityNodeInfo;Ljava/lang/String;)Landroid/view/accessibility/AccessibilityNodeInfo;
 
     move-result-object p0
@@ -278,7 +280,7 @@
 .method static synthetic access$300(Landroid/view/accessibility/AccessibilityNodeInfo;)Ljava/lang/String;
     .locals 0
 
-    .line 27
+    .line 30
     invoke-static {p0}, Lcom/drivedeck/rear/VwLiveCommand;->label(Landroid/view/accessibility/AccessibilityNodeInfo;)Ljava/lang/String;
 
     move-result-object p0
@@ -294,7 +296,7 @@
         }
     .end annotation
 
-    .line 401
+    .line 461
     iget v0, p0, Lcom/drivedeck/rear/VwLiveCommand$Session;->display:I
 
     const-string v1, "not_ready"
@@ -311,7 +313,7 @@
 
     return-object p0
 
-    .line 402
+    .line 462
     :cond_0
     sget-object v0, Lcom/drivedeck/rear/VwLiveCommand;->CONTROL_LABELS:Ljava/util/Map;
 
@@ -331,26 +333,26 @@
 
     return-object p0
 
-    .line 403
+    .line 463
     :cond_1
     invoke-static {p0}, Lcom/drivedeck/rear/VwLiveCommand;->vehicleRoot(Lcom/drivedeck/rear/VwLiveCommand$Session;)Landroid/view/accessibility/AccessibilityNodeInfo;
 
     move-result-object v0
 
-    .line 404
+    .line 464
     if-nez v0, :cond_2
 
     invoke-virtual {p0}, Lcom/drivedeck/rear/VwLiveCommand$Session;->reconnect()Landroid/view/accessibility/AccessibilityNodeInfo;
 
     move-result-object v0
 
-    .line 405
+    .line 465
     :cond_2
     invoke-static {v0}, Lcom/drivedeck/rear/VwLiveCommand;->mainPage(Landroid/view/accessibility/AccessibilityNodeInfo;)Z
 
-    move-result v0
+    move-result v4
 
-    if-nez v0, :cond_3
+    if-nez v4, :cond_3
 
     const-string p0, "\u5b98\u65b9\u8f66\u8f86\u9875\u5c1a\u672a\u8fde\u63a5"
 
@@ -360,41 +362,81 @@
 
     return-object p0
 
-    .line 406
+    .line 466
     :cond_3
-    invoke-static {p0, p1}, Lcom/drivedeck/rear/VwLiveCommand;->locate(Lcom/drivedeck/rear/VwLiveCommand$Session;Ljava/lang/String;)Landroid/view/accessibility/AccessibilityNodeInfo;
+    invoke-static {v0, p1}, Lcom/drivedeck/rear/VwLiveCommand;->findShortcut(Landroid/view/accessibility/AccessibilityNodeInfo;Ljava/lang/String;)Landroid/view/accessibility/AccessibilityNodeInfo;
 
-    move-result-object v0
+    move-result-object v4
 
-    .line 407
-    if-nez v0, :cond_5
+    .line 467
+    invoke-static {v0, v4}, Lcom/drivedeck/rear/VwLiveCommand;->withinControls(Landroid/view/accessibility/AccessibilityNodeInfo;Landroid/view/accessibility/AccessibilityNodeInfo;)Z
 
+    move-result v5
+
+    if-nez v5, :cond_a
+
+    .line 468
     const-string v4, "warm"
 
     invoke-virtual {v4, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    move-result v4
+    move-result v5
 
-    if-nez v4, :cond_4
+    const-string v6, "cool"
 
-    const-string v4, "cool"
+    if-nez v5, :cond_4
 
-    invoke-virtual {v4, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {v6, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    move-result v4
+    move-result v5
 
-    if-eqz v4, :cond_5
+    if-eqz v5, :cond_5
 
     :cond_4
+    invoke-static {v0}, Lcom/drivedeck/rear/VwLiveCommand;->climateCard(Landroid/view/accessibility/AccessibilityNodeInfo;)Landroid/view/accessibility/AccessibilityNodeInfo;
+
+    move-result-object v5
+
+    if-eqz v5, :cond_5
+
+    .line 469
     invoke-static {p0, p1}, Lcom/drivedeck/rear/VwLiveCommand;->climateAction(Lcom/drivedeck/rear/VwLiveCommand$Session;Ljava/lang/String;)Lorg/json/JSONObject;
 
     move-result-object p0
 
     return-object p0
 
-    .line 408
+    .line 470
     :cond_5
-    if-nez v0, :cond_6
+    invoke-static {p0, p1, v0}, Lcom/drivedeck/rear/VwLiveCommand;->locate(Lcom/drivedeck/rear/VwLiveCommand$Session;Ljava/lang/String;Landroid/view/accessibility/AccessibilityNodeInfo;)Landroid/view/accessibility/AccessibilityNodeInfo;
+
+    move-result-object v0
+
+    .line 471
+    if-nez v0, :cond_7
+
+    invoke-virtual {v4, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v4
+
+    if-nez v4, :cond_6
+
+    invoke-virtual {v6, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v4
+
+    if-eqz v4, :cond_7
+
+    :cond_6
+    invoke-static {p0, p1}, Lcom/drivedeck/rear/VwLiveCommand;->climateAction(Lcom/drivedeck/rear/VwLiveCommand$Session;Ljava/lang/String;)Lorg/json/JSONObject;
+
+    move-result-object p0
+
+    return-object p0
+
+    .line 472
+    :cond_7
+    if-nez v0, :cond_8
 
     const-string p0, "\u8bf7\u5148\u5728\u5b98\u65b9 App \u7684\u9996\u9875\u6dfb\u52a0\u8be5\u5feb\u6377\u8f66\u63a7"
 
@@ -404,45 +446,52 @@
 
     return-object p0
 
-    .line 410
-    :cond_6
+    .line 473
+    :cond_8
     invoke-virtual {p0}, Lcom/drivedeck/rear/VwLiveCommand$Session;->root()Landroid/view/accessibility/AccessibilityNodeInfo;
 
     move-result-object v0
 
-    .line 411
+    .line 474
     invoke-static {v0, p1}, Lcom/drivedeck/rear/VwLiveCommand;->findShortcut(Landroid/view/accessibility/AccessibilityNodeInfo;Ljava/lang/String;)Landroid/view/accessibility/AccessibilityNodeInfo;
 
     move-result-object v4
 
-    .line 412
+    .line 475
     invoke-static {v0}, Lcom/drivedeck/rear/VwLiveCommand;->mainPage(Landroid/view/accessibility/AccessibilityNodeInfo;)Z
 
     move-result v5
 
-    if-eqz v5, :cond_f
+    if-eqz v5, :cond_9
 
     invoke-static {v0, v4}, Lcom/drivedeck/rear/VwLiveCommand;->withinControls(Landroid/view/accessibility/AccessibilityNodeInfo;Landroid/view/accessibility/AccessibilityNodeInfo;)Z
 
     move-result v5
 
-    if-nez v5, :cond_7
+    if-nez v5, :cond_a
 
-    goto/16 :goto_2
+    :cond_9
+    const-string p0, "\u5b98\u65b9\u5feb\u6377\u5165\u53e3\u6b63\u5728\u66f4\u65b0"
 
-    .line 413
-    :cond_7
+    invoke-static {v1, p0}, Lcom/drivedeck/rear/VwLiveCommand;->result(Ljava/lang/String;Ljava/lang/String;)Lorg/json/JSONObject;
+
+    move-result-object p0
+
+    return-object p0
+
+    .line 477
+    :cond_a
     const-string v5, "lock"
 
     invoke-virtual {v5, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v5
 
-    if-eqz v5, :cond_b
+    if-eqz v5, :cond_e
 
-    if-eqz p2, :cond_b
+    if-eqz p2, :cond_e
 
-    .line 414
+    .line 478
     invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
 
     move-result-wide v5
@@ -451,8 +500,8 @@
 
     add-long/2addr v5, v7
 
-    .line 415
-    :cond_8
+    .line 479
+    :cond_b
     invoke-virtual {v4}, Landroid/view/accessibility/AccessibilityNodeInfo;->isChecked()Z
 
     move-result v7
@@ -463,7 +512,7 @@
 
     const-string v9, "\u5b98\u65b9\u8f66\u9501\u6b63\u5728\u540c\u6b65"
 
-    if-eq v7, v8, :cond_a
+    if-eq v7, v8, :cond_d
 
     invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
 
@@ -471,45 +520,45 @@
 
     cmp-long v7, v7, v5
 
-    if-gez v7, :cond_a
+    if-gez v7, :cond_d
 
-    .line 416
+    .line 480
     const-wide/16 v7, 0x82
 
     invoke-static {v7, v8}, Landroid/os/SystemClock;->sleep(J)V
 
-    .line 417
+    .line 481
     invoke-virtual {p0}, Lcom/drivedeck/rear/VwLiveCommand$Session;->root()Landroid/view/accessibility/AccessibilityNodeInfo;
 
     move-result-object v0
 
-    .line 418
+    .line 482
     invoke-static {v0, p1}, Lcom/drivedeck/rear/VwLiveCommand;->findShortcut(Landroid/view/accessibility/AccessibilityNodeInfo;Ljava/lang/String;)Landroid/view/accessibility/AccessibilityNodeInfo;
 
     move-result-object v4
 
-    .line 419
+    .line 483
     invoke-static {v0}, Lcom/drivedeck/rear/VwLiveCommand;->mainPage(Landroid/view/accessibility/AccessibilityNodeInfo;)Z
 
     move-result v7
 
-    if-eqz v7, :cond_9
+    if-eqz v7, :cond_c
 
     invoke-static {v0, v4}, Lcom/drivedeck/rear/VwLiveCommand;->withinControls(Landroid/view/accessibility/AccessibilityNodeInfo;Landroid/view/accessibility/AccessibilityNodeInfo;)Z
 
     move-result v7
 
-    if-nez v7, :cond_8
+    if-nez v7, :cond_b
 
-    :cond_9
+    :cond_c
     invoke-static {v1, v9}, Lcom/drivedeck/rear/VwLiveCommand;->result(Ljava/lang/String;Ljava/lang/String;)Lorg/json/JSONObject;
 
     move-result-object p0
 
     return-object p0
 
-    .line 421
-    :cond_a
+    .line 485
+    :cond_d
     invoke-virtual {v4}, Landroid/view/accessibility/AccessibilityNodeInfo;->isChecked()Z
 
     move-result v1
@@ -518,7 +567,7 @@
 
     move-result p2
 
-    if-eq v1, p2, :cond_b
+    if-eq v1, p2, :cond_e
 
     const-string p0, "state_pending"
 
@@ -528,13 +577,13 @@
 
     return-object p0
 
-    .line 423
-    :cond_b
+    .line 487
+    :cond_e
     invoke-virtual {v4}, Landroid/view/accessibility/AccessibilityNodeInfo;->isChecked()Z
 
     move-result p2
 
-    .line 424
+    .line 488
     invoke-static {p2}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
 
     move-result-object v1
@@ -543,17 +592,17 @@
 
     move-result-object v0
 
-    .line 425
+    .line 489
     invoke-virtual {p0, v4}, Lcom/drivedeck/rear/VwLiveCommand$Session;->submit(Landroid/view/accessibility/AccessibilityNodeInfo;)Z
 
     move-result v1
 
-    if-nez v1, :cond_d
+    if-nez v1, :cond_10
 
-    .line 426
+    .line 490
     iget-boolean p0, p0, Lcom/drivedeck/rear/VwLiveCommand$Session;->submitted:Z
 
-    if-eqz p0, :cond_c
+    if-eqz p0, :cond_f
 
     const-string p0, "submitted"
 
@@ -565,25 +614,25 @@
 
     goto :goto_0
 
-    .line 427
-    :cond_c
+    .line 491
+    :cond_f
     const-string p0, "\u5b98\u65b9\u8f66\u63a7\u63a7\u4ef6\u5f53\u524d\u65e0\u6cd5\u64cd\u4f5c"
 
     invoke-static {v3, p0}, Lcom/drivedeck/rear/VwLiveCommand;->result(Ljava/lang/String;Ljava/lang/String;)Lorg/json/JSONObject;
 
     move-result-object p0
 
-    .line 426
+    .line 490
     :goto_0
     return-object p0
 
-    .line 428
-    :cond_d
+    .line 492
+    :cond_10
     invoke-static {p1}, Lcom/drivedeck/rear/VwLiveCommand;->isToggle(Ljava/lang/String;)Z
 
     move-result v1
 
-    if-eqz v1, :cond_e
+    if-eqz v1, :cond_11
 
     invoke-static {p2}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
 
@@ -591,22 +640,11 @@
 
     goto :goto_1
 
-    :cond_e
+    :cond_11
     const/4 p2, 0x0
 
     :goto_1
     invoke-static {p0, p1, p2, v0, v2}, Lcom/drivedeck/rear/VwLiveCommand;->receipt(Lcom/drivedeck/rear/VwLiveCommand$Session;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/String;Z)Lorg/json/JSONObject;
-
-    move-result-object p0
-
-    return-object p0
-
-    .line 412
-    :cond_f
-    :goto_2
-    const-string p0, "\u5b98\u65b9\u5feb\u6377\u5165\u53e3\u6b63\u5728\u66f4\u65b0"
-
-    invoke-static {v1, p0}, Lcom/drivedeck/rear/VwLiveCommand;->result(Ljava/lang/String;Ljava/lang/String;)Lorg/json/JSONObject;
 
     move-result-object p0
 
@@ -621,7 +659,7 @@
         }
     .end annotation
 
-    .line 432
+    .line 506
     invoke-virtual {p0}, Lcom/drivedeck/rear/VwLiveCommand$Session;->root()Landroid/view/accessibility/AccessibilityNodeInfo;
 
     move-result-object v0
@@ -630,7 +668,7 @@
 
     move-result-object v1
 
-    .line 433
+    .line 507
     const/4 v2, 0x0
 
     move v3, v2
@@ -640,13 +678,13 @@
 
     if-ge v3, v4, :cond_1
 
-    invoke-static {v0, v1}, Lcom/drivedeck/rear/VwLiveCommand;->withinControls(Landroid/view/accessibility/AccessibilityNodeInfo;Landroid/view/accessibility/AccessibilityNodeInfo;)Z
+    invoke-static {v0, v1}, Lcom/drivedeck/rear/VwLiveCommand;->climateCardVisible(Landroid/view/accessibility/AccessibilityNodeInfo;Landroid/view/accessibility/AccessibilityNodeInfo;)Z
 
     move-result v4
 
     if-nez v4, :cond_1
 
-    .line 434
+    .line 508
     invoke-static {v0, v1}, Lcom/drivedeck/rear/VwLiveCommand;->climateBelow(Landroid/view/accessibility/AccessibilityNodeInfo;Landroid/view/accessibility/AccessibilityNodeInfo;)Z
 
     move-result v4
@@ -659,13 +697,13 @@
 
     goto :goto_1
 
-    .line 435
+    .line 509
     :cond_0
     const-wide/16 v0, 0xb4
 
     invoke-static {v0, v1}, Landroid/os/SystemClock;->sleep(J)V
 
-    .line 436
+    .line 510
     invoke-virtual {p0}, Lcom/drivedeck/rear/VwLiveCommand$Session;->root()Landroid/view/accessibility/AccessibilityNodeInfo;
 
     move-result-object v0
@@ -674,15 +712,15 @@
 
     move-result-object v1
 
-    .line 433
+    .line 507
     add-int/lit8 v3, v3, 0x1
 
     goto :goto_0
 
-    .line 438
+    .line 512
     :cond_1
     :goto_1
-    invoke-static {v0, v1}, Lcom/drivedeck/rear/VwLiveCommand;->withinControls(Landroid/view/accessibility/AccessibilityNodeInfo;Landroid/view/accessibility/AccessibilityNodeInfo;)Z
+    invoke-static {v0, v1}, Lcom/drivedeck/rear/VwLiveCommand;->climateCardVisible(Landroid/view/accessibility/AccessibilityNodeInfo;Landroid/view/accessibility/AccessibilityNodeInfo;)Z
 
     move-result v0
 
@@ -700,7 +738,7 @@
 
     goto/16 :goto_5
 
-    .line 441
+    .line 515
     :cond_2
     const-string v0, "warm"
 
@@ -717,56 +755,56 @@
     :cond_3
     const-string v0, "_CarHvacModeState__quickCool"
 
-    .line 442
+    .line 516
     :goto_2
     move v1, v2
 
     :goto_3
-    const/16 v4, 0xa
+    const/16 v4, 0xe
 
     if-ge v1, v4, :cond_8
 
-    .line 443
-    const-wide/16 v4, 0x5a
+    .line 517
+    const-wide/16 v4, 0x41
 
     invoke-static {v4, v5}, Landroid/os/SystemClock;->sleep(J)V
 
-    .line 444
+    .line 518
     invoke-virtual {p0}, Lcom/drivedeck/rear/VwLiveCommand$Session;->root()Landroid/view/accessibility/AccessibilityNodeInfo;
 
     move-result-object v4
 
-    .line 445
+    .line 519
     invoke-static {v4, v0, v2}, Lcom/drivedeck/rear/VwLiveCommand;->findId(Landroid/view/accessibility/AccessibilityNodeInfo;Ljava/lang/String;I)Landroid/view/accessibility/AccessibilityNodeInfo;
 
     move-result-object v5
 
-    .line 446
+    .line 520
     invoke-static {v5, p1}, Lcom/drivedeck/rear/VwLiveCommand;->climateModeButton(Landroid/view/accessibility/AccessibilityNodeInfo;Ljava/lang/String;)Z
 
     move-result v6
 
     if-nez v6, :cond_4
 
-    .line 442
+    .line 516
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_3
 
-    .line 447
+    .line 521
     :cond_4
     invoke-virtual {v5}, Landroid/view/accessibility/AccessibilityNodeInfo;->isChecked()Z
 
     move-result v1
 
-    .line 448
+    .line 522
     invoke-virtual {p0, v5}, Lcom/drivedeck/rear/VwLiveCommand$Session;->submit(Landroid/view/accessibility/AccessibilityNodeInfo;)Z
 
     move-result v5
 
     if-nez v5, :cond_6
 
-    .line 449
+    .line 523
     iget-boolean p0, p0, Lcom/drivedeck/rear/VwLiveCommand$Session;->submitted:Z
 
     if-eqz p0, :cond_5
@@ -781,7 +819,7 @@
 
     goto :goto_4
 
-    .line 450
+    .line 524
     :cond_5
     const-string p0, "\u5b98\u65b9\u7a7a\u8c03\u6a21\u5f0f\u5f53\u524d\u65e0\u6cd5\u64cd\u4f5c"
 
@@ -789,11 +827,11 @@
 
     move-result-object p0
 
-    .line 449
+    .line 523
     :goto_4
     return-object p0
 
-    .line 451
+    .line 525
     :cond_6
     invoke-static {v1}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
 
@@ -811,7 +849,7 @@
 
     move-result-object p1
 
-    .line 452
+    .line 526
     const-string v1, "status"
 
     invoke-virtual {p1, v1}, Lorg/json/JSONObject;->optString(Ljava/lang/String;)Ljava/lang/String;
@@ -826,12 +864,12 @@
 
     if-nez v1, :cond_7
 
-    .line 453
+    .line 527
     invoke-virtual {p0}, Lcom/drivedeck/rear/VwLiveCommand$Session;->root()Landroid/view/accessibility/AccessibilityNodeInfo;
 
     move-result-object v1
 
-    .line 454
+    .line 528
     invoke-static {v1, v0, v2}, Lcom/drivedeck/rear/VwLiveCommand;->findId(Landroid/view/accessibility/AccessibilityNodeInfo;Ljava/lang/String;I)Landroid/view/accessibility/AccessibilityNodeInfo;
 
     move-result-object v0
@@ -840,11 +878,11 @@
 
     invoke-virtual {p0}, Lcom/drivedeck/rear/VwLiveCommand$Session;->back()V
 
-    .line 456
+    .line 530
     :cond_7
     return-object p1
 
-    .line 458
+    .line 532
     :cond_8
     const-string p0, "\u5b98\u65b9 App \u672a\u63d0\u4f9b\u6b64\u7a7a\u8c03\u6a21\u5f0f"
 
@@ -854,7 +892,7 @@
 
     return-object p0
 
-    .line 439
+    .line 513
     :cond_9
     :goto_5
     const-string p0, "\u5b98\u65b9\u7a7a\u8c03\u9875\u5f53\u524d\u4e0d\u53ef\u7528"
@@ -869,14 +907,14 @@
 .method private static climateBelow(Landroid/view/accessibility/AccessibilityNodeInfo;Landroid/view/accessibility/AccessibilityNodeInfo;)Z
     .locals 4
 
-    .line 238
+    .line 299
     const/4 v0, 0x1
 
     const/4 v1, 0x0
 
     if-eqz p1, :cond_1
 
-    .line 239
+    .line 300
     new-instance v2, Landroid/graphics/Rect;
 
     invoke-direct {v2}, Landroid/graphics/Rect;-><init>()V
@@ -889,7 +927,7 @@
 
     invoke-virtual {p0, v3}, Landroid/view/accessibility/AccessibilityNodeInfo;->getBoundsInScreen(Landroid/graphics/Rect;)V
 
-    .line 240
+    .line 301
     invoke-virtual {v2}, Landroid/graphics/Rect;->centerY()I
 
     move-result p0
@@ -924,7 +962,7 @@
     :goto_0
     return v0
 
-    .line 242
+    .line 303
     :cond_1
     sget-object p1, Lcom/drivedeck/rear/VwLiveCommand;->CONTROL_IDS:Ljava/util/Map;
 
@@ -954,7 +992,7 @@
 .method private static climateCard(Landroid/view/accessibility/AccessibilityNodeInfo;)Landroid/view/accessibility/AccessibilityNodeInfo;
     .locals 3
 
-    .line 310
+    .line 371
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
@@ -986,6 +1024,96 @@
     return-object p0
 .end method
 
+.method private static climateCardVisible(Landroid/view/accessibility/AccessibilityNodeInfo;Landroid/view/accessibility/AccessibilityNodeInfo;)Z
+    .locals 4
+
+    .line 496
+    const/4 v0, 0x0
+
+    if-eqz p0, :cond_2
+
+    if-nez p1, :cond_0
+
+    goto :goto_0
+
+    .line 497
+    :cond_0
+    new-instance v1, Landroid/graphics/Rect;
+
+    invoke-direct {v1}, Landroid/graphics/Rect;-><init>()V
+
+    new-instance v2, Landroid/graphics/Rect;
+
+    invoke-direct {v2}, Landroid/graphics/Rect;-><init>()V
+
+    .line 498
+    invoke-virtual {p1, v1}, Landroid/view/accessibility/AccessibilityNodeInfo;->getBoundsInScreen(Landroid/graphics/Rect;)V
+
+    invoke-virtual {p0, v2}, Landroid/view/accessibility/AccessibilityNodeInfo;->getBoundsInScreen(Landroid/graphics/Rect;)V
+
+    .line 499
+    invoke-virtual {v2}, Landroid/graphics/Rect;->height()I
+
+    move-result p0
+
+    .line 500
+    iget p1, v2, Landroid/graphics/Rect;->top:I
+
+    int-to-float p0, p0
+
+    const v3, 0x3e19999a    # 0.15f
+
+    mul-float/2addr v3, p0
+
+    invoke-static {v3}, Ljava/lang/Math;->round(F)I
+
+    move-result v3
+
+    add-int/2addr p1, v3
+
+    iput p1, v2, Landroid/graphics/Rect;->top:I
+
+    .line 501
+    iget p1, v2, Landroid/graphics/Rect;->bottom:I
+
+    const v3, 0x3dae147b    # 0.085f
+
+    mul-float/2addr p0, v3
+
+    invoke-static {p0}, Ljava/lang/Math;->round(F)I
+
+    move-result p0
+
+    sub-int/2addr p1, p0
+
+    iput p1, v2, Landroid/graphics/Rect;->bottom:I
+
+    .line 502
+    invoke-virtual {v1, v2}, Landroid/graphics/Rect;->intersect(Landroid/graphics/Rect;)Z
+
+    move-result p0
+
+    if-eqz p0, :cond_1
+
+    invoke-virtual {v1}, Landroid/graphics/Rect;->height()I
+
+    move-result p0
+
+    const/16 p1, 0x23
+
+    if-lt p0, p1, :cond_1
+
+    const/4 v0, 0x1
+
+    :cond_1
+    return v0
+
+    .line 496
+    :cond_2
+    :goto_0
+    return v0
+.end method
+
 .method private static climateCards(Landroid/view/accessibility/AccessibilityNodeInfo;Ljava/util/List;I)V
     .locals 3
     .annotation system Ldalvik/annotation/Signature;
@@ -998,7 +1126,7 @@
         }
     .end annotation
 
-    .line 588
+    .line 670
     if-eqz p0, :cond_3
 
     const/16 v0, 0x3c
@@ -1013,7 +1141,7 @@
 
     goto :goto_1
 
-    .line 589
+    .line 671
     :cond_0
     invoke-virtual {p0}, Landroid/view/accessibility/AccessibilityNodeInfo;->getPackageName()Ljava/lang/CharSequence;
 
@@ -1055,12 +1183,12 @@
 
     if-eqz v0, :cond_1
 
-    .line 590
+    .line 672
     invoke-interface {p1, p0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
     return-void
 
-    .line 592
+    .line 674
     :cond_1
     const/4 v0, 0x0
 
@@ -1083,11 +1211,11 @@
 
     goto :goto_0
 
-    .line 593
+    .line 675
     :cond_2
     return-void
 
-    .line 588
+    .line 670
     :cond_3
     :goto_1
     return-void
@@ -1096,7 +1224,7 @@
 .method private static climateMode(Landroid/view/accessibility/AccessibilityNodeInfo;I)Ljava/lang/String;
     .locals 4
 
-    .line 693
+    .line 775
     const-string v0, ""
 
     if-eqz p0, :cond_4
@@ -1113,7 +1241,7 @@
 
     goto :goto_1
 
-    .line 694
+    .line 776
     :cond_0
     new-instance v1, Ljava/lang/StringBuilder;
 
@@ -1169,12 +1297,12 @@
 
     move-result-object v1
 
-    .line 695
+    .line 777
     invoke-static {v1}, Lcom/drivedeck/rear/VwLiveBridge;->climateMode(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v1
 
-    .line 696
+    .line 778
     invoke-virtual {v1}, Ljava/lang/String;->isEmpty()Z
 
     move-result v2
@@ -1183,7 +1311,7 @@
 
     return-object v1
 
-    .line 697
+    .line 779
     :cond_1
     const/4 v1, 0x0
 
@@ -1194,7 +1322,7 @@
 
     if-ge v1, v2, :cond_3
 
-    .line 698
+    .line 780
     invoke-virtual {p0, v1}, Landroid/view/accessibility/AccessibilityNodeInfo;->getChild(I)Landroid/view/accessibility/AccessibilityNodeInfo;
 
     move-result-object v2
@@ -1205,7 +1333,7 @@
 
     move-result-object v2
 
-    .line 699
+    .line 781
     invoke-virtual {v2}, Ljava/lang/String;->isEmpty()Z
 
     move-result v3
@@ -1214,17 +1342,17 @@
 
     return-object v2
 
-    .line 697
+    .line 779
     :cond_2
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_0
 
-    .line 701
+    .line 783
     :cond_3
     return-object v0
 
-    .line 693
+    .line 775
     :cond_4
     :goto_1
     return-object v0
@@ -1233,7 +1361,7 @@
 .method private static climateModeButton(Landroid/view/accessibility/AccessibilityNodeInfo;Ljava/lang/String;)Z
     .locals 2
 
-    .line 462
+    .line 536
     if-eqz p0, :cond_0
 
     invoke-virtual {p0}, Landroid/view/accessibility/AccessibilityNodeInfo;->isVisibleToUser()Z
@@ -1248,7 +1376,7 @@
 
     if-eqz v0, :cond_0
 
-    .line 463
+    .line 537
     invoke-virtual {p0}, Landroid/view/accessibility/AccessibilityNodeInfo;->getPackageName()Ljava/lang/CharSequence;
 
     move-result-object v0
@@ -1265,7 +1393,7 @@
 
     if-eqz v0, :cond_0
 
-    .line 464
+    .line 538
     invoke-virtual {p0}, Landroid/view/accessibility/AccessibilityNodeInfo;->getClassName()Ljava/lang/CharSequence;
 
     move-result-object v0
@@ -1284,7 +1412,7 @@
 
     sget-object v0, Lcom/drivedeck/rear/VwLiveCommand;->CONTROL_LABELS:Ljava/util/Map;
 
-    .line 465
+    .line 539
     invoke-interface {v0, p1}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object p1
@@ -1308,7 +1436,7 @@
     :cond_0
     const/4 p0, 0x0
 
-    .line 462
+    .line 536
     :goto_0
     return p0
 .end method
@@ -1325,7 +1453,7 @@
         }
     .end annotation
 
-    .line 654
+    .line 736
     if-eqz p0, :cond_3
 
     const/16 v0, 0x28
@@ -1340,7 +1468,7 @@
 
     goto :goto_1
 
-    .line 655
+    .line 737
     :cond_0
     const-string v0, "^\\s*(-?[0-9]{1,2}(?:\\.[0-9]+)?)\\s*(?:\u2103|\u00b0C)\\s*$"
 
@@ -1356,7 +1484,7 @@
 
     move-result-object v0
 
-    .line 656
+    .line 738
     invoke-virtual {v0}, Ljava/util/regex/Matcher;->matches()Z
 
     move-result v1
@@ -1379,7 +1507,7 @@
 
     invoke-interface {p1, v0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 657
+    .line 739
     :cond_1
     const/4 v0, 0x0
 
@@ -1402,11 +1530,11 @@
 
     goto :goto_0
 
-    .line 658
+    .line 740
     :cond_2
     return-void
 
-    .line 654
+    .line 736
     :cond_3
     :goto_1
     return-void
@@ -1415,7 +1543,7 @@
 .method private static detailMode(Landroid/app/UiAutomation;Ljava/lang/reflect/Method;ILandroid/view/accessibility/AccessibilityNodeInfo;)Ljava/lang/String;
     .locals 16
 
-    .line 662
+    .line 744
     const-string v1, ""
 
     const-string v2, "4"
@@ -1426,7 +1554,7 @@
 
     const-string v5, "input"
 
-    .line 664
+    .line 746
     const/4 v6, 0x0
 
     :try_start_0
@@ -1444,7 +1572,7 @@
 
     move-result-object v0
 
-    .line 665
+    .line 747
     invoke-virtual {v0}, Ljava/util/regex/Matcher;->find()Z
 
     move-result v7
@@ -1472,7 +1600,7 @@
     :cond_0
     move-object v0, v8
 
-    .line 666
+    .line 748
     :goto_0
     const/16 v7, 0x10
 
@@ -1485,13 +1613,13 @@
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_8
     .catchall {:try_start_0 .. :try_end_0} :catchall_1
 
-    .line 667
+    .line 749
     if-nez v7, :cond_2
 
-    .line 684
+    .line 766
     if-eqz v7, :cond_1
 
-    .line 686
+    .line 768
     :try_start_1
     new-instance v0, Ljava/lang/ProcessBuilder;
 
@@ -1515,18 +1643,18 @@
 
     goto :goto_1
 
-    .line 687
+    .line 769
     :catch_0
     move-exception v0
 
     :goto_1
     nop
 
-    .line 667
+    .line 749
     :cond_1
     return-object v1
 
-    .line 668
+    .line 750
     :cond_2
     move v10, v6
 
@@ -1535,13 +1663,13 @@
 
     if-ge v10, v11, :cond_e
 
-    .line 669
+    .line 751
     const-wide/16 v11, 0xa0
 
     :try_start_2
     invoke-static {v11, v12}, Landroid/os/SystemClock;->sleep(J)V
 
-    .line 670
+    .line 752
     invoke-static/range {p2 .. p2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v11
@@ -1562,7 +1690,7 @@
 
     check-cast v11, Landroid/view/accessibility/AccessibilityNodeInfo;
 
-    .line 671
+    .line 753
     const-string v14, "_CarHvacModeState__quickWarm"
 
     invoke-static {v11, v14, v6}, Lcom/drivedeck/rear/VwLiveCommand;->findId(Landroid/view/accessibility/AccessibilityNodeInfo;Ljava/lang/String;I)Landroid/view/accessibility/AccessibilityNodeInfo;
@@ -1575,14 +1703,14 @@
 
     move-result-object v15
 
-    .line 672
+    .line 754
     if-eqz v14, :cond_d
 
     if-nez v15, :cond_3
 
     goto/16 :goto_8
 
-    .line 673
+    .line 755
     :cond_3
     invoke-virtual {v14}, Landroid/view/accessibility/AccessibilityNodeInfo;->isChecked()Z
 
@@ -1605,10 +1733,10 @@
 
     if-nez v8, :cond_5
 
-    .line 684
+    .line 766
     if-eqz v7, :cond_4
 
-    .line 686
+    .line 768
     :try_start_4
     new-instance v0, Ljava/lang/ProcessBuilder;
 
@@ -1632,18 +1760,18 @@
 
     goto :goto_3
 
-    .line 687
+    .line 769
     :catch_1
     move-exception v0
 
     :goto_3
     nop
 
-    .line 673
+    .line 755
     :cond_4
     return-object v10
 
-    .line 674
+    .line 756
     :cond_5
     :try_start_5
     invoke-virtual {v15}, Landroid/view/accessibility/AccessibilityNodeInfo;->isChecked()Z
@@ -1667,10 +1795,10 @@
 
     if-nez v8, :cond_7
 
-    .line 684
+    .line 766
     if-eqz v7, :cond_6
 
-    .line 686
+    .line 768
     :try_start_7
     new-instance v0, Ljava/lang/ProcessBuilder;
 
@@ -1694,18 +1822,18 @@
 
     goto :goto_4
 
-    .line 687
+    .line 769
     :catch_2
     move-exception v0
 
     :goto_4
     nop
 
-    .line 674
+    .line 756
     :cond_6
     return-object v12
 
-    .line 675
+    .line 757
     :cond_7
     :try_start_8
     new-instance v8, Ljava/util/ArrayList;
@@ -1714,7 +1842,7 @@
 
     invoke-static {v11, v8, v6}, Lcom/drivedeck/rear/VwLiveCommand;->collectTemperatures(Landroid/view/accessibility/AccessibilityNodeInfo;Ljava/util/List;I)V
 
-    .line 676
+    .line 758
     if-eqz v0, :cond_b
 
     invoke-interface {v8}, Ljava/util/List;->size()I
@@ -1723,7 +1851,7 @@
 
     if-ne v11, v9, :cond_b
 
-    .line 677
+    .line 759
     invoke-interface {v8, v6}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v6
@@ -1743,17 +1871,17 @@
 
     sub-float/2addr v6, v0
 
-    .line 678
+    .line 760
     const/high16 v0, 0x3f000000    # 0.5f
 
     cmpl-float v0, v6, v0
 
     if-lez v0, :cond_9
 
-    .line 684
+    .line 766
     if-eqz v7, :cond_8
 
-    .line 686
+    .line 768
     :try_start_9
     new-instance v0, Ljava/lang/ProcessBuilder;
 
@@ -1777,18 +1905,18 @@
 
     goto :goto_5
 
-    .line 687
+    .line 769
     :catch_3
     move-exception v0
 
     :goto_5
     nop
 
-    .line 678
+    .line 760
     :cond_8
     return-object v10
 
-    .line 679
+    .line 761
     :cond_9
     const/high16 v0, -0x41000000    # -0.5f
 
@@ -1796,10 +1924,10 @@
 
     if-gez v0, :cond_b
 
-    .line 684
+    .line 766
     if-eqz v7, :cond_a
 
-    .line 686
+    .line 768
     :try_start_a
     new-instance v0, Ljava/lang/ProcessBuilder;
 
@@ -1823,25 +1951,25 @@
 
     goto :goto_6
 
-    .line 687
+    .line 769
     :catch_4
     move-exception v0
 
     :goto_6
     nop
 
-    .line 679
+    .line 761
     :cond_a
     return-object v12
 
-    .line 681
+    .line 763
     :cond_b
     nop
 
-    .line 684
+    .line 766
     if-eqz v7, :cond_c
 
-    .line 686
+    .line 768
     :try_start_b
     new-instance v0, Ljava/lang/ProcessBuilder;
 
@@ -1865,25 +1993,25 @@
 
     goto :goto_7
 
-    .line 687
+    .line 769
     :catch_5
     move-exception v0
 
     :goto_7
     nop
 
-    .line 681
+    .line 763
     :cond_c
     return-object v1
 
-    .line 668
+    .line 750
     :cond_d
     :goto_8
     add-int/lit8 v10, v10, 0x1
 
     goto/16 :goto_2
 
-    .line 684
+    .line 766
     :catchall_0
     move-exception v0
 
@@ -1893,7 +2021,7 @@
 
     goto :goto_9
 
-    .line 683
+    .line 765
     :catch_6
     move-exception v0
 
@@ -1901,11 +2029,11 @@
 
     goto :goto_b
 
-    .line 684
+    .line 766
     :cond_e
     if-eqz v7, :cond_10
 
-    .line 686
+    .line 768
     :try_start_c
     new-instance v0, Ljava/lang/ProcessBuilder;
 
@@ -1929,7 +2057,7 @@
 
     goto :goto_c
 
-    .line 684
+    .line 766
     :catchall_1
     move-exception v0
 
@@ -1938,7 +2066,7 @@
     :goto_9
     if-eqz v6, :cond_f
 
-    .line 686
+    .line 768
     :try_start_d
     new-instance v0, Ljava/lang/ProcessBuilder;
 
@@ -1962,26 +2090,26 @@
 
     goto :goto_a
 
-    .line 687
+    .line 769
     :catch_7
     move-exception v0
 
     :goto_a
     nop
 
-    .line 688
+    .line 770
     :cond_f
     throw v1
 
-    .line 683
+    .line 765
     :catch_8
     move-exception v0
 
-    .line 684
+    .line 766
     :goto_b
     if-eqz v6, :cond_10
 
-    .line 686
+    .line 768
     :try_start_e
     new-instance v0, Ljava/lang/ProcessBuilder;
 
@@ -2005,14 +2133,14 @@
 
     goto :goto_c
 
-    .line 687
+    .line 769
     :catch_9
     move-exception v0
 
     :goto_c
     nop
 
-    .line 689
+    .line 771
     :cond_10
     return-object v1
 .end method
@@ -2020,7 +2148,7 @@
 .method private static exactButton(Landroid/view/accessibility/AccessibilityNodeInfo;Ljava/lang/String;)Landroid/view/accessibility/AccessibilityNodeInfo;
     .locals 2
 
-    .line 335
+    .line 396
     const/4 v0, 0x1
 
     const/4 v1, 0x0
@@ -2029,7 +2157,7 @@
 
     move-result-object p0
 
-    .line 336
+    .line 397
     if-eqz p0, :cond_0
 
     invoke-virtual {p0}, Landroid/view/accessibility/AccessibilityNodeInfo;->isEnabled()Z
@@ -2056,7 +2184,7 @@
 .method private static failure(Z)Ljava/lang/String;
     .locals 1
 
-    .line 344
+    .line 405
     if-eqz p0, :cond_0
 
     :try_start_0
@@ -2074,7 +2202,7 @@
 
     goto :goto_0
 
-    .line 345
+    .line 406
     :cond_0
     const-string p0, "not_ready"
 
@@ -2090,11 +2218,11 @@
     :try_end_0
     .catch Lorg/json/JSONException; {:try_start_0 .. :try_end_0} :catch_0
 
-    .line 344
+    .line 405
     :goto_0
     return-object p0
 
-    .line 346
+    .line 407
     :catch_0
     move-exception p0
 
@@ -2108,14 +2236,14 @@
 .method private static feedback(Landroid/view/accessibility/AccessibilityNodeInfo;Ljava/lang/String;Ljava/lang/Boolean;)Ljava/lang/String;
     .locals 7
 
-    .line 555
+    .line 637
     const-string v0, ""
 
     if-nez p0, :cond_0
 
     return-object v0
 
-    .line 556
+    .line 638
     :cond_0
     const-string v1, "lock"
 
@@ -2129,7 +2257,7 @@
 
     if-eqz v1, :cond_4
 
-    .line 557
+    .line 639
     sget-object p1, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
 
     invoke-virtual {p1, p2}, Ljava/lang/Boolean;->equals(Ljava/lang/Object;)Z
@@ -2145,7 +2273,7 @@
     :cond_1
     const-string p1, "\u89e3\u9501"
 
-    .line 558
+    .line 640
     :goto_0
     const-string p2, "\u5931\u8d25"
 
@@ -2166,7 +2294,7 @@
 
     aget-object v4, p2, v1
 
-    .line 559
+    .line 641
     new-instance v5, Ljava/lang/StringBuilder;
 
     invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
@@ -2189,7 +2317,7 @@
 
     move-result-object v4
 
-    .line 560
+    .line 642
     invoke-static {p0, v4, v2, v3}, Lcom/drivedeck/rear/VwLiveCommand;->findDescription(Landroid/view/accessibility/AccessibilityNodeInfo;Ljava/lang/String;ZI)Landroid/view/accessibility/AccessibilityNodeInfo;
 
     move-result-object v5
@@ -2198,17 +2326,17 @@
 
     return-object v4
 
-    .line 558
+    .line 640
     :cond_2
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_1
 
-    .line 562
+    .line 644
     :cond_3
     return-object v0
 
-    .line 564
+    .line 646
     :cond_4
     const-string p2, "find"
 
@@ -2228,7 +2356,7 @@
 
     return-object p2
 
-    .line 565
+    .line 647
     :cond_5
     sget-object p2, Lcom/drivedeck/rear/VwLiveCommand;->CONTROL_LABELS:Ljava/util/Map;
 
@@ -2248,7 +2376,7 @@
 .method private static findDescription(Landroid/view/accessibility/AccessibilityNodeInfo;Ljava/lang/String;ZI)Landroid/view/accessibility/AccessibilityNodeInfo;
     .locals 4
 
-    .line 327
+    .line 388
     const/4 v0, 0x0
 
     if-eqz p0, :cond_5
@@ -2265,13 +2393,13 @@
 
     goto :goto_2
 
-    .line 328
+    .line 389
     :cond_0
     invoke-static {p0}, Lcom/drivedeck/rear/VwLiveCommand;->label(Landroid/view/accessibility/AccessibilityNodeInfo;)Ljava/lang/String;
 
     move-result-object v1
 
-    .line 329
+    .line 390
     invoke-virtual {p0}, Landroid/view/accessibility/AccessibilityNodeInfo;->getPackageName()Ljava/lang/CharSequence;
 
     move-result-object v2
@@ -2308,7 +2436,7 @@
     :goto_0
     return-object p0
 
-    .line 330
+    .line 391
     :cond_2
     const/4 v1, 0x0
 
@@ -2338,11 +2466,11 @@
 
     goto :goto_1
 
-    .line 331
+    .line 392
     :cond_4
     return-object v0
 
-    .line 327
+    .line 388
     :cond_5
     :goto_2
     return-object v0
@@ -2351,7 +2479,7 @@
 .method private static findId(Landroid/view/accessibility/AccessibilityNodeInfo;Ljava/lang/String;I)Landroid/view/accessibility/AccessibilityNodeInfo;
     .locals 4
 
-    .line 645
+    .line 727
     const/4 v0, 0x0
 
     if-eqz p0, :cond_4
@@ -2368,7 +2496,7 @@
 
     goto :goto_1
 
-    .line 646
+    .line 728
     :cond_0
     invoke-virtual {p0}, Landroid/view/accessibility/AccessibilityNodeInfo;->getViewIdResourceName()Ljava/lang/String;
 
@@ -2382,7 +2510,7 @@
 
     return-object p0
 
-    .line 647
+    .line 729
     :cond_1
     const/4 v1, 0x0
 
@@ -2393,7 +2521,7 @@
 
     if-ge v1, v2, :cond_3
 
-    .line 648
+    .line 730
     invoke-virtual {p0, v1}, Landroid/view/accessibility/AccessibilityNodeInfo;->getChild(I)Landroid/view/accessibility/AccessibilityNodeInfo;
 
     move-result-object v2
@@ -2408,17 +2536,17 @@
 
     return-object v2
 
-    .line 647
+    .line 729
     :cond_2
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_0
 
-    .line 650
+    .line 732
     :cond_3
     return-object v0
 
-    .line 645
+    .line 727
     :cond_4
     :goto_1
     return-object v0
@@ -2427,7 +2555,7 @@
 .method private static findShortcut(Landroid/view/accessibility/AccessibilityNodeInfo;Ljava/lang/String;)Landroid/view/accessibility/AccessibilityNodeInfo;
     .locals 3
 
-    .line 264
+    .line 325
     sget-object v0, Lcom/drivedeck/rear/VwLiveCommand;->CONTROL_IDS:Ljava/util/Map;
 
     invoke-interface {v0, p1}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
@@ -2436,14 +2564,14 @@
 
     check-cast v0, Ljava/lang/String;
 
-    .line 265
+    .line 326
     const/4 v1, 0x0
 
     if-nez v0, :cond_0
 
     return-object v1
 
-    .line 266
+    .line 327
     :cond_0
     const/4 v2, 0x0
 
@@ -2451,7 +2579,7 @@
 
     move-result-object p0
 
-    .line 267
+    .line 328
     invoke-static {p0, p1}, Lcom/drivedeck/rear/VwLiveCommand;->shortcut(Landroid/view/accessibility/AccessibilityNodeInfo;Ljava/lang/String;)Z
 
     move-result p1
@@ -2467,7 +2595,7 @@
 .method private static isToggle(Ljava/lang/String;)Z
     .locals 3
 
-    .line 469
+    .line 543
     invoke-virtual {p0}, Ljava/lang/String;->hashCode()I
 
     move-result v0
@@ -2526,10 +2654,10 @@
     :goto_1
     packed-switch p0, :pswitch_data_0
 
-    .line 471
+    .line 545
     return v1
 
-    .line 470
+    .line 544
     :pswitch_0
     return v2
 
@@ -2551,7 +2679,7 @@
 .method private static label(Landroid/view/accessibility/AccessibilityNodeInfo;)Ljava/lang/String;
     .locals 2
 
-    .line 582
+    .line 664
     invoke-virtual {p0}, Landroid/view/accessibility/AccessibilityNodeInfo;->getText()Ljava/lang/CharSequence;
 
     move-result-object v0
@@ -2560,7 +2688,7 @@
 
     move-result-object p0
 
-    .line 583
+    .line 665
     if-eqz v0, :cond_0
 
     invoke-interface {v0}, Ljava/lang/CharSequence;->length()I
@@ -2575,7 +2703,7 @@
 
     return-object p0
 
-    .line 584
+    .line 666
     :cond_0
     if-nez p0, :cond_1
 
@@ -2595,225 +2723,220 @@
 .method static synthetic lambda$run$0([Ljava/lang/String;)V
     .locals 0
 
-    .line 30
+    .line 33
     invoke-static {p0}, Lcom/drivedeck/rear/VwLiveCommand;->worker([Ljava/lang/String;)V
 
     return-void
 .end method
 
-.method private static locate(Lcom/drivedeck/rear/VwLiveCommand$Session;Ljava/lang/String;)Landroid/view/accessibility/AccessibilityNodeInfo;
-    .locals 8
+.method private static locate(Lcom/drivedeck/rear/VwLiveCommand$Session;Ljava/lang/String;Landroid/view/accessibility/AccessibilityNodeInfo;)Landroid/view/accessibility/AccessibilityNodeInfo;
+    .locals 7
     .annotation system Ldalvik/annotation/Throws;
         value = {
             Ljava/lang/Exception;
         }
     .end annotation
 
-    .line 370
-    invoke-virtual {p0}, Lcom/drivedeck/rear/VwLiveCommand$Session;->root()Landroid/view/accessibility/AccessibilityNodeInfo;
+    .line 431
+    const/4 v0, 0x0
 
-    move-result-object v0
-
-    .line 371
-    const/4 v1, 0x0
-
-    move v2, v1
+    move v1, v0
 
     :goto_0
-    const/4 v3, 0x0
+    const/4 v2, 0x0
 
-    const/4 v4, 0x4
+    const/4 v3, 0x4
 
-    if-ge v2, v4, :cond_a
+    if-ge v1, v3, :cond_a
 
-    invoke-static {v0}, Lcom/drivedeck/rear/VwLiveCommand;->mainPage(Landroid/view/accessibility/AccessibilityNodeInfo;)Z
-
-    move-result v5
-
-    if-eqz v5, :cond_a
-
-    .line 372
-    invoke-static {v0, p1}, Lcom/drivedeck/rear/VwLiveCommand;->findShortcut(Landroid/view/accessibility/AccessibilityNodeInfo;Ljava/lang/String;)Landroid/view/accessibility/AccessibilityNodeInfo;
-
-    move-result-object v5
-
-    .line 373
-    invoke-static {v0, v5}, Lcom/drivedeck/rear/VwLiveCommand;->withinControls(Landroid/view/accessibility/AccessibilityNodeInfo;Landroid/view/accessibility/AccessibilityNodeInfo;)Z
-
-    move-result v6
-
-    if-eqz v6, :cond_0
-
-    return-object v5
-
-    .line 374
-    :cond_0
-    invoke-static {v0}, Lcom/drivedeck/rear/VwLiveCommand;->shortcutStrip(Landroid/view/accessibility/AccessibilityNodeInfo;)Landroid/view/accessibility/AccessibilityNodeInfo;
-
-    move-result-object v6
-
-    .line 375
-    if-eqz v6, :cond_6
-
-    .line 377
-    new-array v0, v4, [Z
-
-    fill-array-data v0, :array_0
-
-    :goto_1
-    if-ge v1, v4, :cond_5
-
-    aget-boolean v2, v0, v1
-
-    .line 378
-    invoke-virtual {p0, v6, v2}, Lcom/drivedeck/rear/VwLiveCommand$Session;->scrollShortcuts(Landroid/view/accessibility/AccessibilityNodeInfo;Z)Z
-
-    move-result v2
-
-    if-nez v2, :cond_1
-
-    goto :goto_2
-
-    .line 379
-    :cond_1
-    const-wide/16 v5, 0xbe
-
-    invoke-static {v5, v6}, Landroid/os/SystemClock;->sleep(J)V
-
-    .line 380
-    invoke-virtual {p0}, Lcom/drivedeck/rear/VwLiveCommand$Session;->root()Landroid/view/accessibility/AccessibilityNodeInfo;
-
-    move-result-object v2
-
-    .line 381
-    invoke-static {v2}, Lcom/drivedeck/rear/VwLiveCommand;->mainPage(Landroid/view/accessibility/AccessibilityNodeInfo;)Z
-
-    move-result v5
-
-    if-nez v5, :cond_2
-
-    return-object v3
-
-    .line 382
-    :cond_2
-    invoke-static {v2, p1}, Lcom/drivedeck/rear/VwLiveCommand;->findShortcut(Landroid/view/accessibility/AccessibilityNodeInfo;Ljava/lang/String;)Landroid/view/accessibility/AccessibilityNodeInfo;
-
-    move-result-object v5
-
-    .line 383
-    invoke-static {v2, v5}, Lcom/drivedeck/rear/VwLiveCommand;->withinControls(Landroid/view/accessibility/AccessibilityNodeInfo;Landroid/view/accessibility/AccessibilityNodeInfo;)Z
-
-    move-result v6
-
-    if-eqz v6, :cond_3
-
-    return-object v5
-
-    .line 384
-    :cond_3
-    invoke-static {v2}, Lcom/drivedeck/rear/VwLiveCommand;->shortcutStrip(Landroid/view/accessibility/AccessibilityNodeInfo;)Landroid/view/accessibility/AccessibilityNodeInfo;
-
-    move-result-object v6
-
-    .line 385
-    if-nez v6, :cond_4
-
-    goto :goto_2
-
-    .line 377
-    :cond_4
-    add-int/lit8 v1, v1, 0x1
-
-    goto :goto_1
-
-    .line 387
-    :cond_5
-    :goto_2
-    return-object v3
-
-    .line 389
-    :cond_6
-    new-instance v4, Landroid/graphics/Rect;
-
-    invoke-direct {v4}, Landroid/graphics/Rect;-><init>()V
-
-    new-instance v6, Landroid/graphics/Rect;
-
-    invoke-direct {v6}, Landroid/graphics/Rect;-><init>()V
-
-    .line 390
-    invoke-virtual {v0, v4}, Landroid/view/accessibility/AccessibilityNodeInfo;->getBoundsInScreen(Landroid/graphics/Rect;)V
-
-    .line 391
-    if-eqz v5, :cond_7
-
-    invoke-virtual {v5, v6}, Landroid/view/accessibility/AccessibilityNodeInfo;->getBoundsInScreen(Landroid/graphics/Rect;)V
-
-    .line 392
-    :cond_7
-    if-eqz v5, :cond_8
-
-    iget v5, v6, Landroid/graphics/Rect;->top:I
-
-    int-to-float v5, v5
-
-    iget v6, v4, Landroid/graphics/Rect;->top:I
-
-    int-to-float v6, v6
-
-    invoke-virtual {v4}, Landroid/graphics/Rect;->height()I
+    invoke-static {p2}, Lcom/drivedeck/rear/VwLiveCommand;->mainPage(Landroid/view/accessibility/AccessibilityNodeInfo;)Z
 
     move-result v4
 
+    if-eqz v4, :cond_a
+
+    .line 432
+    invoke-static {p2, p1}, Lcom/drivedeck/rear/VwLiveCommand;->findShortcut(Landroid/view/accessibility/AccessibilityNodeInfo;Ljava/lang/String;)Landroid/view/accessibility/AccessibilityNodeInfo;
+
+    move-result-object v4
+
+    .line 433
+    invoke-static {p2, v4}, Lcom/drivedeck/rear/VwLiveCommand;->withinControls(Landroid/view/accessibility/AccessibilityNodeInfo;Landroid/view/accessibility/AccessibilityNodeInfo;)Z
+
+    move-result v5
+
+    if-eqz v5, :cond_0
+
+    return-object v4
+
+    .line 434
+    :cond_0
+    invoke-static {p2}, Lcom/drivedeck/rear/VwLiveCommand;->shortcutStrip(Landroid/view/accessibility/AccessibilityNodeInfo;)Landroid/view/accessibility/AccessibilityNodeInfo;
+
+    move-result-object v5
+
+    .line 435
+    if-eqz v5, :cond_6
+
+    .line 437
+    new-array p2, v3, [Z
+
+    fill-array-data p2, :array_0
+
+    :goto_1
+    if-ge v0, v3, :cond_5
+
+    aget-boolean v1, p2, v0
+
+    .line 438
+    invoke-virtual {p0, v5, v1}, Lcom/drivedeck/rear/VwLiveCommand$Session;->scrollShortcuts(Landroid/view/accessibility/AccessibilityNodeInfo;Z)Z
+
+    move-result v1
+
+    if-nez v1, :cond_1
+
+    goto :goto_2
+
+    .line 439
+    :cond_1
+    const-wide/16 v4, 0x82
+
+    invoke-static {v4, v5}, Landroid/os/SystemClock;->sleep(J)V
+
+    .line 440
+    invoke-virtual {p0}, Lcom/drivedeck/rear/VwLiveCommand$Session;->root()Landroid/view/accessibility/AccessibilityNodeInfo;
+
+    move-result-object v1
+
+    .line 441
+    invoke-static {v1}, Lcom/drivedeck/rear/VwLiveCommand;->mainPage(Landroid/view/accessibility/AccessibilityNodeInfo;)Z
+
+    move-result v4
+
+    if-nez v4, :cond_2
+
+    return-object v2
+
+    .line 442
+    :cond_2
+    invoke-static {v1, p1}, Lcom/drivedeck/rear/VwLiveCommand;->findShortcut(Landroid/view/accessibility/AccessibilityNodeInfo;Ljava/lang/String;)Landroid/view/accessibility/AccessibilityNodeInfo;
+
+    move-result-object v4
+
+    .line 443
+    invoke-static {v1, v4}, Lcom/drivedeck/rear/VwLiveCommand;->withinControls(Landroid/view/accessibility/AccessibilityNodeInfo;Landroid/view/accessibility/AccessibilityNodeInfo;)Z
+
+    move-result v5
+
+    if-eqz v5, :cond_3
+
+    return-object v4
+
+    .line 444
+    :cond_3
+    invoke-static {v1}, Lcom/drivedeck/rear/VwLiveCommand;->shortcutStrip(Landroid/view/accessibility/AccessibilityNodeInfo;)Landroid/view/accessibility/AccessibilityNodeInfo;
+
+    move-result-object v5
+
+    .line 445
+    if-nez v5, :cond_4
+
+    goto :goto_2
+
+    .line 437
+    :cond_4
+    add-int/lit8 v0, v0, 0x1
+
+    goto :goto_1
+
+    .line 447
+    :cond_5
+    :goto_2
+    return-object v2
+
+    .line 449
+    :cond_6
+    new-instance v3, Landroid/graphics/Rect;
+
+    invoke-direct {v3}, Landroid/graphics/Rect;-><init>()V
+
+    new-instance v5, Landroid/graphics/Rect;
+
+    invoke-direct {v5}, Landroid/graphics/Rect;-><init>()V
+
+    .line 450
+    invoke-virtual {p2, v3}, Landroid/view/accessibility/AccessibilityNodeInfo;->getBoundsInScreen(Landroid/graphics/Rect;)V
+
+    .line 451
+    if-eqz v4, :cond_7
+
+    invoke-virtual {v4, v5}, Landroid/view/accessibility/AccessibilityNodeInfo;->getBoundsInScreen(Landroid/graphics/Rect;)V
+
+    .line 452
+    :cond_7
+    if-eqz v4, :cond_8
+
+    iget v4, v5, Landroid/graphics/Rect;->top:I
+
     int-to-float v4, v4
 
-    const v7, 0x3e19999a    # 0.15f
+    iget v5, v3, Landroid/graphics/Rect;->top:I
 
-    mul-float/2addr v4, v7
+    int-to-float v5, v5
 
-    add-float/2addr v6, v4
+    invoke-virtual {v3}, Landroid/graphics/Rect;->height()I
 
-    cmpl-float v4, v5, v6
+    move-result v3
 
-    if-ltz v4, :cond_8
+    int-to-float v3, v3
 
-    const/4 v4, 0x1
+    const v6, 0x3e19999a    # 0.15f
+
+    mul-float/2addr v3, v6
+
+    add-float/2addr v5, v3
+
+    cmpl-float v3, v4, v5
+
+    if-ltz v3, :cond_8
+
+    const/4 v3, 0x1
 
     goto :goto_3
 
     :cond_8
-    move v4, v1
+    move v3, v0
 
-    .line 393
+    .line 453
     :goto_3
-    invoke-virtual {p0, v0, v4}, Lcom/drivedeck/rear/VwLiveCommand$Session;->scroll(Landroid/view/accessibility/AccessibilityNodeInfo;Z)Z
+    invoke-virtual {p0, p2, v3}, Lcom/drivedeck/rear/VwLiveCommand$Session;->scroll(Landroid/view/accessibility/AccessibilityNodeInfo;Z)Z
 
-    move-result v0
+    move-result p2
 
-    if-nez v0, :cond_9
+    if-nez p2, :cond_9
 
     goto :goto_4
 
-    .line 394
+    .line 454
     :cond_9
-    const-wide/16 v3, 0xb4
+    const-wide/16 v2, 0xb4
 
-    invoke-static {v3, v4}, Landroid/os/SystemClock;->sleep(J)V
+    invoke-static {v2, v3}, Landroid/os/SystemClock;->sleep(J)V
 
-    .line 395
+    .line 455
     invoke-virtual {p0}, Lcom/drivedeck/rear/VwLiveCommand$Session;->root()Landroid/view/accessibility/AccessibilityNodeInfo;
 
-    move-result-object v0
+    move-result-object p2
 
-    .line 371
-    add-int/lit8 v2, v2, 0x1
+    .line 431
+    add-int/lit8 v1, v1, 0x1
 
     goto/16 :goto_0
 
-    .line 397
+    .line 457
     :cond_a
     :goto_4
-    return-object v3
+    return-object v2
 
     nop
 
@@ -2829,14 +2952,14 @@
 .method private static mainPage(Landroid/view/accessibility/AccessibilityNodeInfo;)Z
     .locals 4
 
-    .line 246
+    .line 307
     const/4 v0, 0x0
 
     if-nez p0, :cond_0
 
     return v0
 
-    .line 247
+    .line 308
     :cond_0
     const-string v1, "_CarMileagePowerState_cruisingRange"
 
@@ -2850,7 +2973,7 @@
 
     return v2
 
-    .line 248
+    .line 309
     :cond_1
     sget-object v1, Lcom/drivedeck/rear/VwLiveCommand;->CONTROL_IDS:Ljava/util/Map;
 
@@ -2870,7 +2993,7 @@
 
     return v2
 
-    .line 249
+    .line 310
     :cond_2
     const-string v1, "\u5269\u4f59\u7535\u91cf"
 
@@ -2889,7 +3012,7 @@
 .method private static officialFeedback(Landroid/view/accessibility/AccessibilityNodeInfo;Ljava/lang/String;I)Ljava/lang/String;
     .locals 4
 
-    .line 569
+    .line 651
     const-string v0, ""
 
     if-eqz p1, :cond_5
@@ -2908,7 +3031,7 @@
 
     goto/16 :goto_1
 
-    .line 570
+    .line 652
     :cond_0
     invoke-static {p0}, Lcom/drivedeck/rear/VwLiveCommand;->label(Landroid/view/accessibility/AccessibilityNodeInfo;)Ljava/lang/String;
 
@@ -2918,7 +3041,7 @@
 
     move-result-object v1
 
-    .line 571
+    .line 653
     invoke-virtual {v1}, Ljava/lang/String;->length()I
 
     move-result v2
@@ -2933,7 +3056,7 @@
 
     if-eqz v2, :cond_2
 
-    .line 572
+    .line 654
     const-string v2, "\u6210\u529f"
 
     invoke-virtual {v1, v2}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
@@ -2966,7 +3089,7 @@
 
     if-nez v2, :cond_1
 
-    .line 573
+    .line 655
     const-string v2, "\u5df2\u542f\u52a8"
 
     invoke-virtual {v1, v2}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
@@ -3002,7 +3125,7 @@
     :cond_1
     return-object v1
 
-    .line 574
+    .line 656
     :cond_2
     const/4 v1, 0x0
 
@@ -3013,7 +3136,7 @@
 
     if-ge v1, v2, :cond_4
 
-    .line 575
+    .line 657
     invoke-virtual {p0, v1}, Landroid/view/accessibility/AccessibilityNodeInfo;->getChild(I)Landroid/view/accessibility/AccessibilityNodeInfo;
 
     move-result-object v2
@@ -3024,7 +3147,7 @@
 
     move-result-object v2
 
-    .line 576
+    .line 658
     invoke-virtual {v2}, Ljava/lang/String;->isEmpty()Z
 
     move-result v3
@@ -3033,17 +3156,17 @@
 
     return-object v2
 
-    .line 574
+    .line 656
     :cond_3
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_0
 
-    .line 578
+    .line 660
     :cond_4
     return-object v0
 
-    .line 569
+    .line 651
     :cond_5
     :goto_1
     return-object v0
@@ -3057,14 +3180,14 @@
         }
     .end annotation
 
-    .line 482
+    .line 556
     iget v0, p0, Lcom/drivedeck/rear/VwLiveCommand$Session;->display:I
 
     const/4 v1, 0x1
 
     const-string v2, "unavailable"
 
-    if-le v0, v1, :cond_6
+    if-le v0, v1, :cond_8
 
     const-string v0, "trunk"
 
@@ -3076,18 +3199,18 @@
 
     goto :goto_2
 
-    .line 483
+    .line 557
     :cond_0
     invoke-virtual {p0}, Lcom/drivedeck/rear/VwLiveCommand$Session;->root()Landroid/view/accessibility/AccessibilityNodeInfo;
 
     move-result-object v0
 
-    .line 484
+    .line 558
     invoke-static {v0}, Lcom/drivedeck/rear/VwLiveCommand;->safetyPrompt(Landroid/view/accessibility/AccessibilityNodeInfo;)Ljava/lang/String;
 
     move-result-object v1
 
-    .line 485
+    .line 559
     invoke-virtual {v1}, Ljava/lang/String;->isEmpty()Z
 
     move-result v3
@@ -3102,7 +3225,7 @@
 
     return-object p0
 
-    .line 486
+    .line 560
     :cond_1
     const-string v3, "\u5173\u95ed"
 
@@ -3110,7 +3233,7 @@
 
     move-result v1
 
-    .line 487
+    .line 561
     invoke-static {v1}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
 
     move-result-object v3
@@ -3119,7 +3242,7 @@
 
     move-result-object v3
 
-    .line 488
+    .line 562
     if-eqz p2, :cond_2
 
     const-string v4, "\u786e\u8ba4"
@@ -3134,21 +3257,55 @@
 
     move-result-object v0
 
-    .line 489
-    if-eqz v0, :cond_5
-
-    invoke-virtual {p0, v0}, Lcom/drivedeck/rear/VwLiveCommand$Session;->tap(Landroid/view/accessibility/AccessibilityNodeInfo;)Z
-
-    move-result v0
+    .line 563
+    const-string v4, "\u5b98\u65b9\u5b89\u5168\u63d0\u793a\u5f53\u524d\u4e0d\u53ef\u64cd\u4f5c"
 
     if-nez v0, :cond_3
 
+    invoke-static {v2, v4}, Lcom/drivedeck/rear/VwLiveCommand;->result(Ljava/lang/String;Ljava/lang/String;)Lorg/json/JSONObject;
+
+    move-result-object p0
+
+    return-object p0
+
+    .line 564
+    :cond_3
+    if-eqz p2, :cond_6
+
+    .line 565
+    invoke-virtual {p0, v0}, Lcom/drivedeck/rear/VwLiveCommand$Session;->submit(Landroid/view/accessibility/AccessibilityNodeInfo;)Z
+
+    move-result p2
+
+    if-nez p2, :cond_5
+
+    .line 566
+    iget-boolean p0, p0, Lcom/drivedeck/rear/VwLiveCommand$Session;->submitted:Z
+
+    if-eqz p0, :cond_4
+
+    const-string p0, "submitted"
+
+    const-string p1, "\u8f66\u63a7\u5df2\u53d1\u51fa\uff0c\u7b49\u5f85\u5b98\u65b9\u56de\u6267"
+
+    invoke-static {p0, p1}, Lcom/drivedeck/rear/VwLiveCommand;->result(Ljava/lang/String;Ljava/lang/String;)Lorg/json/JSONObject;
+
+    move-result-object p0
+
     goto :goto_1
 
-    .line 490
-    :cond_3
-    if-eqz p2, :cond_4
+    .line 567
+    :cond_4
+    invoke-static {v2, v4}, Lcom/drivedeck/rear/VwLiveCommand;->result(Ljava/lang/String;Ljava/lang/String;)Lorg/json/JSONObject;
 
+    move-result-object p0
+
+    .line 566
+    :goto_1
+    return-object p0
+
+    .line 568
+    :cond_5
     invoke-static {v1}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
 
     move-result-object p2
@@ -3161,8 +3318,22 @@
 
     return-object p0
 
-    .line 491
-    :cond_4
+    .line 570
+    :cond_6
+    invoke-virtual {p0, v0}, Lcom/drivedeck/rear/VwLiveCommand$Session;->tap(Landroid/view/accessibility/AccessibilityNodeInfo;)Z
+
+    move-result p0
+
+    if-nez p0, :cond_7
+
+    invoke-static {v2, v4}, Lcom/drivedeck/rear/VwLiveCommand;->result(Ljava/lang/String;Ljava/lang/String;)Lorg/json/JSONObject;
+
+    move-result-object p0
+
+    return-object p0
+
+    .line 571
+    :cond_7
     const-string p0, "cancelled"
 
     const-string p1, "\u5df2\u53d6\u6d88"
@@ -3173,19 +3344,8 @@
 
     return-object p0
 
-    .line 489
-    :cond_5
-    :goto_1
-    const-string p0, "\u5b98\u65b9\u5b89\u5168\u63d0\u793a\u5f53\u524d\u4e0d\u53ef\u64cd\u4f5c"
-
-    invoke-static {v2, p0}, Lcom/drivedeck/rear/VwLiveCommand;->result(Ljava/lang/String;Ljava/lang/String;)Lorg/json/JSONObject;
-
-    move-result-object p0
-
-    return-object p0
-
-    .line 482
-    :cond_6
+    .line 556
+    :cond_8
     :goto_2
     const-string p0, "\u5b98\u65b9\u8f66\u63a7\u8fde\u63a5\u5df2\u5931\u6548"
 
@@ -3199,18 +3359,18 @@
 .method private static powerButton(Landroid/view/accessibility/AccessibilityNodeInfo;)Landroid/view/accessibility/AccessibilityNodeInfo;
     .locals 7
 
-    .line 313
+    .line 374
     const/4 v0, 0x0
 
     if-nez p0, :cond_0
 
     return-object v0
 
-    .line 314
+    .line 375
     :cond_0
     nop
 
-    .line 315
+    .line 376
     const/4 v1, 0x0
 
     move-object v2, v0
@@ -3222,12 +3382,12 @@
 
     if-ge v1, v3, :cond_4
 
-    .line 316
+    .line 377
     invoke-virtual {p0, v1}, Landroid/view/accessibility/AccessibilityNodeInfo;->getChild(I)Landroid/view/accessibility/AccessibilityNodeInfo;
 
     move-result-object v3
 
-    .line 317
+    .line 378
     if-eqz v3, :cond_3
 
     invoke-virtual {v3}, Landroid/view/accessibility/AccessibilityNodeInfo;->isVisibleToUser()Z
@@ -3280,14 +3440,14 @@
 
     if-eqz v4, :cond_3
 
-    .line 318
+    .line 379
     new-instance v4, Landroid/graphics/Rect;
 
     invoke-direct {v4}, Landroid/graphics/Rect;-><init>()V
 
     invoke-virtual {v3, v4}, Landroid/view/accessibility/AccessibilityNodeInfo;->getBoundsInScreen(Landroid/graphics/Rect;)V
 
-    .line 319
+    .line 380
     invoke-virtual {v4}, Landroid/graphics/Rect;->width()I
 
     move-result v5
@@ -3304,7 +3464,7 @@
 
     goto :goto_1
 
-    .line 320
+    .line 381
     :cond_1
     if-eqz v2, :cond_2
 
@@ -3313,14 +3473,14 @@
     :cond_2
     move-object v2, v3
 
-    .line 315
+    .line 376
     :cond_3
     :goto_1
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_0
 
-    .line 323
+    .line 384
     :cond_4
     return-object v2
 .end method
@@ -3328,10 +3488,10 @@
 .method private static powerState(Landroid/view/accessibility/AccessibilityNodeInfo;)Ljava/lang/String;
     .locals 13
 
-    .line 597
+    .line 679
     const-string v0, "unknown"
 
-    .line 599
+    .line 681
     const/4 v1, 0x0
 
     :try_start_0
@@ -3339,7 +3499,7 @@
 
     invoke-direct {v2}, Landroid/graphics/Rect;-><init>()V
 
-    .line 600
+    .line 682
     const/4 v3, 0x0
 
     move v4, v3
@@ -3351,12 +3511,12 @@
 
     if-ge v4, v5, :cond_1
 
-    .line 601
+    .line 683
     invoke-virtual {p0, v4}, Landroid/view/accessibility/AccessibilityNodeInfo;->getChild(I)Landroid/view/accessibility/AccessibilityNodeInfo;
 
     move-result-object v5
 
-    .line 602
+    .line 684
     if-eqz v5, :cond_0
 
     invoke-virtual {v5}, Landroid/view/accessibility/AccessibilityNodeInfo;->isVisibleToUser()Z
@@ -3393,18 +3553,18 @@
 
     if-eqz v6, :cond_0
 
-    .line 603
+    .line 685
     invoke-virtual {v5, v2}, Landroid/view/accessibility/AccessibilityNodeInfo;->getBoundsInScreen(Landroid/graphics/Rect;)V
 
     goto :goto_1
 
-    .line 600
+    .line 682
     :cond_0
     add-int/lit8 v4, v4, 0x1
 
     goto :goto_0
 
-    .line 606
+    .line 688
     :cond_1
     :goto_1
     invoke-virtual {v2}, Landroid/graphics/Rect;->isEmpty()Z
@@ -3413,13 +3573,13 @@
 
     if-eqz p0, :cond_2
 
-    .line 640
+    .line 722
     nop
 
-    .line 606
+    .line 688
     return-object v0
 
-    .line 607
+    .line 689
     :cond_2
     new-instance p0, Ljava/lang/ProcessBuilder;
 
@@ -3445,12 +3605,12 @@
 
     move-result-object p0
 
-    .line 608
+    .line 690
     new-instance v5, Ljava/io/ByteArrayOutputStream;
 
     invoke-direct {v5}, Ljava/io/ByteArrayOutputStream;-><init>()V
 
-    .line 609
+    .line 691
     invoke-virtual {p0}, Ljava/lang/Process;->getInputStream()Ljava/io/InputStream;
 
     move-result-object v6
@@ -3458,13 +3618,13 @@
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_5
 
-    .line 610
+    .line 692
     const/16 v7, 0x800
 
     :try_start_1
     new-array v7, v7, [B
 
-    .line 611
+    .line 693
     :cond_3
     invoke-virtual {v6, v7}, Ljava/io/InputStream;->read([B)I
 
@@ -3486,14 +3646,14 @@
 
     if-le v8, v9, :cond_3
 
-    .line 612
+    .line 694
     :cond_4
     if-eqz v6, :cond_5
 
     :try_start_2
     invoke-virtual {v6}, Ljava/io/InputStream;->close()V
 
-    .line 613
+    .line 695
     :cond_5
     invoke-virtual {p0}, Ljava/lang/Process;->waitFor()I
 
@@ -3501,13 +3661,13 @@
 
     if-eqz p0, :cond_6
 
-    .line 640
+    .line 722
     nop
 
-    .line 613
+    .line 695
     return-object v0
 
-    .line 614
+    .line 696
     :cond_6
     new-instance p0, Ljava/lang/String;
 
@@ -3519,7 +3679,7 @@
 
     invoke-direct {p0, v5, v6}, Ljava/lang/String;-><init>([BLjava/nio/charset/Charset;)V
 
-    .line 615
+    .line 697
     const-string v5, "(?m)^Display ([0-9]+) \\(Virtual display\\): displayName=\"DriveDeckWaker\"\\s*$"
 
     invoke-static {v5}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
@@ -3530,20 +3690,20 @@
 
     move-result-object p0
 
-    .line 616
+    .line 698
     invoke-virtual {p0}, Ljava/util/regex/Matcher;->find()Z
 
     move-result v5
 
     if-nez v5, :cond_7
 
-    .line 640
+    .line 722
     nop
 
-    .line 616
+    .line 698
     return-object v0
 
-    .line 617
+    .line 699
     :cond_7
     invoke-virtual {p0, v4}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
 
@@ -3555,13 +3715,13 @@
 
     if-eqz p0, :cond_8
 
-    .line 640
+    .line 722
     nop
 
-    .line 617
+    .line 699
     return-object v0
 
-    .line 618
+    .line 700
     :cond_8
     new-instance p0, Ljava/lang/ProcessBuilder;
 
@@ -3581,7 +3741,7 @@
 
     move-result-object p0
 
-    .line 619
+    .line 701
     invoke-virtual {p0}, Ljava/lang/Process;->getInputStream()Ljava/io/InputStream;
 
     move-result-object v4
@@ -3589,7 +3749,7 @@
     .catch Ljava/lang/Exception; {:try_start_2 .. :try_end_2} :catch_0
     .catchall {:try_start_2 .. :try_end_2} :catchall_5
 
-    .line 620
+    .line 702
     :try_start_3
     invoke-static {v4, v3}, Landroid/graphics/BitmapRegionDecoder;->newInstance(Ljava/io/InputStream;Z)Landroid/graphics/BitmapRegionDecoder;
 
@@ -3597,10 +3757,10 @@
     :try_end_3
     .catchall {:try_start_3 .. :try_end_3} :catchall_1
 
-    .line 621
+    .line 703
     if-nez v5, :cond_a
 
-    .line 626
+    .line 708
     if-eqz v4, :cond_9
 
     :try_start_4
@@ -3609,14 +3769,14 @@
     .catch Ljava/lang/Exception; {:try_start_4 .. :try_end_4} :catch_0
     .catchall {:try_start_4 .. :try_end_4} :catchall_5
 
-    .line 640
+    .line 722
     :cond_9
     nop
 
-    .line 621
+    .line 703
     return-object v0
 
-    .line 623
+    .line 705
     :cond_a
     :try_start_5
     invoke-virtual {v5}, Landroid/graphics/BitmapRegionDecoder;->getWidth()I
@@ -3635,13 +3795,13 @@
 
     if-nez v6, :cond_c
 
-    .line 625
+    .line 707
     :try_start_6
     invoke-virtual {v5}, Landroid/graphics/BitmapRegionDecoder;->recycle()V
     :try_end_6
     .catchall {:try_start_6 .. :try_end_6} :catchall_1
 
-    .line 626
+    .line 708
     if-eqz v4, :cond_b
 
     :try_start_7
@@ -3650,14 +3810,14 @@
     .catch Ljava/lang/Exception; {:try_start_7 .. :try_end_7} :catch_0
     .catchall {:try_start_7 .. :try_end_7} :catchall_5
 
-    .line 640
+    .line 722
     :cond_b
     nop
 
-    .line 623
+    .line 705
     return-object v0
 
-    .line 624
+    .line 706
     :cond_c
     :try_start_8
     invoke-virtual {v5, v2, v1}, Landroid/graphics/BitmapRegionDecoder;->decodeRegion(Landroid/graphics/Rect;Landroid/graphics/BitmapFactory$Options;)Landroid/graphics/Bitmap;
@@ -3666,19 +3826,19 @@
     :try_end_8
     .catchall {:try_start_8 .. :try_end_8} :catchall_0
 
-    .line 625
+    .line 707
     :try_start_9
     invoke-virtual {v5}, Landroid/graphics/BitmapRegionDecoder;->recycle()V
     :try_end_9
     .catchall {:try_start_9 .. :try_end_9} :catchall_1
 
-    .line 626
+    .line 708
     if-eqz v4, :cond_d
 
     :try_start_a
     invoke-virtual {v4}, Ljava/io/InputStream;->close()V
 
-    .line 627
+    .line 709
     :cond_d
     invoke-virtual {p0}, Ljava/lang/Process;->waitFor()I
 
@@ -3690,11 +3850,11 @@
 
     goto/16 :goto_4
 
-    .line 628
+    .line 710
     :cond_e
     nop
 
-    .line 629
+    .line 711
     move p0, v3
 
     move v4, p0
@@ -3708,7 +3868,7 @@
 
     if-ge p0, v6, :cond_12
 
-    .line 630
+    .line 712
     move v6, v3
 
     :goto_3
@@ -3718,12 +3878,12 @@
 
     if-ge v6, v7, :cond_11
 
-    .line 631
+    .line 713
     invoke-virtual {v1, v6, p0}, Landroid/graphics/Bitmap;->getPixel(II)I
 
     move-result v7
 
-    .line 632
+    .line 714
     shr-int/lit8 v8, v7, 0x10
 
     and-int/lit16 v8, v8, 0xff
@@ -3734,7 +3894,7 @@
 
     and-int/lit16 v7, v7, 0xff
 
-    .line 633
+    .line 715
     const/16 v10, 0xaa
 
     const/16 v11, 0xaf
@@ -3761,7 +3921,7 @@
 
     add-int/lit8 v4, v4, 0x1
 
-    .line 634
+    .line 716
     :cond_f
     invoke-static {v9, v7}, Ljava/lang/Math;->min(II)I
 
@@ -3797,19 +3957,19 @@
 
     add-int/lit8 v5, v5, 0x1
 
-    .line 630
+    .line 712
     :cond_10
     add-int/lit8 v6, v6, 0x1
 
     goto :goto_3
 
-    .line 629
+    .line 711
     :cond_11
     add-int/lit8 p0, p0, 0x1
 
     goto :goto_2
 
-    .line 637
+    .line 719
     :cond_12
     invoke-virtual {v2}, Landroid/graphics/Rect;->width()I
 
@@ -3829,7 +3989,7 @@
 
     move-result p0
 
-    .line 638
+    .line 720
     if-lt v4, p0, :cond_14
 
     mul-int/lit8 v2, v5, 0x2
@@ -3841,16 +4001,16 @@
     .catch Ljava/lang/Exception; {:try_start_a .. :try_end_a} :catch_0
     .catchall {:try_start_a .. :try_end_a} :catchall_5
 
-    .line 640
+    .line 722
     if-eqz v1, :cond_13
 
     invoke-virtual {v1}, Landroid/graphics/Bitmap;->recycle()V
 
-    .line 638
+    .line 720
     :cond_13
     return-object p0
 
-    .line 639
+    .line 721
     :cond_14
     if-lt v5, p0, :cond_16
 
@@ -3864,16 +4024,16 @@
     .catch Ljava/lang/Exception; {:try_start_b .. :try_end_b} :catch_0
     .catchall {:try_start_b .. :try_end_b} :catchall_5
 
-    .line 640
+    .line 722
     if-eqz v1, :cond_15
 
     invoke-virtual {v1}, Landroid/graphics/Bitmap;->recycle()V
 
-    .line 639
+    .line 721
     :cond_15
     return-object p0
 
-    .line 640
+    .line 722
     :cond_16
     if-eqz v1, :cond_1c
 
@@ -3885,11 +4045,11 @@
 
     invoke-virtual {v1}, Landroid/graphics/Bitmap;->recycle()V
 
-    .line 627
+    .line 709
     :cond_18
     return-object v0
 
-    .line 625
+    .line 707
     :catchall_0
     move-exception p0
 
@@ -3900,7 +4060,7 @@
     :try_end_c
     .catchall {:try_start_c .. :try_end_c} :catchall_1
 
-    .line 619
+    .line 701
     :catchall_1
     move-exception p0
 
@@ -3926,7 +4086,7 @@
     .catch Ljava/lang/Exception; {:try_start_e .. :try_end_e} :catch_0
     .catchall {:try_start_e .. :try_end_e} :catchall_5
 
-    .line 609
+    .line 691
     :catchall_3
     move-exception p0
 
@@ -3952,7 +4112,7 @@
     .catch Ljava/lang/Exception; {:try_start_10 .. :try_end_10} :catch_0
     .catchall {:try_start_10 .. :try_end_10} :catchall_5
 
-    .line 640
+    .line 722
     :catchall_5
     move-exception p0
 
@@ -3971,7 +4131,7 @@
     :goto_7
     invoke-virtual {v1}, Landroid/graphics/Bitmap;->recycle()V
 
-    .line 641
+    .line 723
     :cond_1c
     return-object v0
 .end method
@@ -3984,7 +4144,7 @@
         }
     .end annotation
 
-    .line 189
+    .line 250
     new-instance v0, Lorg/json/JSONObject;
 
     invoke-direct {v0}, Lorg/json/JSONObject;-><init>()V
@@ -3993,17 +4153,17 @@
 
     invoke-direct {v1}, Lorg/json/JSONObject;-><init>()V
 
-    .line 190
+    .line 251
     invoke-static {p0}, Lcom/drivedeck/rear/VwLiveCommand;->vehicleRoot(Lcom/drivedeck/rear/VwLiveCommand$Session;)Landroid/view/accessibility/AccessibilityNodeInfo;
 
     move-result-object v2
 
-    .line 191
+    .line 252
     const/4 v3, 0x0
 
     invoke-static {v2, v0, v1, v3}, Lcom/drivedeck/rear/VwLiveCommand;->scan(Landroid/view/accessibility/AccessibilityNodeInfo;Lorg/json/JSONObject;Lorg/json/JSONObject;I)V
 
-    .line 192
+    .line 253
     iget v3, p0, Lcom/drivedeck/rear/VwLiveCommand$Session;->display:I
 
     const/4 v4, 0x1
@@ -4016,12 +4176,12 @@
 
     if-eqz v3, :cond_3
 
-    .line 193
+    .line 254
     invoke-static {v2}, Lcom/drivedeck/rear/VwLiveCommand;->climateCard(Landroid/view/accessibility/AccessibilityNodeInfo;)Landroid/view/accessibility/AccessibilityNodeInfo;
 
     move-result-object v2
 
-    .line 194
+    .line 255
     if-eqz v2, :cond_3
 
     invoke-static {v2}, Lcom/drivedeck/rear/VwLiveCommand;->powerButton(Landroid/view/accessibility/AccessibilityNodeInfo;)Landroid/view/accessibility/AccessibilityNodeInfo;
@@ -4030,7 +4190,7 @@
 
     if-eqz v3, :cond_3
 
-    .line 195
+    .line 256
     if-eqz p1, :cond_0
 
     invoke-static {v2}, Lcom/drivedeck/rear/VwLiveCommand;->powerState(Landroid/view/accessibility/AccessibilityNodeInfo;)Ljava/lang/String;
@@ -4047,7 +4207,7 @@
 
     invoke-virtual {v0, v4, v3}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    .line 196
+    .line 257
     invoke-static {v2}, Lcom/drivedeck/rear/VwLiveCommand;->label(Landroid/view/accessibility/AccessibilityNodeInfo;)Ljava/lang/String;
 
     move-result-object v4
@@ -4060,14 +4220,14 @@
 
     move-result-object v5
 
-    .line 197
+    .line 258
     if-eqz v5, :cond_1
 
     const-string v6, "targetTemp"
 
     invoke-virtual {v0, v6, v5}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    .line 198
+    .line 259
     :cond_1
     if-eqz v4, :cond_2
 
@@ -4075,7 +4235,7 @@
 
     invoke-virtual {v0, v5, v4}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    .line 199
+    .line 260
     :cond_2
     const-string v4, "on"
 
@@ -4099,7 +4259,7 @@
 
     if-eqz p1, :cond_3
 
-    .line 200
+    .line 261
     iget-object p1, p0, Lcom/drivedeck/rear/VwLiveCommand$Session;->automation:Landroid/app/UiAutomation;
 
     iget-object v4, p0, Lcom/drivedeck/rear/VwLiveCommand$Session;->method:Ljava/lang/reflect/Method;
@@ -4110,7 +4270,7 @@
 
     move-result-object p0
 
-    .line 201
+    .line 262
     invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
 
     move-result p1
@@ -4119,7 +4279,7 @@
 
     invoke-virtual {v0, v3, p0}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    .line 205
+    .line 266
     :cond_3
     const-string p0, "actions"
 
@@ -4129,14 +4289,14 @@
 .end method
 
 .method private static receipt(Lcom/drivedeck/rear/VwLiveCommand$Session;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/String;Z)Lorg/json/JSONObject;
-    .locals 33
+    .locals 30
     .annotation system Ldalvik/annotation/Throws;
         value = {
             Ljava/lang/Exception;
         }
     .end annotation
 
-    .line 495
+    .line 575
     move-object/from16 v0, p1
 
     move-object/from16 v1, p2
@@ -4146,8 +4306,6 @@
     invoke-virtual {v2, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v3
-
-    const/4 v5, 0x0
 
     if-eqz v3, :cond_0
 
@@ -4164,305 +4322,369 @@
     goto :goto_0
 
     :cond_0
-    move v3, v5
+    const/4 v3, 0x0
 
-    .line 496
+    .line 576
     :goto_0
     nop
 
-    .line 497
+    .line 577
     nop
 
-    .line 498
+    .line 578
     nop
 
-    .line 499
-    invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
+    .line 579
+    const-string v6, "find"
 
-    move-result-wide v6
+    invoke-virtual {v6, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    const-wide/16 v8, 0x15e0
+    move-result v6
 
-    add-long/2addr v6, v8
+    if-nez v6, :cond_2
 
-    const-string v10, ""
+    const-string v6, "flash"
 
-    move/from16 v17, v5
+    invoke-virtual {v6, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    move-wide v13, v6
+    move-result v6
 
-    move-object v7, v10
-
-    const-wide/16 v15, 0x0
-
-    const-wide/16 v18, 0x0
-
-    move-object/from16 v6, p3
-
-    .line 500
-    :goto_1
-    invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
-
-    move-result-wide v20
-
-    cmp-long v20, v20, v13
-
-    const-wide/16 v21, 0x320
-
-    move-wide/from16 v23, v8
-
-    const-string v8, "failed"
-
-    const-string v9, "doorUnlocked"
-
-    const-wide/16 v25, 0x0
-
-    const-string v11, "success"
-
-    if-gez v20, :cond_1c
-
-    .line 501
-    const-wide/16 v27, 0x73
-
-    invoke-static/range {v27 .. v28}, Landroid/os/SystemClock;->sleep(J)V
-
-    .line 502
-    invoke-virtual/range {p0 .. p0}, Lcom/drivedeck/rear/VwLiveCommand$Session;->root()Landroid/view/accessibility/AccessibilityNodeInfo;
-
-    move-result-object v12
-
-    .line 503
-    const-string v4, "authorization"
-
-    if-eqz v3, :cond_3
-
-    if-nez v17, :cond_3
-
-    move-wide/from16 v27, v13
-
-    const-string v13, "\u8fdc\u7a0b\u89e3\u9501\uff0c\u662f\u5426\u540c\u65f6\u542f\u52a8\u8f66\u8f86\uff1f"
-
-    const/4 v14, 0x1
-
-    invoke-static {v12, v13, v14, v5}, Lcom/drivedeck/rear/VwLiveCommand;->findDescription(Landroid/view/accessibility/AccessibilityNodeInfo;Ljava/lang/String;ZI)Landroid/view/accessibility/AccessibilityNodeInfo;
-
-    move-result-object v13
-
-    if-eqz v13, :cond_4
-
-    .line 504
-    const-string v8, "\u4ec5\u89e3\u9501"
-
-    invoke-static {v12, v8}, Lcom/drivedeck/rear/VwLiveCommand;->exactButton(Landroid/view/accessibility/AccessibilityNodeInfo;Ljava/lang/String;)Landroid/view/accessibility/AccessibilityNodeInfo;
-
-    move-result-object v8
-
-    .line 505
-    if-eqz v8, :cond_2
-
-    move-object/from16 v13, p0
-
-    invoke-virtual {v13, v8}, Lcom/drivedeck/rear/VwLiveCommand$Session;->tap(Landroid/view/accessibility/AccessibilityNodeInfo;)Z
-
-    move-result v8
-
-    if-nez v8, :cond_1
-
-    goto :goto_2
-
-    .line 507
-    :cond_1
-    nop
-
-    .line 508
-    invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
-
-    move-result-wide v8
-
-    add-long v8, v8, v23
-
-    .line 509
-    move-wide v13, v8
-
-    move-wide/from16 v8, v23
-
-    const/16 v17, 0x1
+    if-eqz v6, :cond_1
 
     goto :goto_1
 
-    .line 506
+    :cond_1
+    const/4 v6, 0x0
+
+    goto :goto_2
+
     :cond_2
+    :goto_1
+    const/4 v6, 0x1
+
+    .line 580
     :goto_2
-    const-string v0, "\u8bf7\u5728\u5b98\u65b9 App \u5b8c\u6210\u89e3\u9501\u64cd\u4f5c"
+    invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
 
-    invoke-static {v4, v0}, Lcom/drivedeck/rear/VwLiveCommand;->result(Ljava/lang/String;Ljava/lang/String;)Lorg/json/JSONObject;
+    move-result-wide v7
 
-    move-result-object v0
+    if-eqz v6, :cond_3
 
-    return-object v0
-
-    .line 503
-    :cond_3
-    move-wide/from16 v27, v13
-
-    :cond_4
-    move-object/from16 v13, p0
-
-    .line 511
-    if-eqz p4, :cond_5
-
-    const-string v14, "trunk"
-
-    invoke-virtual {v14, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v14
-
-    if-eqz v14, :cond_5
-
-    .line 512
-    invoke-static {v12}, Lcom/drivedeck/rear/VwLiveCommand;->safetyPrompt(Landroid/view/accessibility/AccessibilityNodeInfo;)Ljava/lang/String;
-
-    move-result-object v14
-
-    .line 513
-    invoke-virtual {v14}, Ljava/lang/String;->isEmpty()Z
-
-    move-result v29
-
-    if-nez v29, :cond_5
-
-    const-string v0, "confirm"
-
-    invoke-static {v0, v14}, Lcom/drivedeck/rear/VwLiveCommand;->result(Ljava/lang/String;Ljava/lang/String;)Lorg/json/JSONObject;
-
-    move-result-object v0
-
-    return-object v0
-
-    .line 515
-    :cond_5
-    const-string v14, "\u64cd\u4f5c\u5bc6\u7801"
-
-    invoke-static {v12, v14, v5, v5}, Lcom/drivedeck/rear/VwLiveCommand;->findDescription(Landroid/view/accessibility/AccessibilityNodeInfo;Ljava/lang/String;ZI)Landroid/view/accessibility/AccessibilityNodeInfo;
-
-    move-result-object v14
-
-    if-nez v14, :cond_1b
-
-    const-string v14, "\u8bf7\u8f93\u5165\u5bc6\u7801"
-
-    invoke-static {v12, v14, v5, v5}, Lcom/drivedeck/rear/VwLiveCommand;->findDescription(Landroid/view/accessibility/AccessibilityNodeInfo;Ljava/lang/String;ZI)Landroid/view/accessibility/AccessibilityNodeInfo;
-
-    move-result-object v14
-
-    if-eqz v14, :cond_6
-
-    goto/16 :goto_a
-
-    .line 517
-    :cond_6
-    const-string v4, "active"
-
-    const-string v14, "cool"
-
-    const-string v5, "warm"
-
-    if-eqz v1, :cond_f
-
-    .line 518
-    invoke-static {v12, v0}, Lcom/drivedeck/rear/VwLiveCommand;->findShortcut(Landroid/view/accessibility/AccessibilityNodeInfo;Ljava/lang/String;)Landroid/view/accessibility/AccessibilityNodeInfo;
-
-    move-result-object v30
-
-    .line 519
-    if-nez v30, :cond_a
-
-    invoke-virtual {v5, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v31
-
-    if-nez v31, :cond_8
-
-    invoke-virtual {v14, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v31
-
-    if-eqz v31, :cond_7
+    const/16 v6, 0x3b6
 
     goto :goto_3
 
-    :cond_7
-    move-wide/from16 v31, v15
+    :cond_3
+    const/16 v6, 0x15e0
+
+    :goto_3
+    int-to-long v9, v6
+
+    add-long/2addr v7, v9
+
+    const-string v6, ""
+
+    move-wide v11, v7
+
+    const-wide/16 v13, 0x0
 
     const/4 v15, 0x0
 
+    const-wide/16 v16, 0x0
+
+    move-object/from16 v7, p3
+
+    move-object/from16 p3, v6
+
+    move-object/from16 v8, p3
+
+    .line 581
+    :goto_4
+    invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
+
+    move-result-wide v18
+
+    cmp-long v18, v18, v11
+
+    const-wide/16 v19, 0x0
+
+    const-string v9, "doorUnlocked"
+
+    const-wide/16 v21, 0x320
+
+    const-string v10, "failed"
+
+    const-string v4, "success"
+
+    if-gez v18, :cond_1f
+
+    .line 582
+    if-eqz v3, :cond_4
+
+    if-nez v15, :cond_4
+
+    const-wide/16 v24, 0x37
+
     goto :goto_5
 
-    .line 520
-    :cond_8
-    :goto_3
-    invoke-virtual {v5, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    :cond_4
+    const-wide/16 v24, 0x73
 
-    move-result v31
+    :goto_5
+    invoke-static/range {v24 .. v25}, Landroid/os/SystemClock;->sleep(J)V
 
-    if-eqz v31, :cond_9
+    .line 583
+    invoke-virtual/range {p0 .. p0}, Lcom/drivedeck/rear/VwLiveCommand$Session;->root()Landroid/view/accessibility/AccessibilityNodeInfo;
 
-    const-string v31, "_CarHvacModeState__quickWarm"
+    move-result-object v5
+
+    .line 584
+    move-object/from16 v24, v6
+
+    const-string v6, "authorization"
+
+    if-eqz v3, :cond_7
+
+    if-nez v15, :cond_7
+
+    move-wide/from16 v25, v11
+
+    const-string v11, "\u8fdc\u7a0b\u89e3\u9501\uff0c\u662f\u5426\u540c\u65f6\u542f\u52a8\u8f66\u8f86\uff1f"
+
+    move-wide/from16 v27, v13
+
+    const/4 v12, 0x1
+
+    const/4 v13, 0x0
+
+    invoke-static {v5, v11, v12, v13}, Lcom/drivedeck/rear/VwLiveCommand;->findDescription(Landroid/view/accessibility/AccessibilityNodeInfo;Ljava/lang/String;ZI)Landroid/view/accessibility/AccessibilityNodeInfo;
+
+    move-result-object v11
+
+    if-eqz v11, :cond_8
+
+    .line 585
+    const-string v4, "\u89e3\u9501\u542f\u52a8"
+
+    invoke-static {v5, v4}, Lcom/drivedeck/rear/VwLiveCommand;->exactButton(Landroid/view/accessibility/AccessibilityNodeInfo;Ljava/lang/String;)Landroid/view/accessibility/AccessibilityNodeInfo;
+
+    move-result-object v4
+
+    .line 586
+    if-eqz v4, :cond_6
+
+    move-object/from16 v11, p0
+
+    invoke-virtual {v11, v4}, Lcom/drivedeck/rear/VwLiveCommand$Session;->submit(Landroid/view/accessibility/AccessibilityNodeInfo;)Z
+
+    move-result v4
+
+    if-nez v4, :cond_5
+
+    goto :goto_6
+
+    .line 588
+    :cond_5
+    nop
+
+    .line 589
+    invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
+
+    move-result-wide v4
+
+    const-wide/16 v9, 0x15e0
+
+    add-long/2addr v4, v9
+
+    .line 590
+    move-wide v11, v4
+
+    move-object/from16 v6, v24
+
+    move-wide/from16 v13, v27
+
+    const/4 v15, 0x1
 
     goto :goto_4
 
-    :cond_9
-    const-string v31, "_CarHvacModeState__quickCool"
+    .line 587
+    :cond_6
+    :goto_6
+    const-string v0, "\u8bf7\u5728\u5b98\u65b9 App \u5b8c\u6210\u89e3\u9501\u542f\u52a8\u8f66\u8f86"
 
-    :goto_4
-    move-object/from16 v13, v31
+    invoke-static {v6, v0}, Lcom/drivedeck/rear/VwLiveCommand;->result(Ljava/lang/String;Ljava/lang/String;)Lorg/json/JSONObject;
 
-    move-wide/from16 v31, v15
+    move-result-object v0
 
-    const/4 v15, 0x0
+    return-object v0
 
-    invoke-static {v12, v13, v15}, Lcom/drivedeck/rear/VwLiveCommand;->findId(Landroid/view/accessibility/AccessibilityNodeInfo;Ljava/lang/String;I)Landroid/view/accessibility/AccessibilityNodeInfo;
+    .line 584
+    :cond_7
+    move-wide/from16 v25, v11
 
-    move-result-object v13
+    move-wide/from16 v27, v13
 
-    .line 521
-    invoke-static {v13, v0}, Lcom/drivedeck/rear/VwLiveCommand;->climateModeButton(Landroid/view/accessibility/AccessibilityNodeInfo;Ljava/lang/String;)Z
+    :cond_8
+    move-object/from16 v11, p0
 
-    move-result v16
+    .line 592
+    if-eqz p4, :cond_9
 
-    if-eqz v16, :cond_b
+    const-string v12, "trunk"
 
-    move-object/from16 v30, v13
+    invoke-virtual {v12, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    goto :goto_5
+    move-result v12
 
-    .line 519
-    :cond_a
-    move-wide/from16 v31, v15
+    if-eqz v12, :cond_9
 
-    const/4 v15, 0x0
+    .line 593
+    invoke-static {v5}, Lcom/drivedeck/rear/VwLiveCommand;->safetyPrompt(Landroid/view/accessibility/AccessibilityNodeInfo;)Ljava/lang/String;
 
-    .line 523
-    :cond_b
-    :goto_5
-    if-eqz v30, :cond_e
+    move-result-object v12
 
-    invoke-virtual/range {v30 .. v30}, Landroid/view/accessibility/AccessibilityNodeInfo;->isChecked()Z
+    .line 594
+    invoke-virtual {v12}, Ljava/lang/String;->isEmpty()Z
 
     move-result v13
+
+    if-nez v13, :cond_9
+
+    const-string v0, "confirm"
+
+    invoke-static {v0, v12}, Lcom/drivedeck/rear/VwLiveCommand;->result(Ljava/lang/String;Ljava/lang/String;)Lorg/json/JSONObject;
+
+    move-result-object v0
+
+    return-object v0
+
+    .line 596
+    :cond_9
+    const-string v12, "\u64cd\u4f5c\u5bc6\u7801"
+
+    const/4 v13, 0x0
+
+    invoke-static {v5, v12, v13, v13}, Lcom/drivedeck/rear/VwLiveCommand;->findDescription(Landroid/view/accessibility/AccessibilityNodeInfo;Ljava/lang/String;ZI)Landroid/view/accessibility/AccessibilityNodeInfo;
+
+    move-result-object v12
+
+    if-nez v12, :cond_1e
+
+    const-string v12, "\u8bf7\u8f93\u5165\u5bc6\u7801"
+
+    invoke-static {v5, v12, v13, v13}, Lcom/drivedeck/rear/VwLiveCommand;->findDescription(Landroid/view/accessibility/AccessibilityNodeInfo;Ljava/lang/String;ZI)Landroid/view/accessibility/AccessibilityNodeInfo;
+
+    move-result-object v12
+
+    if-eqz v12, :cond_a
+
+    goto/16 :goto_10
+
+    .line 598
+    :cond_a
+    const-string v6, "active"
+
+    const-string v12, "cool"
+
+    const-string v13, "warm"
+
+    if-eqz v1, :cond_13
+
+    .line 599
+    invoke-static {v5, v0}, Lcom/drivedeck/rear/VwLiveCommand;->findShortcut(Landroid/view/accessibility/AccessibilityNodeInfo;Ljava/lang/String;)Landroid/view/accessibility/AccessibilityNodeInfo;
+
+    move-result-object v14
+
+    .line 600
+    if-nez v14, :cond_e
+
+    invoke-virtual {v13, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v29
+
+    if-nez v29, :cond_c
+
+    invoke-virtual {v12, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v29
+
+    if-eqz v29, :cond_b
+
+    goto :goto_7
+
+    :cond_b
+    move-object/from16 v29, v14
+
+    const/4 v14, 0x0
+
+    goto :goto_9
+
+    .line 601
+    :cond_c
+    :goto_7
+    invoke-virtual {v13, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v29
+
+    if-eqz v29, :cond_d
+
+    const-string v29, "_CarHvacModeState__quickWarm"
+
+    goto :goto_8
+
+    :cond_d
+    const-string v29, "_CarHvacModeState__quickCool"
+
+    :goto_8
+    move-object/from16 v11, v29
+
+    move-object/from16 v29, v14
+
+    const/4 v14, 0x0
+
+    invoke-static {v5, v11, v14}, Lcom/drivedeck/rear/VwLiveCommand;->findId(Landroid/view/accessibility/AccessibilityNodeInfo;Ljava/lang/String;I)Landroid/view/accessibility/AccessibilityNodeInfo;
+
+    move-result-object v11
+
+    .line 602
+    invoke-static {v11, v0}, Lcom/drivedeck/rear/VwLiveCommand;->climateModeButton(Landroid/view/accessibility/AccessibilityNodeInfo;Ljava/lang/String;)Z
+
+    move-result v18
+
+    if-eqz v18, :cond_f
+
+    goto :goto_a
+
+    .line 600
+    :cond_e
+    move-object/from16 v29, v14
+
+    const/4 v14, 0x0
+
+    .line 604
+    :cond_f
+    :goto_9
+    move-object/from16 v11, v29
+
+    :goto_a
+    if-eqz v11, :cond_12
+
+    invoke-virtual {v11}, Landroid/view/accessibility/AccessibilityNodeInfo;->isChecked()Z
+
+    move-result v11
 
     invoke-virtual {v1}, Ljava/lang/Boolean;->booleanValue()Z
 
-    move-result v15
+    move-result v14
 
-    if-eq v13, v15, :cond_e
+    if-eq v11, v14, :cond_12
 
-    .line 524
+    .line 605
     invoke-virtual {v2, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    move-result v13
+    move-result v11
 
-    if-nez v13, :cond_d
+    if-nez v11, :cond_11
 
     new-instance v2, Ljava/lang/StringBuilder;
 
@@ -4484,16 +4706,16 @@
 
     move-result v2
 
-    if-eqz v2, :cond_c
+    if-eqz v2, :cond_10
 
     const-string v2, "\u5df2\u5173\u95ed"
 
-    goto :goto_6
+    goto :goto_b
 
-    :cond_c
+    :cond_10
     const-string v2, "\u5df2\u5f00\u542f"
 
-    :goto_6
+    :goto_b
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v0
@@ -4502,7 +4724,7 @@
 
     move-result-object v0
 
-    invoke-static {v11, v0}, Lcom/drivedeck/rear/VwLiveCommand;->result(Ljava/lang/String;Ljava/lang/String;)Lorg/json/JSONObject;
+    invoke-static {v4, v0}, Lcom/drivedeck/rear/VwLiveCommand;->result(Ljava/lang/String;Ljava/lang/String;)Lorg/json/JSONObject;
 
     move-result-object v0
 
@@ -4510,208 +4732,216 @@
 
     move-result v1
 
-    const/16 v20, 0x1
+    const/16 v23, 0x1
 
     xor-int/lit8 v1, v1, 0x1
 
-    invoke-virtual {v0, v4, v1}, Lorg/json/JSONObject;->put(Ljava/lang/String;Z)Lorg/json/JSONObject;
+    invoke-virtual {v0, v6, v1}, Lorg/json/JSONObject;->put(Ljava/lang/String;Z)Lorg/json/JSONObject;
 
     move-result-object v0
 
     return-object v0
 
-    .line 525
-    :cond_d
-    cmp-long v13, v31, v25
+    .line 606
+    :cond_11
+    cmp-long v11, v27, v19
 
-    if-nez v13, :cond_10
+    if-nez v11, :cond_13
 
     invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
 
-    move-result-wide v15
+    move-result-wide v27
 
-    goto :goto_7
+    goto :goto_c
 
-    .line 526
-    :cond_e
-    move-wide/from16 v15, v25
+    .line 607
+    :cond_12
+    move-wide/from16 v27, v19
 
-    goto :goto_7
+    .line 609
+    :cond_13
+    :goto_c
+    invoke-static {v5, v0, v1}, Lcom/drivedeck/rear/VwLiveCommand;->feedback(Landroid/view/accessibility/AccessibilityNodeInfo;Ljava/lang/String;Ljava/lang/Boolean;)Ljava/lang/String;
 
-    .line 517
-    :cond_f
-    move-wide/from16 v31, v15
+    move-result-object v5
 
-    .line 528
-    :cond_10
-    move-wide/from16 v15, v31
+    .line 610
+    invoke-virtual {v5, v7}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    :goto_7
-    invoke-static {v12, v0, v1}, Lcom/drivedeck/rear/VwLiveCommand;->feedback(Landroid/view/accessibility/AccessibilityNodeInfo;Ljava/lang/String;Ljava/lang/Boolean;)Ljava/lang/String;
+    move-result v11
 
-    move-result-object v12
+    if-nez v11, :cond_1b
 
-    .line 529
-    invoke-virtual {v12, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v13
-
-    if-nez v13, :cond_18
-
-    .line 530
+    .line 611
     nop
 
-    .line 531
-    invoke-virtual {v12}, Ljava/lang/String;->isEmpty()Z
+    .line 612
+    invoke-virtual {v5}, Ljava/lang/String;->isEmpty()Z
 
-    move-result v6
+    move-result v7
 
-    if-nez v6, :cond_17
+    if-nez v7, :cond_1a
 
-    .line 532
-    const-string v6, "\u5931\u8d25"
+    .line 613
+    const-string v7, "\u5931\u8d25"
 
-    invoke-virtual {v12, v6}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+    invoke-virtual {v5, v7}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
-    move-result v6
+    move-result v7
 
-    if-nez v6, :cond_15
+    if-nez v7, :cond_18
 
-    const-string v6, "\u65e0\u6cd5"
+    const-string v7, "\u65e0\u6cd5"
 
-    invoke-virtual {v12, v6}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+    invoke-virtual {v5, v7}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
-    move-result v6
+    move-result v7
 
-    if-nez v6, :cond_15
+    if-nez v7, :cond_18
 
-    const-string v6, "\u8d85\u65f6"
+    const-string v7, "\u8d85\u65f6"
 
-    invoke-virtual {v12, v6}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+    invoke-virtual {v5, v7}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
-    move-result v6
+    move-result v7
 
-    if-eqz v6, :cond_11
+    if-eqz v7, :cond_14
 
-    const/16 v20, 0x1
+    const/16 v23, 0x1
 
-    goto :goto_8
+    goto :goto_d
 
-    .line 536
-    :cond_11
-    invoke-static {v11, v12}, Lcom/drivedeck/rear/VwLiveCommand;->result(Ljava/lang/String;Ljava/lang/String;)Lorg/json/JSONObject;
-
-    move-result-object v6
-
-    .line 537
+    .line 616
+    :cond_14
     invoke-virtual {v2, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    move-result v2
+    move-result v7
 
-    if-eqz v2, :cond_12
+    if-eqz v7, :cond_15
 
-    invoke-virtual {v6, v9, v3}, Lorg/json/JSONObject;->put(Ljava/lang/String;Z)Lorg/json/JSONObject;
+    .line 617
+    move-object/from16 v7, v24
 
-    .line 538
-    :cond_12
-    invoke-virtual {v5, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    const/16 v23, 0x1
 
-    move-result v2
+    goto :goto_f
 
-    if-nez v2, :cond_13
+    .line 619
+    :cond_15
+    invoke-static {v4, v5}, Lcom/drivedeck/rear/VwLiveCommand;->result(Ljava/lang/String;Ljava/lang/String;)Lorg/json/JSONObject;
 
-    invoke-virtual {v14, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result-object v2
+
+    .line 620
+    invoke-virtual {v13, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v3
+
+    if-nez v3, :cond_16
+
+    invoke-virtual {v12, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_14
+    if-eqz v0, :cond_17
 
-    :cond_13
-    if-eqz v1, :cond_14
+    :cond_16
+    if-eqz v1, :cond_17
 
     invoke-virtual {v1}, Ljava/lang/Boolean;->booleanValue()Z
 
     move-result v0
 
-    const/16 v20, 0x1
+    const/16 v23, 0x1
 
     xor-int/lit8 v0, v0, 0x1
 
-    invoke-virtual {v6, v4, v0}, Lorg/json/JSONObject;->put(Ljava/lang/String;Z)Lorg/json/JSONObject;
+    invoke-virtual {v2, v6, v0}, Lorg/json/JSONObject;->put(Ljava/lang/String;Z)Lorg/json/JSONObject;
 
-    .line 539
-    :cond_14
-    return-object v6
+    .line 621
+    :cond_17
+    return-object v2
 
-    .line 532
-    :cond_15
-    const/16 v20, 0x1
+    .line 613
+    :cond_18
+    const/16 v23, 0x1
 
-    .line 533
-    :goto_8
+    .line 614
+    :goto_d
     nop
 
-    .line 534
-    cmp-long v4, v18, v25
+    .line 615
+    cmp-long v6, v16, v19
 
-    if-nez v4, :cond_16
+    if-nez v6, :cond_19
 
     invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
 
-    move-result-wide v4
+    move-result-wide v6
 
-    move-wide/from16 v18, v4
+    move-object v8, v5
 
-    :cond_16
-    move-object v6, v10
+    move-wide/from16 v16, v6
 
-    move-object v7, v12
+    goto :goto_e
 
-    goto :goto_9
+    :cond_19
+    move-object v8, v5
 
-    .line 531
-    :cond_17
-    const/16 v20, 0x1
+    :goto_e
+    move-object/from16 v7, v24
 
-    move-object v6, v10
+    move-object/from16 v5, p3
 
-    goto :goto_9
+    goto :goto_f
 
-    .line 529
-    :cond_18
-    const/16 v20, 0x1
+    .line 612
+    :cond_1a
+    const/16 v23, 0x1
 
-    .line 543
-    :goto_9
+    move-object/from16 v5, p3
+
+    move-object/from16 v7, v24
+
+    goto :goto_f
+
+    .line 610
+    :cond_1b
+    const/16 v23, 0x1
+
+    move-object/from16 v5, p3
+
+    .line 625
+    :goto_f
     invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
 
-    move-result-wide v4
+    move-result-wide v11
 
-    .line 544
-    cmp-long v12, v15, v25
+    .line 626
+    cmp-long v6, v27, v19
 
-    if-lez v12, :cond_19
+    if-lez v6, :cond_1c
 
-    sub-long v13, v4, v15
+    sub-long v13, v11, v27
 
     cmp-long v13, v13, v21
 
-    if-ltz v13, :cond_19
+    if-ltz v13, :cond_1c
 
-    invoke-virtual {v10}, Ljava/lang/String;->isEmpty()Z
-
-    move-result v13
-
-    if-nez v13, :cond_19
-
-    invoke-virtual {v7}, Ljava/lang/String;->isEmpty()Z
+    invoke-virtual {v5}, Ljava/lang/String;->isEmpty()Z
 
     move-result v13
 
-    if-eqz v13, :cond_19
+    if-nez v13, :cond_1c
 
-    .line 545
-    invoke-static {v11, v10}, Lcom/drivedeck/rear/VwLiveCommand;->result(Ljava/lang/String;Ljava/lang/String;)Lorg/json/JSONObject;
+    invoke-virtual {v8}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v13
+
+    if-eqz v13, :cond_1c
+
+    .line 627
+    invoke-static {v4, v5}, Lcom/drivedeck/rear/VwLiveCommand;->result(Ljava/lang/String;Ljava/lang/String;)Lorg/json/JSONObject;
 
     move-result-object v0
 
@@ -4721,93 +4951,95 @@
 
     return-object v0
 
-    .line 546
-    :cond_19
-    cmp-long v9, v18, v25
+    .line 628
+    :cond_1c
+    cmp-long v4, v16, v19
 
-    if-lez v9, :cond_1a
+    if-lez v4, :cond_1d
 
-    if-nez v12, :cond_1a
+    if-nez v6, :cond_1d
 
-    sub-long v4, v4, v18
+    sub-long v11, v11, v16
 
-    const-wide/16 v11, 0x28a
+    const-wide/16 v13, 0x28a
 
-    cmp-long v4, v4, v11
+    cmp-long v4, v11, v13
 
-    if-ltz v4, :cond_1a
+    if-ltz v4, :cond_1d
 
-    invoke-static {v8, v7}, Lcom/drivedeck/rear/VwLiveCommand;->result(Ljava/lang/String;Ljava/lang/String;)Lorg/json/JSONObject;
+    invoke-static {v10, v8}, Lcom/drivedeck/rear/VwLiveCommand;->result(Ljava/lang/String;Ljava/lang/String;)Lorg/json/JSONObject;
 
     move-result-object v0
 
     return-object v0
 
-    .line 547
-    :cond_1a
-    move-wide/from16 v8, v23
+    .line 629
+    :cond_1d
+    move-object/from16 p3, v5
+
+    move-object/from16 v6, v24
+
+    move-wide/from16 v11, v25
 
     move-wide/from16 v13, v27
 
-    const/4 v5, 0x0
+    goto/16 :goto_4
 
-    goto/16 :goto_1
-
-    .line 516
-    :cond_1b
-    :goto_a
+    .line 597
+    :cond_1e
+    :goto_10
     const-string v0, "\u8bf7\u5728\u5b98\u65b9 App \u5b8c\u6210\u5b89\u5168\u9a8c\u8bc1"
 
-    invoke-static {v4, v0}, Lcom/drivedeck/rear/VwLiveCommand;->result(Ljava/lang/String;Ljava/lang/String;)Lorg/json/JSONObject;
+    invoke-static {v6, v0}, Lcom/drivedeck/rear/VwLiveCommand;->result(Ljava/lang/String;Ljava/lang/String;)Lorg/json/JSONObject;
 
     move-result-object v0
 
     return-object v0
 
-    .line 548
-    :cond_1c
-    move-wide/from16 v31, v15
+    .line 630
+    :cond_1f
+    move-wide/from16 v27, v13
 
-    invoke-virtual {v7}, Ljava/lang/String;->isEmpty()Z
+    invoke-virtual {v8}, Ljava/lang/String;->isEmpty()Z
 
     move-result v0
 
-    if-nez v0, :cond_1d
+    if-nez v0, :cond_20
 
-    invoke-static {v8, v7}, Lcom/drivedeck/rear/VwLiveCommand;->result(Ljava/lang/String;Ljava/lang/String;)Lorg/json/JSONObject;
+    invoke-static {v10, v8}, Lcom/drivedeck/rear/VwLiveCommand;->result(Ljava/lang/String;Ljava/lang/String;)Lorg/json/JSONObject;
 
     move-result-object v0
 
     return-object v0
 
-    .line 549
-    :cond_1d
-    cmp-long v0, v31, v25
+    .line 631
+    :cond_20
+    cmp-long v0, v27, v19
 
-    if-lez v0, :cond_1f
+    if-lez v0, :cond_22
 
     invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
 
     move-result-wide v0
 
-    sub-long v0, v0, v31
+    sub-long v0, v0, v27
 
     cmp-long v0, v0, v21
 
-    if-ltz v0, :cond_1f
+    if-ltz v0, :cond_22
 
-    .line 550
-    if-eqz v3, :cond_1e
+    .line 632
+    if-eqz v3, :cond_21
 
     const-string v0, "\u5df2\u540c\u6b65\u89e3\u9501\u72b6\u6001"
 
-    goto :goto_b
+    goto :goto_11
 
-    :cond_1e
+    :cond_21
     const-string v0, "\u5df2\u540c\u6b65\u4e0a\u9501\u72b6\u6001"
 
-    :goto_b
-    invoke-static {v11, v0}, Lcom/drivedeck/rear/VwLiveCommand;->result(Ljava/lang/String;Ljava/lang/String;)Lorg/json/JSONObject;
+    :goto_11
+    invoke-static {v4, v0}, Lcom/drivedeck/rear/VwLiveCommand;->result(Ljava/lang/String;Ljava/lang/String;)Lorg/json/JSONObject;
 
     move-result-object v0
 
@@ -4817,24 +5049,26 @@
 
     return-object v0
 
-    .line 551
-    :cond_1f
-    invoke-virtual {v10}, Ljava/lang/String;->isEmpty()Z
+    .line 633
+    :cond_22
+    invoke-virtual/range {p3 .. p3}, Ljava/lang/String;->isEmpty()Z
 
     move-result v0
 
-    if-eqz v0, :cond_20
+    if-eqz v0, :cond_23
 
     const-string v0, "\u5df2\u63d0\u4ea4\u5b98\u65b9\u8f66\u63a7\uff0c\u7b49\u5f85\u8f66\u8f86\u53cd\u9988"
 
-    goto :goto_c
+    goto :goto_12
 
-    :cond_20
+    :cond_23
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    invoke-virtual {v0, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    move-object/from16 v5, p3
+
+    invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v0
 
@@ -4848,7 +5082,7 @@
 
     move-result-object v0
 
-    :goto_c
+    :goto_12
     const-string v1, "submitted"
 
     invoke-static {v1, v0}, Lcom/drivedeck/rear/VwLiveCommand;->result(Ljava/lang/String;Ljava/lang/String;)Lorg/json/JSONObject;
@@ -4861,7 +5095,7 @@
 .method private static register(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
     .locals 3
 
-    .line 61
+    .line 65
     sget-object v0, Lcom/drivedeck/rear/VwLiveCommand;->CONTROL_IDS:Ljava/util/Map;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -4884,12 +5118,12 @@
 
     invoke-interface {v0, p0, p1}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 62
+    .line 66
     sget-object p1, Lcom/drivedeck/rear/VwLiveCommand;->CONTROL_LABELS:Ljava/util/Map;
 
     invoke-interface {p1, p0, p2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 63
+    .line 67
     return-void
 .end method
 
@@ -4901,7 +5135,7 @@
         }
     .end annotation
 
-    .line 339
+    .line 400
     new-instance v0, Lorg/json/JSONObject;
 
     invoke-direct {v0}, Lorg/json/JSONObject;-><init>()V
@@ -4924,7 +5158,7 @@
 .method public static run([Ljava/lang/String;)V
     .locals 2
 
-    .line 29
+    .line 32
     invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
 
     move-result-object v0
@@ -4933,7 +5167,7 @@
 
     invoke-static {}, Landroid/os/Looper;->prepareMainLooper()V
 
-    .line 30
+    .line 33
     :cond_0
     new-instance v0, Ljava/lang/Thread;
 
@@ -4947,17 +5181,17 @@
 
     invoke-virtual {v0}, Ljava/lang/Thread;->start()V
 
-    .line 31
+    .line 34
     invoke-static {}, Landroid/os/Looper;->loop()V
 
-    .line 32
+    .line 35
     return-void
 .end method
 
 .method private static safetyPrompt(Landroid/view/accessibility/AccessibilityNodeInfo;)Ljava/lang/String;
     .locals 6
 
-    .line 477
+    .line 551
     sget-object v0, Lcom/drivedeck/rear/VwLiveCommand;->SAFETY_PROMPTS:[Ljava/lang/String;
 
     array-length v1, v0
@@ -4986,7 +5220,7 @@
 
     goto :goto_0
 
-    .line 478
+    .line 552
     :cond_1
     const-string p0, ""
 
@@ -5001,7 +5235,7 @@
         }
     .end annotation
 
-    .line 271
+    .line 332
     if-eqz p0, :cond_b
 
     const/16 v0, 0x3c
@@ -5016,7 +5250,7 @@
 
     goto/16 :goto_2
 
-    .line 272
+    .line 333
     :cond_0
     invoke-virtual {p0}, Landroid/view/accessibility/AccessibilityNodeInfo;->getPackageName()Ljava/lang/CharSequence;
 
@@ -5038,7 +5272,7 @@
 
     if-eqz v0, :cond_9
 
-    .line 273
+    .line 334
     invoke-virtual {p0}, Landroid/view/accessibility/AccessibilityNodeInfo;->getViewIdResourceName()Ljava/lang/String;
 
     move-result-object v0
@@ -5051,7 +5285,7 @@
 
     move-result-object v3
 
-    .line 274
+    .line 335
     const-string v4, "_CarMileagePowerState_cruisingRange"
 
     invoke-virtual {v0, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -5072,7 +5306,7 @@
 
     invoke-virtual {p1, v5, v3}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    .line 275
+    .line 336
     :cond_1
     const-string v4, "_CarMileagePowerState_unit"
 
@@ -5094,7 +5328,7 @@
 
     invoke-virtual {p1, v6, v3}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    .line 276
+    .line 337
     :cond_2
     const-string v4, "_CarMileagePowerState_soc"
 
@@ -5124,7 +5358,7 @@
 
     invoke-virtual {p1, v7, v4}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    .line 277
+    .line 338
     :cond_3
     const-string v4, "\u5269\u4f59\u7535\u91cf"
 
@@ -5134,14 +5368,14 @@
 
     if-eqz v4, :cond_4
 
-    .line 278
+    .line 339
     sget-object v4, Lcom/drivedeck/rear/VwLiveCommand;->COMPACT:Ljava/util/regex/Pattern;
 
     invoke-virtual {v4, v3}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
 
     move-result-object v4
 
-    .line 279
+    .line 340
     invoke-virtual {v4}, Ljava/util/regex/Matcher;->find()Z
 
     move-result v8
@@ -5166,7 +5400,7 @@
 
     invoke-virtual {p1, v7, v4}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    .line 281
+    .line 342
     :cond_4
     const-string v4, "CarControlSwitchComponent_"
 
@@ -5176,7 +5410,7 @@
 
     if-eqz v0, :cond_8
 
-    .line 282
+    .line 343
     sget-object v0, Lcom/drivedeck/rear/VwLiveCommand;->CONTROL_LABELS:Ljava/util/Map;
 
     invoke-interface {v0}, Ljava/util/Map;->keySet()Ljava/util/Set;
@@ -5206,10 +5440,10 @@
 
     if-eqz v5, :cond_7
 
-    .line 283
+    .line 344
     invoke-virtual {p2, v4, v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;Z)Lorg/json/JSONObject;
 
-    .line 284
+    .line 345
     const-string v5, "lock"
 
     invoke-virtual {v5, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -5226,7 +5460,7 @@
 
     invoke-virtual {p1, v5, v6}, Lorg/json/JSONObject;->put(Ljava/lang/String;Z)Lorg/json/JSONObject;
 
-    .line 285
+    .line 346
     :cond_5
     const-string v5, "window"
 
@@ -5244,7 +5478,7 @@
 
     invoke-virtual {p1, v5, v6}, Lorg/json/JSONObject;->put(Ljava/lang/String;Z)Lorg/json/JSONObject;
 
-    .line 286
+    .line 347
     :cond_6
     const-string v5, "trunk"
 
@@ -5262,11 +5496,11 @@
 
     invoke-virtual {p1, v4, v5}, Lorg/json/JSONObject;->put(Ljava/lang/String;Z)Lorg/json/JSONObject;
 
-    .line 282
+    .line 343
     :cond_7
     goto :goto_0
 
-    .line 289
+    .line 350
     :cond_8
     const-string v0, "\u8f66\u5185\u6e29\u5ea6"
 
@@ -5276,7 +5510,7 @@
 
     if-eqz v0, :cond_9
 
-    .line 290
+    .line 351
     invoke-static {p0, v1}, Lcom/drivedeck/rear/VwLiveCommand;->climateMode(Landroid/view/accessibility/AccessibilityNodeInfo;I)Ljava/lang/String;
 
     move-result-object v0
@@ -5291,7 +5525,7 @@
 
     invoke-virtual {p1, v3, v0}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    .line 293
+    .line 354
     :cond_9
     nop
 
@@ -5314,11 +5548,11 @@
 
     goto :goto_1
 
-    .line 294
+    .line 355
     :cond_a
     return-void
 
-    .line 271
+    .line 332
     :cond_b
     :goto_2
     return-void
@@ -5327,7 +5561,7 @@
 .method private static shortcut(Landroid/view/accessibility/AccessibilityNodeInfo;Ljava/lang/String;)Z
     .locals 3
 
-    .line 255
+    .line 316
     const/4 v0, 0x0
 
     if-eqz p0, :cond_2
@@ -5344,7 +5578,7 @@
 
     if-eqz v1, :cond_2
 
-    .line 256
+    .line 317
     invoke-virtual {p0}, Landroid/view/accessibility/AccessibilityNodeInfo;->getPackageName()Ljava/lang/CharSequence;
 
     move-result-object v1
@@ -5361,7 +5595,7 @@
 
     if-eqz v1, :cond_2
 
-    .line 257
+    .line 318
     invoke-virtual {p0}, Landroid/view/accessibility/AccessibilityNodeInfo;->getClassName()Ljava/lang/CharSequence;
 
     move-result-object v1
@@ -5380,13 +5614,13 @@
 
     goto :goto_0
 
-    .line 258
+    .line 319
     :cond_0
     invoke-virtual {p0}, Landroid/view/accessibility/AccessibilityNodeInfo;->getViewIdResourceName()Ljava/lang/String;
 
     move-result-object v1
 
-    .line 259
+    .line 320
     sget-object v2, Lcom/drivedeck/rear/VwLiveCommand;->CONTROL_IDS:Ljava/util/Map;
 
     invoke-interface {v2, p1}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
@@ -5395,7 +5629,7 @@
 
     check-cast v2, Ljava/lang/String;
 
-    .line 260
+    .line 321
     if-eqz v2, :cond_1
 
     invoke-virtual {v2, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -5427,7 +5661,7 @@
     :cond_1
     return v0
 
-    .line 257
+    .line 318
     :cond_2
     :goto_0
     return v0
@@ -5436,7 +5670,7 @@
 .method private static shortcutStrip(Landroid/view/accessibility/AccessibilityNodeInfo;)Landroid/view/accessibility/AccessibilityNodeInfo;
     .locals 4
 
-    .line 360
+    .line 421
     sget-object v0, Lcom/drivedeck/rear/VwLiveCommand;->CONTROL_IDS:Ljava/util/Map;
 
     invoke-interface {v0}, Ljava/util/Map;->keySet()Ljava/util/Set;
@@ -5460,23 +5694,23 @@
 
     check-cast v1, Ljava/lang/String;
 
-    .line 361
+    .line 422
     invoke-static {p0, v1}, Lcom/drivedeck/rear/VwLiveCommand;->findShortcut(Landroid/view/accessibility/AccessibilityNodeInfo;Ljava/lang/String;)Landroid/view/accessibility/AccessibilityNodeInfo;
 
     move-result-object v1
 
-    .line 362
+    .line 423
     if-nez v1, :cond_0
 
     goto :goto_0
 
-    .line 363
+    .line 424
     :cond_0
     invoke-virtual {v1}, Landroid/view/accessibility/AccessibilityNodeInfo;->getParent()Landroid/view/accessibility/AccessibilityNodeInfo;
 
     move-result-object v1
 
-    .line 364
+    .line 425
     if-eqz v1, :cond_1
 
     invoke-virtual {v1}, Landroid/view/accessibility/AccessibilityNodeInfo;->getChildCount()I
@@ -5495,11 +5729,11 @@
 
     return-object v1
 
-    .line 365
+    .line 426
     :cond_1
     goto :goto_0
 
-    .line 366
+    .line 427
     :cond_2
     const/4 p0, 0x0
 
@@ -5509,7 +5743,7 @@
 .method static supports(Ljava/lang/String;)Z
     .locals 1
 
-    .line 65
+    .line 69
     sget-object v0, Lcom/drivedeck/rear/VwLiveCommand;->CONTROL_LABELS:Ljava/util/Map;
 
     invoke-interface {v0, p0}, Ljava/util/Map;->containsKey(Ljava/lang/Object;)Z
@@ -5522,7 +5756,7 @@
 .method private static targetTemperature(Landroid/view/accessibility/AccessibilityNodeInfo;)Ljava/lang/Float;
     .locals 3
 
-    .line 301
+    .line 362
     const/4 v0, 0x0
 
     :goto_0
@@ -5532,7 +5766,7 @@
 
     if-ge v0, v1, :cond_2
 
-    .line 302
+    .line 363
     invoke-virtual {p0, v0}, Landroid/view/accessibility/AccessibilityNodeInfo;->getChild(I)Landroid/view/accessibility/AccessibilityNodeInfo;
 
     move-result-object v1
@@ -5541,7 +5775,7 @@
 
     goto :goto_1
 
-    .line 303
+    .line 364
     :cond_0
     invoke-static {v1}, Lcom/drivedeck/rear/VwLiveCommand;->label(Landroid/view/accessibility/AccessibilityNodeInfo;)Ljava/lang/String;
 
@@ -5557,7 +5791,7 @@
 
     move-result-object v1
 
-    .line 304
+    .line 365
     invoke-virtual {v1}, Ljava/util/regex/Matcher;->matches()Z
 
     move-result v2
@@ -5580,14 +5814,14 @@
 
     return-object p0
 
-    .line 301
+    .line 362
     :cond_1
     :goto_1
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_0
 
-    .line 306
+    .line 367
     :cond_2
     const/4 p0, 0x0
 
@@ -5597,7 +5831,7 @@
 .method private static temperature(Ljava/lang/String;)Ljava/lang/Float;
     .locals 1
 
-    .line 297
+    .line 358
     sget-object v0, Lcom/drivedeck/rear/VwLiveCommand;->TEMP:Ljava/util/regex/Pattern;
 
     invoke-virtual {v0, p0}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
@@ -5641,12 +5875,12 @@
         }
     .end annotation
 
-    .line 209
+    .line 270
     invoke-virtual {p0}, Lcom/drivedeck/rear/VwLiveCommand$Session;->root()Landroid/view/accessibility/AccessibilityNodeInfo;
 
     move-result-object v0
 
-    .line 210
+    .line 271
     if-eqz v0, :cond_c
 
     iget v1, p0, Lcom/drivedeck/rear/VwLiveCommand$Session;->display:I
@@ -5663,7 +5897,7 @@
 
     goto/16 :goto_6
 
-    .line 213
+    .line 274
     :cond_0
     const-string v1, "\u4e86\u89e3\u8be6\u60c5"
 
@@ -5673,7 +5907,7 @@
 
     move-result-object v1
 
-    .line 214
+    .line 275
     if-eqz v1, :cond_b
 
     invoke-virtual {v1}, Landroid/view/accessibility/AccessibilityNodeInfo;->isClickable()Z
@@ -5684,13 +5918,13 @@
 
     goto/16 :goto_5
 
-    .line 215
+    .line 276
     :cond_1
     invoke-virtual {v1}, Landroid/view/accessibility/AccessibilityNodeInfo;->getParent()Landroid/view/accessibility/AccessibilityNodeInfo;
 
     move-result-object v4
 
-    .line 216
+    .line 277
     if-eqz v4, :cond_a
 
     invoke-virtual {v4}, Landroid/view/accessibility/AccessibilityNodeInfo;->getChildCount()I
@@ -5713,7 +5947,7 @@
 
     goto/16 :goto_4
 
-    .line 217
+    .line 278
     :cond_2
     invoke-virtual {v4, v2}, Landroid/view/accessibility/AccessibilityNodeInfo;->getChild(I)Landroid/view/accessibility/AccessibilityNodeInfo;
 
@@ -5725,7 +5959,7 @@
 
     move-result-object v4
 
-    .line 218
+    .line 279
     if-eqz v2, :cond_9
 
     if-eqz v4, :cond_9
@@ -5746,7 +5980,7 @@
 
     if-eqz v5, :cond_9
 
-    .line 219
+    .line 280
     invoke-virtual {v4}, Landroid/view/accessibility/AccessibilityNodeInfo;->getClassName()Ljava/lang/CharSequence;
 
     move-result-object v5
@@ -5763,7 +5997,7 @@
 
     if-eqz v5, :cond_9
 
-    .line 220
+    .line 281
     invoke-virtual {v4}, Landroid/view/accessibility/AccessibilityNodeInfo;->isEnabled()Z
 
     move-result v5
@@ -5782,7 +6016,7 @@
 
     goto/16 :goto_3
 
-    .line 221
+    .line 282
     :cond_3
     new-instance v5, Landroid/graphics/Rect;
 
@@ -5800,17 +6034,17 @@
 
     invoke-direct {v8}, Landroid/graphics/Rect;-><init>()V
 
-    .line 222
+    .line 283
     invoke-virtual {v2, v5}, Landroid/view/accessibility/AccessibilityNodeInfo;->getBoundsInScreen(Landroid/graphics/Rect;)V
 
     invoke-virtual {v4, v6}, Landroid/view/accessibility/AccessibilityNodeInfo;->getBoundsInScreen(Landroid/graphics/Rect;)V
 
-    .line 223
+    .line 284
     invoke-virtual {v1, v7}, Landroid/view/accessibility/AccessibilityNodeInfo;->getBoundsInScreen(Landroid/graphics/Rect;)V
 
     invoke-virtual {v0, v8}, Landroid/view/accessibility/AccessibilityNodeInfo;->getBoundsInScreen(Landroid/graphics/Rect;)V
 
-    .line 224
+    .line 285
     invoke-virtual {v5}, Landroid/graphics/Rect;->width()I
 
     move-result v1
@@ -5851,7 +6085,7 @@
 
     if-ltz v1, :cond_8
 
-    .line 225
+    .line 286
     invoke-virtual {v5, v7}, Landroid/graphics/Rect;->contains(Landroid/graphics/Rect;)Z
 
     move-result v1
@@ -5864,7 +6098,7 @@
 
     if-lt v1, v2, :cond_8
 
-    .line 226
+    .line 287
     invoke-virtual {v6}, Landroid/graphics/Rect;->centerX()I
 
     move-result v1
@@ -5895,7 +6129,7 @@
 
     if-gtz v1, :cond_8
 
-    .line 227
+    .line 288
     invoke-virtual {v6}, Landroid/graphics/Rect;->width()I
 
     move-result v1
@@ -5936,7 +6170,7 @@
 
     goto :goto_2
 
-    .line 228
+    .line 289
     :cond_4
     invoke-virtual {p0, v4}, Lcom/drivedeck/rear/VwLiveCommand$Session;->tap(Landroid/view/accessibility/AccessibilityNodeInfo;)Z
 
@@ -5946,7 +6180,7 @@
 
     return-object v0
 
-    .line 229
+    .line 290
     :cond_5
     nop
 
@@ -5955,17 +6189,17 @@
 
     if-ge v3, v1, :cond_7
 
-    .line 230
+    .line 291
     const-wide/16 v0, 0x55
 
     invoke-static {v0, v1}, Landroid/os/SystemClock;->sleep(J)V
 
-    .line 231
+    .line 292
     invoke-virtual {p0}, Lcom/drivedeck/rear/VwLiveCommand$Session;->root()Landroid/view/accessibility/AccessibilityNodeInfo;
 
     move-result-object v0
 
-    .line 232
+    .line 293
     invoke-static {v0}, Lcom/drivedeck/rear/VwLiveCommand;->mainPage(Landroid/view/accessibility/AccessibilityNodeInfo;)Z
 
     move-result v1
@@ -5974,38 +6208,38 @@
 
     goto :goto_1
 
-    .line 229
+    .line 290
     :cond_6
     add-int/lit8 v3, v3, 0x1
 
     goto :goto_0
 
-    .line 234
+    .line 295
     :cond_7
     :goto_1
     return-object v0
 
-    .line 227
+    .line 288
     :cond_8
     :goto_2
     return-object v0
 
-    .line 220
+    .line 281
     :cond_9
     :goto_3
     return-object v0
 
-    .line 216
+    .line 277
     :cond_a
     :goto_4
     return-object v0
 
-    .line 214
+    .line 275
     :cond_b
     :goto_5
     return-object v0
 
-    .line 210
+    .line 271
     :cond_c
     :goto_6
     return-object v0
@@ -6014,14 +6248,14 @@
 .method private static withinControls(Landroid/view/accessibility/AccessibilityNodeInfo;Landroid/view/accessibility/AccessibilityNodeInfo;)Z
     .locals 5
 
-    .line 350
+    .line 411
     const/4 v0, 0x0
 
     if-nez p1, :cond_0
 
     return v0
 
-    .line 351
+    .line 412
     :cond_0
     new-instance v1, Landroid/graphics/Rect;
 
@@ -6031,12 +6265,12 @@
 
     invoke-direct {v2}, Landroid/graphics/Rect;-><init>()V
 
-    .line 352
+    .line 413
     invoke-virtual {p1, v1}, Landroid/view/accessibility/AccessibilityNodeInfo;->getBoundsInScreen(Landroid/graphics/Rect;)V
 
     invoke-virtual {p0, v2}, Landroid/view/accessibility/AccessibilityNodeInfo;->getBoundsInScreen(Landroid/graphics/Rect;)V
 
-    .line 353
+    .line 414
     iget p0, v2, Landroid/graphics/Rect;->top:I
 
     invoke-virtual {v2}, Landroid/graphics/Rect;->height()I
@@ -6055,7 +6289,7 @@
 
     add-int/2addr p0, p1
 
-    .line 354
+    .line 415
     iget p1, v2, Landroid/graphics/Rect;->bottom:I
 
     invoke-virtual {v2}, Landroid/graphics/Rect;->height()I
@@ -6074,7 +6308,7 @@
 
     sub-int/2addr p1, v3
 
-    .line 355
+    .line 416
     invoke-virtual {v1}, Landroid/graphics/Rect;->height()I
 
     move-result v3
@@ -6118,7 +6352,7 @@
 .method private static worker([Ljava/lang/String;)V
     .locals 13
 
-    .line 68
+    .line 72
     const-string v0, "OK:"
 
     const-string v1, "vw-action"
@@ -6131,10 +6365,10 @@
 
     invoke-direct {v3, v4}, Landroid/os/HandlerThread;-><init>(Ljava/lang/String;)V
 
-    .line 69
+    .line 73
     nop
 
-    .line 71
+    .line 75
     const/4 v4, 0x0
 
     const/4 v5, 0x0
@@ -6150,7 +6384,7 @@
 
     move-result-object v7
 
-    .line 72
+    .line 76
     const-string v8, "connect"
 
     const-class v9, Landroid/os/Looper;
@@ -6165,7 +6399,7 @@
 
     invoke-virtual {v7, v6}, Ljava/lang/reflect/Method;->setAccessible(Z)V
 
-    .line 73
+    .line 77
     invoke-virtual {v3}, Landroid/os/HandlerThread;->getLooper()Landroid/os/Looper;
 
     move-result-object v8
@@ -6183,7 +6417,7 @@
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_2
     .catchall {:try_start_0 .. :try_end_0} :catchall_1
 
-    .line 74
+    .line 78
     :try_start_1
     invoke-virtual {v7}, Landroid/app/UiAutomation;->getServiceInfo()Landroid/accessibilityservice/AccessibilityServiceInfo;
 
@@ -6197,14 +6431,14 @@
 
     invoke-virtual {v7, v8}, Landroid/app/UiAutomation;->setServiceInfo(Landroid/accessibilityservice/AccessibilityServiceInfo;)V
 
-    .line 75
+    .line 79
     const-string v8, "com.drivedeck.rear.DebugSnapshot"
 
     invoke-static {v8}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
 
     move-result-object v8
 
-    .line 76
+    .line 80
     const-string v9, "root"
 
     const-class v10, Landroid/app/UiAutomation;
@@ -6223,14 +6457,14 @@
 
     invoke-virtual {v8, v6}, Ljava/lang/reflect/Method;->setAccessible(Z)V
 
-    .line 77
+    .line 81
     aget-object v9, p0, v6
 
     invoke-static {v9}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
 
     move-result v9
 
-    .line 78
+    .line 82
     new-instance v10, Lcom/drivedeck/rear/VwLiveCommand$Session;
 
     invoke-direct {v10, v7, v8, v9}, Lcom/drivedeck/rear/VwLiveCommand$Session;-><init>(Landroid/app/UiAutomation;Ljava/lang/reflect/Method;I)V
@@ -6238,7 +6472,7 @@
     .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_1} :catch_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_3
 
-    .line 80
+    .line 84
     :try_start_2
     aget-object v8, p0, v4
 
@@ -6311,12 +6545,12 @@
     :goto_1
     packed-switch v8, :pswitch_data_0
 
-    .line 85
+    .line 89
     new-instance v5, Ljava/lang/IllegalArgumentException;
 
-    goto :goto_5
+    goto/16 :goto_5
 
-    .line 84
+    .line 88
     :pswitch_0
     aget-object v5, p0, v12
 
@@ -6326,7 +6560,7 @@
 
     goto :goto_3
 
-    .line 83
+    .line 87
     :pswitch_1
     aget-object v5, p0, v12
 
@@ -6336,7 +6570,7 @@
 
     goto :goto_3
 
-    .line 82
+    .line 86
     :pswitch_2
     aget-object v8, p0, v12
 
@@ -6357,7 +6591,7 @@
 
     goto :goto_3
 
-    .line 81
+    .line 85
     :pswitch_3
     array-length v5, p0
 
@@ -6385,8 +6619,32 @@
 
     move-result-object v5
 
-    .line 87
+    .line 91
     :goto_3
+    iget-wide v8, v10, Lcom/drivedeck/rear/VwLiveCommand$Session;->firstTouchAt:J
+
+    const-wide/16 v11, 0x0
+
+    cmp-long v8, v8, v11
+
+    if-lez v8, :cond_3
+
+    .line 92
+    const-string v8, "firstTouchAt"
+
+    iget-wide v11, v10, Lcom/drivedeck/rear/VwLiveCommand$Session;->firstTouchAt:J
+
+    invoke-virtual {v5, v8, v11, v12}, Lorg/json/JSONObject;->put(Ljava/lang/String;J)Lorg/json/JSONObject;
+
+    .line 93
+    const-string v8, "triggerAt"
+
+    iget-wide v11, v10, Lcom/drivedeck/rear/VwLiveCommand$Session;->triggerAt:J
+
+    invoke-virtual {v5, v8, v11, v12}, Lorg/json/JSONObject;->put(Ljava/lang/String;J)Lorg/json/JSONObject;
+
+    .line 95
+    :cond_3
     sget-object v8, Ljava/lang/System;->out:Ljava/io/PrintStream;
 
     new-instance v9, Ljava/lang/StringBuilder;
@@ -6410,8 +6668,8 @@
     .catch Ljava/lang/Exception; {:try_start_2 .. :try_end_2} :catch_0
     .catchall {:try_start_2 .. :try_end_2} :catchall_3
 
-    .line 96
-    if-eqz v7, :cond_3
+    .line 104
+    if-eqz v7, :cond_4
 
     :try_start_3
     const-class p0, Landroid/app/UiAutomation;
@@ -6433,8 +6691,8 @@
     :catchall_0
     move-exception p0
 
-    .line 97
-    :cond_3
+    .line 105
+    :cond_4
     :goto_4
     invoke-virtual {v3}, Landroid/os/HandlerThread;->quitSafely()Z
 
@@ -6446,7 +6704,7 @@
 
     goto :goto_a
 
-    .line 85
+    .line 89
     :goto_5
     :try_start_4
     const-string v8, "unsupported"
@@ -6458,7 +6716,7 @@
     .catch Ljava/lang/Exception; {:try_start_4 .. :try_end_4} :catch_0
     .catchall {:try_start_4 .. :try_end_4} :catchall_3
 
-    .line 88
+    .line 96
     :catch_0
     move-exception v5
 
@@ -6471,19 +6729,19 @@
 
     goto :goto_6
 
-    .line 96
+    .line 104
     :catchall_1
     move-exception p0
 
     goto :goto_b
 
-    .line 88
+    .line 96
     :catch_2
     move-exception v7
 
     move-object v7, v5
 
-    .line 89
+    .line 97
     :goto_6
     :try_start_5
     aget-object p0, p0, v4
@@ -6492,23 +6750,23 @@
 
     move-result p0
 
-    if-eqz p0, :cond_5
+    if-eqz p0, :cond_6
 
-    .line 90
-    if-eqz v5, :cond_4
+    .line 98
+    if-eqz v5, :cond_5
 
     iget-boolean p0, v5, Lcom/drivedeck/rear/VwLiveCommand$Session;->submitted:Z
 
-    if-eqz p0, :cond_4
+    if-eqz p0, :cond_5
 
     move p0, v6
 
     goto :goto_7
 
-    :cond_4
+    :cond_5
     move p0, v4
 
-    .line 91
+    .line 99
     :goto_7
     sget-object v1, Ljava/lang/System;->out:Ljava/io/PrintStream;
 
@@ -6534,15 +6792,15 @@
 
     invoke-virtual {v1, p0}, Ljava/io/PrintStream;->println(Ljava/lang/String;)V
 
-    .line 92
+    .line 100
     nop
 
-    .line 93
+    .line 101
     move v6, v4
 
     goto :goto_8
 
-    :cond_5
+    :cond_6
     sget-object p0, Ljava/lang/System;->out:Ljava/io/PrintStream;
 
     const-string v0, "FAIL:not_available"
@@ -6551,9 +6809,9 @@
     :try_end_5
     .catchall {:try_start_5 .. :try_end_5} :catchall_3
 
-    .line 96
+    .line 104
     :goto_8
-    if-eqz v7, :cond_6
+    if-eqz v7, :cond_7
 
     :try_start_6
     const-class p0, Landroid/app/UiAutomation;
@@ -6575,8 +6833,8 @@
     :catchall_2
     move-exception p0
 
-    .line 97
-    :cond_6
+    .line 105
+    :cond_7
     :goto_9
     invoke-virtual {v3}, Landroid/os/HandlerThread;->quitSafely()Z
 
@@ -6586,21 +6844,21 @@
 
     invoke-static {v6}, Ljava/lang/System;->exit(I)V
 
-    .line 98
+    .line 106
     :goto_a
     nop
 
-    .line 99
+    .line 107
     return-void
 
-    .line 96
+    .line 104
     :catchall_3
     move-exception p0
 
     move-object v5, v7
 
     :goto_b
-    if-eqz v5, :cond_7
+    if-eqz v5, :cond_8
 
     :try_start_7
     const-class v0, Landroid/app/UiAutomation;
@@ -6622,8 +6880,8 @@
     :catchall_4
     move-exception v0
 
-    .line 97
-    :cond_7
+    .line 105
+    :cond_8
     :goto_c
     invoke-virtual {v3}, Landroid/os/HandlerThread;->quitSafely()Z
 
@@ -6633,10 +6891,8 @@
 
     invoke-static {v6}, Ljava/lang/System;->exit(I)V
 
-    .line 98
+    .line 106
     throw p0
-
-    nop
 
     :sswitch_data_0
     .sparse-switch

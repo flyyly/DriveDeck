@@ -17174,31 +17174,6 @@
     return p1
 .end method
 
-.method clockHome()V
-    .locals 2
-
-    .line 3023
-    const/4 v0, 0x1
-
-    iput-boolean v0, p0, Lcom/drivedeck/rear/Panel;->rearHomeRequested:Z
-
-    .line 3024
-    invoke-static {}, Lcom/drivedeck/rear/Shizuku;->stopKeepAlive()V
-
-    .line 3025
-    iget-object v1, p0, Lcom/drivedeck/rear/Panel;->rear:Lcom/drivedeck/rear/Screen;
-
-    if-eqz v1, :cond_0
-
-    iget-object v1, p0, Lcom/drivedeck/rear/Panel;->rear:Lcom/drivedeck/rear/Screen;
-
-    invoke-virtual {v1, v0}, Lcom/drivedeck/rear/Screen;->moveTaskToBack(Z)Z
-
-    .line 3026
-    :cond_0
-    return-void
-.end method
-
 .method closePipe()V
     .locals 1
 

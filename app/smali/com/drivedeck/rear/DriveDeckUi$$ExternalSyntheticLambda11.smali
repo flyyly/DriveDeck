@@ -24,7 +24,7 @@
     .line 0
     check-cast p1, Lcom/drivedeck/rear/DriveDeckUi$VehicleApp;
 
-    invoke-static {p1}, Lcom/drivedeck/rear/DriveDeckUi;->lambda$vehicleApps$8(Lcom/drivedeck/rear/DriveDeckUi$VehicleApp;)Ljava/lang/String;
+    invoke-static {p1}, Lcom/drivedeck/rear/DriveDeckUi;->lambda$vehicleApps$9(Lcom/drivedeck/rear/DriveDeckUi$VehicleApp;)Ljava/lang/String;
 
     move-result-object p1
 

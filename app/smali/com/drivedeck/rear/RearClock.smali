@@ -108,13 +108,6 @@
     .line 31
     invoke-virtual {p0, v0}, Lcom/drivedeck/rear/RearClock;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 32
-    new-instance v0, Lcom/drivedeck/rear/RearClock$$ExternalSyntheticLambda0;
-
-    invoke-direct {v0, p2}, Lcom/drivedeck/rear/RearClock$$ExternalSyntheticLambda0;-><init>(Lcom/drivedeck/rear/Panel;)V
-
-    invoke-virtual {p0, v0}, Lcom/drivedeck/rear/RearClock;->setOnClickListener(Landroid/view/View$OnClickListener;)V
-
     .line 33
     new-instance p2, Lcom/drivedeck/rear/RearClock$$ExternalSyntheticLambda1;
 
@@ -125,16 +118,6 @@
     .line 41
     return-void
 .end method
-
-.method static synthetic lambda$new$0(Lcom/drivedeck/rear/Panel;Landroid/view/View;)V
-    .locals 0
-
-    .line 32
-    invoke-virtual {p0}, Lcom/drivedeck/rear/Panel;->clockHome()V
-
-    return-void
-.end method
-
 
 # virtual methods
 .method synthetic lambda$new$1$com-drivedeck-rear-RearClock(FLandroid/view/View;Landroid/view/WindowInsets;)Landroid/view/WindowInsets;

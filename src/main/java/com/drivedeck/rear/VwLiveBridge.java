@@ -31,13 +31,15 @@ final class VwLiveBridge {
         LockReceipt receipt=lastLockReceipt;
         return receipt!=null&&SystemClock.elapsedRealtime()-receipt.time<4000?receipt:null;
     }
-    private static boolean busy,actionInProgress;
+    private static boolean busy;
+    private static volatile boolean actionInProgress;
     private static final android.os.Handler MAIN=new android.os.Handler(android.os.Looper.getMainLooper());
     private static final ExecutorService WORKER=Executors.newSingleThreadExecutor(r->new Thread(r,"deck-car-io"));
     static final long POLL_INTERVAL=12000;
     private static final long CLIMATE_INTERVAL=45000;
     private static long lastRead,lastWake;
-    private static volatile long lastClimateProbe;
+    private static volatile long lastClimateProbe,lastActionFinished;
+    private static long actionStartedAt;
     private static Method shellHelper;
     private static final class Snapshot {
         final int display;
@@ -62,7 +64,8 @@ final class VwLiveBridge {
     private static Snapshot read(Context context,int display)throws Exception{
         if(display<0)return null;
         long now=SystemClock.elapsedRealtime();
-        boolean detail=display>1&&now-lastClimateProbe>=CLIMATE_INTERVAL;
+        boolean detail=display>1&&now-lastClimateProbe>=CLIMATE_INTERVAL
+                &&(lastActionFinished==0||now-lastActionFinished>=5000);
         if(detail)lastClimateProbe=now;
         Object result=detail?helper(context,"vw-read",Integer.toString(display),"climate"):helper(context,"vw-read",Integer.toString(display));if(!success(result)){Log.d("DriveDeckVW","read display "+display+" unavailable: "+DriveDeckUi.field(result,"code"));return null;}
         String value=output(result);int start=value.indexOf("OK:{");if(start<0)return null;
@@ -113,7 +116,14 @@ final class VwLiveBridge {
         lastRead=SystemClock.elapsedRealtime();busy=true;
         WORKER.execute(()->{
             Snapshot found=null;
-            try{Object panel=DriveDeckUi.field(root,"panel");int hidden=display(panel);found=read(root.getContext(),hidden);if(found==null)found=read(root.getContext(),0);}catch(Exception error){Log.w("DriveDeckVW","read official vehicle screen",error);}
+            try{
+                if(!actionInProgress){
+                    Object panel=DriveDeckUi.field(root,"panel");
+                    int hidden=display(panel);
+                    found=read(root.getContext(),hidden);
+                    if(found==null&&!actionInProgress)found=read(root.getContext(),0);
+                }
+            }catch(Exception error){Log.w("DriveDeckVW","read official vehicle screen",error);}
             final Snapshot reading=found;
             MAIN.post(()->{
                 busy=false;if(!root.isAttachedToWindow()||!isTarget(root)||actionInProgress)return;
@@ -171,6 +181,7 @@ final class VwLiveBridge {
 
     private static void execute(FrameLayout root,String key){
         if(!supports(root,key)||actionInProgress)return;
+        actionStartedAt=SystemClock.elapsedRealtime();
         actionInProgress=true;ControlPager.feedback(root,key,"pending","正在执行车控");
         LockReceipt lock="lock".equals(key)?recentLockReceipt():null;
         executeOnce(root,key,lock,true);
@@ -216,7 +227,12 @@ final class VwLiveBridge {
     private static void finishAction(FrameLayout root,String key,int display,JSONObject result){
         String status=result==null?"unavailable":result.optString("status");
         String message=result==null?"车控后台尚未连接":result.optString("message","官方车控当前不可用");
-        Log.i("DriveDeckVW","vehicle action "+key+": "+status+" "+message);
+        String timing="";
+        if(result!=null&&result.has("firstTouchAt")&&actionStartedAt>0){
+            timing="; inputMs="+Math.max(0,result.optLong("firstTouchAt")-actionStartedAt)
+                    +"; triggerMs="+Math.max(0,result.optLong("triggerAt")-actionStartedAt);
+        }
+        Log.i("DriveDeckVW","vehicle action "+key+": "+status+" "+message+timing);
         if("confirm".equals(status)&&"trunk".equals(key)){
             boolean displayed=ControlPager.showSafety(root,key,message,
                     ()->resolveSafety(root,key,display,true),
@@ -224,13 +240,15 @@ final class VwLiveBridge {
             if(!displayed)resolveSafety(root,key,display,false);
             return;
         }
-        actionInProgress=false;lastRead=0;
+        actionInProgress=false;
+        long completedAt=SystemClock.elapsedRealtime();
+        lastActionFinished=completedAt;lastRead=completedAt;
+        long refreshDelay=1500;
         Snapshot current=snapshot;
         if(result!=null&&isTarget(root)&&"success".equals(status)&&result.has("doorUnlocked")){
             LockReceipt lock=new LockReceipt(result.optBoolean("doorUnlocked"));
             lastLockReceipt=lock;
-            lastRead=lock.time;
-            MAIN.postDelayed(()->{if(lastLockReceipt==lock&&root.isAttachedToWindow()&&!actionInProgress){lastRead=0;poll(root);}},4000);
+            refreshDelay=4000;
             if(current!=null){
                 try{current.data.put("doorUnlocked",lock.unlocked);}
                 catch(org.json.JSONException error){Log.w("DriveDeckVW","update confirmed lock state",error);}
@@ -250,10 +268,17 @@ final class VwLiveBridge {
         if(root.isAttachedToWindow()){
             ControlPager.feedback(root,key,status,message);
             DriveDeckUi.afterUpdate(root,null);
+            MAIN.postDelayed(()->{
+                if(lastActionFinished==completedAt&&root.isAttachedToWindow()&&!actionInProgress){
+                    lastRead=0;
+                    poll(root);
+                }
+            },refreshDelay);
         }
     }
 
     private static void resolveSafety(FrameLayout root,String key,int display,boolean confirm){
+        actionStartedAt=SystemClock.elapsedRealtime();
         ControlPager.feedback(root,key,confirm?"pending":"cancelled",confirm?"正在执行":"已取消");
         WORKER.execute(()->{
             JSONObject response=null;

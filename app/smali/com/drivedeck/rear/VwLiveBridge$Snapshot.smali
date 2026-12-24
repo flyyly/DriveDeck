@@ -47,17 +47,17 @@
         }
     .end annotation
 
-    .line 47
+    .line 49
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 46
+    .line 48
     invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
 
     move-result-wide v0
 
     iput-wide v0, p0, Lcom/drivedeck/rear/VwLiveBridge$Snapshot;->time:J
 
-    .line 47
+    .line 49
     iput p1, p0, Lcom/drivedeck/rear/VwLiveBridge$Snapshot;->display:I
 
     iput-object p2, p0, Lcom/drivedeck/rear/VwLiveBridge$Snapshot;->data:Lorg/json/JSONObject;

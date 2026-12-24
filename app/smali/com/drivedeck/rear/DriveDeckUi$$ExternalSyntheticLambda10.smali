@@ -3,34 +3,30 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Ljava/lang/Runnable;
-
-
-# instance fields
-.field public final synthetic f$0:Landroid/app/Activity;
+.implements Ljava/util/function/Function;
 
 
 # direct methods
-.method public synthetic constructor <init>(Landroid/app/Activity;)V
+.method public synthetic constructor <init>()V
     .locals 0
 
     .line 0
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
-
-    iput-object p1, p0, Lcom/drivedeck/rear/DriveDeckUi$$ExternalSyntheticLambda10;->f$0:Landroid/app/Activity;
 
     return-void
 .end method
 
 
 # virtual methods
-.method public final run()V
-    .locals 1
+.method public final apply(Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 0
 
     .line 0
-    iget-object v0, p0, Lcom/drivedeck/rear/DriveDeckUi$$ExternalSyntheticLambda10;->f$0:Landroid/app/Activity;
+    check-cast p1, Lcom/drivedeck/rear/DriveDeckUi$VehicleApp;
 
-    invoke-static {v0}, Lcom/drivedeck/rear/DriveDeckUi;->lambda$home$6(Landroid/app/Activity;)V
+    invoke-static {p1}, Lcom/drivedeck/rear/DriveDeckUi;->lambda$vehicleApps$8(Lcom/drivedeck/rear/DriveDeckUi$VehicleApp;)Ljava/lang/String;
 
-    return-void
+    move-result-object p1
+
+    return-object p1
 .end method

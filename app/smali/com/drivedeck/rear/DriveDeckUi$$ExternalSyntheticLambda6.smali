@@ -3,7 +3,7 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Landroid/view/View$OnClickListener;
+.implements Ljava/lang/Runnable;
 
 
 # instance fields
@@ -24,13 +24,13 @@
 
 
 # virtual methods
-.method public final onClick(Landroid/view/View;)V
+.method public final run()V
     .locals 1
 
     .line 0
     iget-object v0, p0, Lcom/drivedeck/rear/DriveDeckUi$$ExternalSyntheticLambda6;->f$0:Landroid/app/Activity;
 
-    invoke-static {v0, p1}, Lcom/drivedeck/rear/DriveDeckUi;->lambda$home$2(Landroid/app/Activity;Landroid/view/View;)V
+    invoke-static {v0}, Lcom/drivedeck/rear/DriveDeckUi;->lambda$home$3(Landroid/app/Activity;)V
 
     return-void
 .end method

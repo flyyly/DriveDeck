@@ -10,6 +10,9 @@ import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import android.os.HandlerThread;
+import android.view.InputDevice;
+import android.view.InputEvent;
+import android.view.MotionEvent;
 import android.view.accessibility.AccessibilityNodeInfo;
 import java.lang.reflect.Method;
 import java.lang.reflect.InvocationTargetException;
@@ -35,6 +38,7 @@ public final class VwLiveCommand {
     private static final String LAUNCHER=PACKAGE+"/com.dssomobile.oneapp.app.app.MainActivity";
     private static final String SHORTCUT_PREFIX="CarControlSwitchComponent_";
     private static final String UNLOCK_PROMPT="远程解锁，是否同时启动车辆？";
+    private static final String UNLOCK_AND_START="解锁启动";
     private static final Pattern BATTERY=Pattern.compile("(?:100|[0-9]{1,2})\\s*[%％]");
     private static final Pattern COMPACT=Pattern.compile(
             "^\\s*([0-9]{1,4})\\s*km\\s*剩余电量\\s*((?:100|[0-9]{1,2})\\s*[%％])",Pattern.CASE_INSENSITIVE);
@@ -84,6 +88,10 @@ public final class VwLiveCommand {
                 case "vw-cancel": result=officialSafety(session,args[2],false);break;
                 default: throw new IllegalArgumentException("unsupported");
             }
+            if(session.firstTouchAt>0){
+                result.put("firstTouchAt",session.firstTouchAt);
+                result.put("triggerAt",session.triggerAt);
+            }
             System.out.println("OK:"+result);status=0;
         }catch(Exception error){
             if("vw-action".equals(args[0])){
@@ -99,8 +107,14 @@ public final class VwLiveCommand {
     }
 
     private static final class Session {
+        private static final int WAIT_FOR_RESULT=1;
         final UiAutomation automation;final Method method;final int display;
         boolean submitted;
+        long firstTouchAt,triggerAt;
+        Object inputManager;
+        Method injectEvent,setDisplayId;
+        boolean fastTouchChecked;
+
         Session(UiAutomation automation,Method method,int display){this.automation=automation;this.method=method;this.display=display;}
         AccessibilityNodeInfo root()throws Exception{
             try{
@@ -160,10 +174,57 @@ public final class VwLiveCommand {
             int x=bounds.centerX(),y=bounds.centerY();
             if("android.widget.CheckBox".equals(String.valueOf(target.getClassName()))){y=bounds.top+Math.min(bounds.height()/2,bounds.width()/2);}
             if(label(target).startsWith("充电中心")){x=bounds.left+bounds.width()/3;y=bounds.top+Math.min(45,bounds.height()/3);}
-            Process input=new ProcessBuilder("input","-d",Integer.toString(display),"tap",Integer.toString(x),Integer.toString(y)).start();
-            if(vehicleControl)submitted=true;
-            return input.waitFor()==0;
+            if(prepareFastTouch()){
+                long downTime=SystemClock.uptimeMillis();
+                MotionEvent down=touchEvent(downTime,MotionEvent.ACTION_DOWN,x,y);
+                MotionEvent up=touchEvent(downTime,MotionEvent.ACTION_UP,x,y);
+                try{
+                    if(vehicleControl)markTouch();
+                    boolean downAccepted=(Boolean)injectEvent.invoke(inputManager,down,WAIT_FOR_RESULT);
+                    boolean upAccepted=(Boolean)injectEvent.invoke(inputManager,up,WAIT_FOR_RESULT);
+                    return downAccepted&&upAccepted;
+                }finally{
+                    down.recycle();up.recycle();
+                }
+            }
+            if(vehicleControl)markTouch();
+            return new ProcessBuilder("input","-d",Integer.toString(display),"tap",Integer.toString(x),Integer.toString(y)).start().waitFor()==0;
         }
+
+        private boolean prepareFastTouch(){
+            if(!fastTouchChecked){
+                fastTouchChecked=true;
+                try{
+                    Class<?> manager=Class.forName("android.hardware.input.InputManagerGlobal");
+                    Method inject=manager.getMethod("injectInputEvent",InputEvent.class,int.class);
+                    Method assignDisplay=InputEvent.class.getMethod("setDisplayId",int.class);
+                    Object instance=manager.getMethod("getInstance").invoke(null);
+                    injectEvent=inject;setDisplayId=assignDisplay;inputManager=instance;
+                }catch(ReflectiveOperationException|LinkageError unavailable){
+                    // Older Android builds keep the existing shell input path.
+                }
+            }
+            return inputManager!=null;
+        }
+
+        private MotionEvent touchEvent(long downTime,int action,int x,int y)throws Exception{
+            MotionEvent event=MotionEvent.obtain(downTime,SystemClock.uptimeMillis(),action,x,y,0);
+            try{
+                event.setSource(InputDevice.SOURCE_TOUCHSCREEN);
+                setDisplayId.invoke(event,display);
+                return event;
+            }catch(ReflectiveOperationException error){
+                event.recycle();
+                throw error;
+            }
+        }
+
+        private void markTouch(){
+            submitted=true;
+            triggerAt=SystemClock.elapsedRealtime();
+            if(firstTouchAt==0)firstTouchAt=triggerAt;
+        }
+
         void back()throws Exception{
             if(display>1)new ProcessBuilder("input","-d",Integer.toString(display),"keyevent","4").start().waitFor();
         }
@@ -171,7 +232,7 @@ public final class VwLiveCommand {
             if(display<=1||!PACKAGE.equals(String.valueOf(row.getPackageName())))return false;
             Rect bounds=new Rect();row.getBoundsInScreen(bounds);
             int left=bounds.left+bounds.width()/8,right=bounds.right-bounds.width()/8;
-            return swipe(later?right:left,bounds.centerY(),later?left:right,bounds.centerY(),270);
+            return swipe(later?right:left,bounds.centerY(),later?left:right,bounds.centerY(),210);
         }
         private boolean swipe(int x1,int y1,int x2,int y2,int duration)throws Exception{
             return new ProcessBuilder("input","-d",Integer.toString(display),"swipe",Integer.toString(x1),Integer.toString(y1),
@@ -366,8 +427,7 @@ public final class VwLiveCommand {
         return null;
     }
 
-    private static AccessibilityNodeInfo locate(Session session,String key)throws Exception{
-        AccessibilityNodeInfo root=session.root();
+    private static AccessibilityNodeInfo locate(Session session,String key,AccessibilityNodeInfo root)throws Exception{
         for(int i=0;i<4&&mainPage(root);i++){
             AccessibilityNodeInfo target=findShortcut(root,key);
             if(withinControls(root,target))return target;
@@ -376,7 +436,7 @@ public final class VwLiveCommand {
                 // Search both ends of the verified OEM shortcut strip; scrolling never invokes a control.
                 for(boolean later:new boolean[]{true,true,false,false}){
                     if(!session.scrollShortcuts(row,later))break;
-                    SystemClock.sleep(190);
+                    SystemClock.sleep(130);
                     root=session.root();
                     if(!mainPage(root))return null;
                     target=findShortcut(root,key);
@@ -403,13 +463,17 @@ public final class VwLiveCommand {
         AccessibilityNodeInfo root=vehicleRoot(session);
         if(root==null)root=session.reconnect();
         if(!mainPage(root))return result("not_ready","官方车辆页尚未连接");
-        AccessibilityNodeInfo target=locate(session,key);
-        if(target==null&&("warm".equals(key)||"cool".equals(key)))return climateAction(session,key);
-        if(target==null)return result("unavailable","请先在官方 App 的首页添加该快捷车控");
-
-        root=session.root();
-        target=findShortcut(root,key);
-        if(!mainPage(root)||!withinControls(root,target))return result("not_ready","官方快捷入口正在更新");
+        AccessibilityNodeInfo target=findShortcut(root,key);
+        if(!withinControls(root,target)){
+            if(("warm".equals(key)||"cool".equals(key))&&climateCard(root)!=null)
+                return climateAction(session,key);
+            target=locate(session,key,root);
+            if(target==null&&("warm".equals(key)||"cool".equals(key)))return climateAction(session,key);
+            if(target==null)return result("unavailable","请先在官方 App 的首页添加该快捷车控");
+            root=session.root();
+            target=findShortcut(root,key);
+            if(!mainPage(root)||!withinControls(root,target))return result("not_ready","官方快捷入口正在更新");
+        }
         if("lock".equals(key)&&expectedBefore!=null){
             long deadline=SystemClock.elapsedRealtime()+2200;
             while(target.isChecked()!=expectedBefore&&SystemClock.elapsedRealtime()<deadline){
@@ -428,19 +492,29 @@ public final class VwLiveCommand {
         return receipt(session,key,isToggle(key)?before:null,baseline,true);
     }
 
+    private static boolean climateCardVisible(AccessibilityNodeInfo root,AccessibilityNodeInfo card){
+        if(root==null||card==null)return false;
+        Rect bounds=new Rect(),screen=new Rect();
+        card.getBoundsInScreen(bounds);root.getBoundsInScreen(screen);
+        int height=screen.height();
+        screen.top+=Math.round(height*.15f);
+        screen.bottom-=Math.round(height*.085f);
+        return bounds.intersect(screen)&&bounds.height()>=35;
+    }
+
     private static JSONObject climateAction(Session session,String key)throws Exception{
         AccessibilityNodeInfo root=session.root(),card=climateCard(root);
-        for(int i=0;i<3&&!withinControls(root,card);i++){
+        for(int i=0;i<3&&!climateCardVisible(root,card);i++){
             if(!session.scroll(root,climateBelow(root,card)))break;
             SystemClock.sleep(180);
             root=session.root();card=climateCard(root);
         }
-        if(!withinControls(root,card)||!card.performAction(AccessibilityNodeInfo.ACTION_CLICK))
+        if(!climateCardVisible(root,card)||!card.performAction(AccessibilityNodeInfo.ACTION_CLICK))
             return result("unavailable","官方空调页当前不可用");
 
         String id="warm".equals(key)?"_CarHvacModeState__quickWarm":"_CarHvacModeState__quickCool";
-        for(int i=0;i<10;i++){
-            SystemClock.sleep(90);
+        for(int i=0;i<14;i++){
+            SystemClock.sleep(65);
             root=session.root();
             AccessibilityNodeInfo mode=findId(root,id,0);
             if(!climateModeButton(mode,key))continue;
@@ -486,8 +560,14 @@ public final class VwLiveCommand {
         boolean before=prompt.contains("关闭");
         String baseline=feedback(root,key,before);
         AccessibilityNodeInfo button=exactButton(root,confirm?"确认":"取消");
-        if(button==null||!session.tap(button))return result("unavailable","官方安全提示当前不可操作");
-        if(confirm)return receipt(session,key,before,baseline,false);
+        if(button==null)return result("unavailable","官方安全提示当前不可操作");
+        if(confirm){
+            if(!session.submit(button))
+                return session.submitted?result("submitted","车控已发出，等待官方回执")
+                        :result("unavailable","官方安全提示当前不可操作");
+            return receipt(session,key,before,baseline,false);
+        }
+        if(!session.tap(button))return result("unavailable","官方安全提示当前不可操作");
         return result("cancelled","已取消");
     }
 
@@ -496,14 +576,15 @@ public final class VwLiveCommand {
         boolean unlockChoiceSent=false;
         String failure="",confirmed="";
         long changedSince=0,failedSince=0;
-        long deadline=SystemClock.elapsedRealtime()+5600;
+        boolean momentary="find".equals(key)||"flash".equals(key);
+        long deadline=SystemClock.elapsedRealtime()+(momentary?950:5600);
         while(SystemClock.elapsedRealtime()<deadline){
-            SystemClock.sleep(115);
+            SystemClock.sleep(unlocking&&!unlockChoiceSent?55:115);
             AccessibilityNodeInfo root=session.root();
             if(unlocking&&!unlockChoiceSent&&findDescription(root,UNLOCK_PROMPT,true,0)!=null){
-                AccessibilityNodeInfo only=exactButton(root,"仅解锁");
-                if(only==null||!session.tap(only))
-                    return result("authorization","请在官方 App 完成解锁操作");
+                AccessibilityNodeInfo unlockAndStart=exactButton(root,UNLOCK_AND_START);
+                if(unlockAndStart==null||!session.submit(unlockAndStart))
+                    return result("authorization","请在官方 App 完成解锁启动车辆");
                 unlockChoiceSent=true;
                 deadline=SystemClock.elapsedRealtime()+5600;
                 continue;
@@ -532,9 +613,10 @@ public final class VwLiveCommand {
                     if(message.contains("失败")||message.contains("无法")||message.contains("超时")){
                         failure=message;
                         if(failedSince==0)failedSince=SystemClock.elapsedRealtime();
+                    }else if("lock".equals(key)){
+                        confirmed=message;
                     }else{
                         JSONObject response=result("success",message);
-                        if("lock".equals(key))response.put("doorUnlocked",unlocking);
                         if(("warm".equals(key)||"cool".equals(key))&&before!=null)response.put("active",!before);
                         return response;
                     }
