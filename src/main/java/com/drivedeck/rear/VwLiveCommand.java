@@ -79,7 +79,7 @@ public final class VwLiveCommand {
             JSONObject result;
             switch(args[0]){
                 case "vw-read": result=read(session,args.length>2&&"climate".equals(args[2]));break;
-                case "vw-action": result=action(session,args[2]);break;
+                case "vw-action": result=action(session,args[2],args.length>3?Boolean.valueOf(args[3]):null);break;
                 case "vw-confirm": result=officialSafety(session,args[2],true);break;
                 case "vw-cancel": result=officialSafety(session,args[2],false);break;
                 default: throw new IllegalArgumentException("unsupported");
@@ -397,7 +397,7 @@ public final class VwLiveCommand {
         return null;
     }
 
-    private static JSONObject action(Session session,String key)throws Exception{
+    private static JSONObject action(Session session,String key,Boolean expectedBefore)throws Exception{
         if(session.display<=1)return result("not_ready","车控后台尚未连接");
         if(!CONTROL_LABELS.containsKey(key))return result("unavailable","官方 App 未提供此功能");
         AccessibilityNodeInfo root=vehicleRoot(session);
@@ -410,6 +410,16 @@ public final class VwLiveCommand {
         root=session.root();
         target=findShortcut(root,key);
         if(!mainPage(root)||!withinControls(root,target))return result("not_ready","官方快捷入口正在更新");
+        if("lock".equals(key)&&expectedBefore!=null){
+            long deadline=SystemClock.elapsedRealtime()+2200;
+            while(target.isChecked()!=expectedBefore&&SystemClock.elapsedRealtime()<deadline){
+                SystemClock.sleep(130);
+                root=session.root();
+                target=findShortcut(root,key);
+                if(!mainPage(root)||!withinControls(root,target))return result("not_ready","官方车锁正在同步");
+            }
+            if(target.isChecked()!=expectedBefore)return result("state_pending","官方车锁正在同步");
+        }
         boolean before=target.isChecked();
         String baseline=feedback(root,key,before);
         if(!session.submit(target))
@@ -531,7 +541,7 @@ public final class VwLiveCommand {
                 }
             }
             long now=SystemClock.elapsedRealtime();
-            if(changedSince>0&&now-changedSince>=350&&!confirmed.isEmpty()&&failure.isEmpty())
+            if(changedSince>0&&now-changedSince>=800&&!confirmed.isEmpty()&&failure.isEmpty())
                 return result("success",confirmed).put("doorUnlocked",unlocking);
             if(failedSince>0&&changedSince==0&&now-failedSince>=650)return result("failed",failure);
         }

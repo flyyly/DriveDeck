@@ -20,6 +20,17 @@ import android.view.Display;
 final class VwLiveBridge {
     private static final String PACKAGE=VwWidgetAdapter.PACKAGE;
     private static volatile Snapshot snapshot;
+    private static volatile LockReceipt lastLockReceipt;
+    private static final class LockReceipt {
+        final boolean unlocked;
+        final long time=SystemClock.elapsedRealtime();
+        LockReceipt(boolean unlocked){this.unlocked=unlocked;}
+    }
+
+    private static LockReceipt recentLockReceipt(){
+        LockReceipt receipt=lastLockReceipt;
+        return receipt!=null&&SystemClock.elapsedRealtime()-receipt.time<4000?receipt:null;
+    }
     private static boolean busy,actionInProgress;
     private static final android.os.Handler MAIN=new android.os.Handler(android.os.Looper.getMainLooper());
     private static final ExecutorService WORKER=Executors.newSingleThreadExecutor(r->new Thread(r,"deck-car-io"));
@@ -82,6 +93,8 @@ final class VwLiveBridge {
             if(tree.has(name))resultData.put(name,tree.get(name));
             else if(sameSession&&prior.data.has(name))resultData.put(name,prior.data.get(name));
         }
+        LockReceipt lock=recentLockReceipt();
+        if(lock!=null)resultData.put("doorUnlocked",lock.unlocked);
         return new Snapshot(display,resultData,available);
     }
     static JSONObject data(FrameLayout root){Snapshot s=snapshot;return isTarget(root)&&s!=null&&SystemClock.elapsedRealtime()-s.time<60000?s.data:null;}
@@ -159,39 +172,41 @@ final class VwLiveBridge {
     private static void execute(FrameLayout root,String key){
         if(!supports(root,key)||actionInProgress)return;
         actionInProgress=true;ControlPager.feedback(root,key,"pending","正在执行车控");
-        executeOnce(root,key,true);
+        LockReceipt lock="lock".equals(key)?recentLockReceipt():null;
+        executeOnce(root,key,lock,true);
     }
 
-    private static void prepareAction(FrameLayout root,String key){
+    private static void prepareAction(FrameLayout root,String key,LockReceipt lock){
         try{
             Object panel=DriveDeckUi.field(root,"panel"),waker=DriveDeckUi.field(panel,"waker");
             DriveDeckUi.call(waker,"wake",new Class<?>[]{String.class,Consumer.class},PACKAGE,(Consumer<Boolean>)ok->{
-                if(ok&&root.isAttachedToWindow())executeOnce(root,key,false);
+                if(ok&&root.isAttachedToWindow())executeOnce(root,key,lock,false);
                 else finishAction(root,key,-1,null);
             });
         }catch(Exception error){Log.w("DriveDeckVW","prepare car action",error);finishAction(root,key,-1,null);}
     }
 
-    private static void executeOnce(FrameLayout root,String key,boolean retryBeforeTouch){
+    private static void executeOnce(FrameLayout root,String key,LockReceipt lock,boolean retryBeforeTouch){
         WORKER.execute(()->{
             JSONObject response=null;int display=-1;
             try{
                 Object panel=DriveDeckUi.field(root,"panel");display=display(panel);
-                if(display>1&&root.isAttachedToWindow())response=command(root,"vw-action",display,key);
+                if(display>1&&root.isAttachedToWindow())response=command(root,"vw-action",display,key,lock);
             }catch(Exception e){Log.w("DriveDeckVW","official vehicle control",e);}
             final JSONObject result=response;final int actionDisplay=display;
             MAIN.post(()->{
                 // Only a missing display or explicit pre-touch result is retried.
                 if(retryBeforeTouch&&root.isAttachedToWindow()&&(actionDisplay<=1||(result!=null&&"not_ready".equals(result.optString("status"))))){
-                    prepareAction(root,key);return;
+                    prepareAction(root,key,lock);return;
                 }
                 finishAction(root,key,actionDisplay,result);
             });
         });
     }
 
-    private static JSONObject command(FrameLayout root,String operation,int display,String key)throws Exception{
-        Object result=helper(root.getContext(),operation,Integer.toString(display),key);
+    private static JSONObject command(FrameLayout root,String operation,int display,String key,LockReceipt lock)throws Exception{
+        Object result=lock==null?helper(root.getContext(),operation,Integer.toString(display),key)
+                :helper(root.getContext(),operation,Integer.toString(display),key,Boolean.toString(lock.unlocked));
         String value=output(result);int start=value.indexOf("OK:{");
         if(success(result)&&start>=0)return new JSONObject(value.substring(start+3).trim());
         Log.w("DriveDeckVW","official vehicle helper did not return a result for "+operation);
@@ -211,9 +226,18 @@ final class VwLiveBridge {
         }
         actionInProgress=false;lastRead=0;
         Snapshot current=snapshot;
+        if(result!=null&&isTarget(root)&&"success".equals(status)&&result.has("doorUnlocked")){
+            LockReceipt lock=new LockReceipt(result.optBoolean("doorUnlocked"));
+            lastLockReceipt=lock;
+            lastRead=lock.time;
+            MAIN.postDelayed(()->{if(lastLockReceipt==lock&&root.isAttachedToWindow()&&!actionInProgress){lastRead=0;poll(root);}},4000);
+            if(current!=null){
+                try{current.data.put("doorUnlocked",lock.unlocked);}
+                catch(org.json.JSONException error){Log.w("DriveDeckVW","update confirmed lock state",error);}
+            }
+        }
         if(current!=null&&result!=null&&isTarget(root)&&"success".equals(status)){
             try{
-                if(result.has("doorUnlocked"))current.data.put("doorUnlocked",result.getBoolean("doorUnlocked"));
                 if(result.has("active")&&"window".equals(key))current.data.put("windowOpen",result.getBoolean("active"));
                 if(result.has("active")&&"trunk".equals(key))current.data.put("trunkOpen",result.getBoolean("active"));
                 if(("warm".equals(key)||"cool".equals(key))&&result.has("active")){
@@ -233,7 +257,7 @@ final class VwLiveBridge {
         ControlPager.feedback(root,key,confirm?"pending":"cancelled",confirm?"正在执行":"已取消");
         WORKER.execute(()->{
             JSONObject response=null;
-            try{response=command(root,confirm?"vw-confirm":"vw-cancel",display,key);}
+            try{response=command(root,confirm?"vw-confirm":"vw-cancel",display,key,null);}
             catch(Exception error){Log.w("DriveDeckVW","official safety reply",error);}
             final JSONObject result=response;MAIN.post(()->finishAction(root,key,display,result));
         });
