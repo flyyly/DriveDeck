@@ -3,15 +3,17 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Ljava/util/function/Consumer;
+.implements Ljava/lang/Runnable;
 
 
 # instance fields
 .field public final synthetic f$0:Landroid/widget/FrameLayout;
 
+.field public final synthetic f$1:Ljava/lang/String;
+
 
 # direct methods
-.method public synthetic constructor <init>(Landroid/widget/FrameLayout;)V
+.method public synthetic constructor <init>(Landroid/widget/FrameLayout;Ljava/lang/String;)V
     .locals 0
 
     .line 0
@@ -19,20 +21,22 @@
 
     iput-object p1, p0, Lcom/drivedeck/rear/VwLiveBridge$$ExternalSyntheticLambda4;->f$0:Landroid/widget/FrameLayout;
 
+    iput-object p2, p0, Lcom/drivedeck/rear/VwLiveBridge$$ExternalSyntheticLambda4;->f$1:Ljava/lang/String;
+
     return-void
 .end method
 
 
 # virtual methods
-.method public final accept(Ljava/lang/Object;)V
-    .locals 1
+.method public final run()V
+    .locals 2
 
     .line 0
     iget-object v0, p0, Lcom/drivedeck/rear/VwLiveBridge$$ExternalSyntheticLambda4;->f$0:Landroid/widget/FrameLayout;
 
-    check-cast p1, Ljava/lang/Boolean;
+    iget-object v1, p0, Lcom/drivedeck/rear/VwLiveBridge$$ExternalSyntheticLambda4;->f$1:Ljava/lang/String;
 
-    invoke-static {v0, p1}, Lcom/drivedeck/rear/VwLiveBridge;->lambda$poll$1(Landroid/widget/FrameLayout;Ljava/lang/Boolean;)V
+    invoke-static {v0, v1}, Lcom/drivedeck/rear/VwLiveBridge;->lambda$confirm$4(Landroid/widget/FrameLayout;Ljava/lang/String;)V
 
     return-void
 .end method

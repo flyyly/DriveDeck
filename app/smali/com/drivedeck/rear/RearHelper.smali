@@ -2185,8 +2185,16 @@
     aget-object v0, p0, v0
     const-string v1, "vw-read"
     invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-    move-result v0
-    if-eqz v0, :original_rear_helper
+    move-result v1
+    if-nez v1, :vw_live_dispatch
+    const-string v1, "vw-confirm"
+    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result v1
+    if-nez v1, :vw_live_dispatch
+    const-string v1, "vw-cancel"
+    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result v1
+    if-eqz v1, :original_rear_helper
     :vw_live_dispatch
     invoke-static/range {p0 .. p0}, Lcom/drivedeck/rear/VwLiveCommand;->run([Ljava/lang/String;)V
     return-void

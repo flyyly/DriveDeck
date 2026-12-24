@@ -65,15 +65,15 @@ try {
         $Keystore = (Resolve-Path -LiteralPath $Keystore).Path
         if ($PasswordFile) { $env:DRIVEDECK_SIGN_PASSWORD = (Get-Content -LiteralPath $PasswordFile -Raw).Trim() }
         if (!$env:DRIVEDECK_SIGN_PASSWORD) { throw 'Provide the signing password through DRIVEDECK_SIGN_PASSWORD or -PasswordFile.' }
-        $signed = Join-Path $stageRoot 'DriveDeck-2.2.5.apk'
+        $signed = Join-Path $stageRoot 'DriveDeck-2.2.6.apk'
         & (Join-Path $tools 'apksigner.bat') sign --ks $Keystore --ks-key-alias $KeyAlias --ks-pass env:DRIVEDECK_SIGN_PASSWORD --key-pass env:DRIVEDECK_SIGN_PASSWORD --v4-signing-enabled false --out $signed $aligned
         if ($LASTEXITCODE -ne 0) { throw 'APK signing failed.' }
         & (Join-Path $tools 'apksigner.bat') verify $signed
         if ($LASTEXITCODE -ne 0) { throw 'APK signature verification failed.' }
-        $final = Join-Path $releaseFolder 'DriveDeck-2.2.5.apk'
+        $final = Join-Path $releaseFolder 'DriveDeck-2.2.6.apk'
         Copy-Item -LiteralPath $signed -Destination $final -Force
     } else {
-        $final = Join-Path $releaseFolder 'DriveDeck-2.2.5-unsigned.apk'
+        $final = Join-Path $releaseFolder 'DriveDeck-2.2.6-unsigned.apk'
         Copy-Item -LiteralPath $aligned -Destination $final -Force
     }
     Write-Host "Built $final"

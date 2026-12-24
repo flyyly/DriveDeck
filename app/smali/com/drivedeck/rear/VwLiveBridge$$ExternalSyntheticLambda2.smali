@@ -9,11 +9,11 @@
 # instance fields
 .field public final synthetic f$0:Landroid/widget/FrameLayout;
 
-.field public final synthetic f$1:Lcom/drivedeck/rear/VwLiveBridge$Snapshot;
+.field public final synthetic f$1:Ljava/lang/String;
 
 
 # direct methods
-.method public synthetic constructor <init>(Landroid/widget/FrameLayout;Lcom/drivedeck/rear/VwLiveBridge$Snapshot;)V
+.method public synthetic constructor <init>(Landroid/widget/FrameLayout;Ljava/lang/String;)V
     .locals 0
 
     .line 0
@@ -21,7 +21,7 @@
 
     iput-object p1, p0, Lcom/drivedeck/rear/VwLiveBridge$$ExternalSyntheticLambda2;->f$0:Landroid/widget/FrameLayout;
 
-    iput-object p2, p0, Lcom/drivedeck/rear/VwLiveBridge$$ExternalSyntheticLambda2;->f$1:Lcom/drivedeck/rear/VwLiveBridge$Snapshot;
+    iput-object p2, p0, Lcom/drivedeck/rear/VwLiveBridge$$ExternalSyntheticLambda2;->f$1:Ljava/lang/String;
 
     return-void
 .end method
@@ -34,9 +34,9 @@
     .line 0
     iget-object v0, p0, Lcom/drivedeck/rear/VwLiveBridge$$ExternalSyntheticLambda2;->f$0:Landroid/widget/FrameLayout;
 
-    iget-object v1, p0, Lcom/drivedeck/rear/VwLiveBridge$$ExternalSyntheticLambda2;->f$1:Lcom/drivedeck/rear/VwLiveBridge$Snapshot;
+    iget-object v1, p0, Lcom/drivedeck/rear/VwLiveBridge$$ExternalSyntheticLambda2;->f$1:Ljava/lang/String;
 
-    invoke-static {v0, v1}, Lcom/drivedeck/rear/VwLiveBridge;->lambda$poll$2(Landroid/widget/FrameLayout;Lcom/drivedeck/rear/VwLiveBridge$Snapshot;)V
+    invoke-static {v0, v1}, Lcom/drivedeck/rear/VwLiveBridge;->lambda$prepareAction$5(Landroid/widget/FrameLayout;Ljava/lang/String;)V
 
     return-void
 .end method

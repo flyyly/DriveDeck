@@ -120,6 +120,7 @@ public final class ControlPager extends FrameLayout {
                     available[i]=(mapped>=0&&(Boolean)DriveDeckUi.field(actions.get(mapped),"enabled"))||VwLiveBridge.available(root,keys[i]);
                     colors[i]=color(keys[i],actions,mapped);
                     state.append('|').append(keys[i]).append(':').append(available[i]).append(':').append(colors[i]);
+                    if("lock".equals(keys[i]))state.append(':').append(VwLiveBridge.unlocked(root));
                 }
                 LinearLayout row=rows[p];
                 if(state.toString().equals(lastState[p])&&row.getChildCount()==4)continue;
@@ -127,7 +128,7 @@ public final class ControlPager extends FrameLayout {
                 for(int i=0;i<4;i++){
                     String key=keys[i];
                     ImageView iconView=new ImageView(getContext());
-                    iconView.setImageBitmap(icon(key));iconView.setImageTintList(ColorStateList.valueOf(colors[i]));
+                    iconView.setImageBitmap(icon("lock".equals(key)&&VwLiveBridge.unlocked(root)?"unlock":key));iconView.setImageTintList(ColorStateList.valueOf(colors[i]));
                     iconView.setScaleType(ImageView.ScaleType.FIT_CENTER);iconView.setAlpha(1f);
                     iconView.setContentDescription(TITLES[index(key)]+(available[i]?"":"，暂不可用"));
                     int pad=Math.round(getHeight()*.24f);if(pad<=0)pad=DriveDeckUi.dp(getContext(),6);
@@ -143,7 +144,7 @@ public final class ControlPager extends FrameLayout {
         try{
             if(key.equals("refresh")){DriveDeckUi.refresh(DriveDeckUi.field(root,"panel"));return;}
             List<?> actions=(List<?>)DriveDeckUi.field(root,"allControls");int idx=actualIndex(key,actions);
-            if(idx<0||!(Boolean)DriveDeckUi.field(actions.get(idx),"enabled")){if(VwLiveBridge.available(root,key)){VwLiveBridge.confirm(root,key,TITLES[index(key)]);return;}Toast.makeText(getContext(),"官方车控暂不可用「"+TITLES[index(key)]+"」",Toast.LENGTH_SHORT).show();return;}
+            if(idx<0||!(Boolean)DriveDeckUi.field(actions.get(idx),"enabled")){if(VwLiveBridge.supports(root,key)){VwLiveBridge.confirm(root,key,TITLES[index(key)]);return;}Toast.makeText(getContext(),"官方车控暂不可用「"+TITLES[index(key)]+"」",Toast.LENGTH_SHORT).show();return;}
             DriveDeckUi.call(root,"cancelControlConfirmation",new Class<?>[0]);DriveDeckUi.setField(root,"dockPage",idx/4);DriveDeckUi.call(root,"buildDock",new Class<?>[]{List.class},actions);
             LinearLayout dock=(LinearLayout)DriveDeckUi.field(root,"dock");dock.setVisibility(View.VISIBLE);dock.setAlpha(0f);
             View target=dock.getChildAt(idx%4);if(target!=null)target.performClick();
