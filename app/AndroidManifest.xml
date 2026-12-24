@@ -21,6 +21,12 @@
     <application android:allowBackup="false" android:icon="@mipmap/drivedeck_launcher" android:label="驭屏" android:theme="@android:style/Theme.Material.NoActionBar">
         <meta-data android:name="moe.shizuku.client.V3_SUPPORT" android:value="true"/>
         <activity android:configChanges="density|keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize|uiMode" android:excludeFromRecents="true" android:exported="true" android:name="com.drivedeck.rear.Screen" android:taskAffinity="com.drivedeck.app.screen" android:theme="@style/RearScreen"/>
+        <activity android:excludeFromRecents="true" android:exported="true" android:name="com.drivedeck.rear.CardEntry" android:noHistory="true" android:taskAffinity="com.drivedeck.app.card" android:theme="@android:style/Theme.NoDisplay">
+            <intent-filter>
+                <action android:name="com.drivedeck.app.action.OPEN_REAR"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
         <service android:exported="false" android:foregroundServiceType="specialUse" android:name="com.drivedeck.rear.KeepAlive">
             <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="Keeps the app cast on the rear screen running"/>
         </service>
@@ -34,4 +40,3 @@
         <activity android:excludeFromRecents="true" android:exported="true" android:label="原车主屏" android:name="com.drivedeck.rear.OpenLynk" android:noHistory="true" android:taskAffinity="com.drivedeck.app.open" android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen"/>
     </application>
 </manifest>
-

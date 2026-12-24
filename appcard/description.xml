@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<theme>
+  <osVersion>4</osVersion>
+  <version><![CDATA[1]]></version>
+  <uiVersion>2</uiVersion>
+  <author><![CDATA[DriveDeck]]></author>
+  <designer><![CDATA[DriveDeck]]></designer>
+  <title><![CDATA[驭屏车控]]></title>
+  <description><![CDATA[从背屏应用卡一键进入驭屏车控完整界面]]></description>
+  <appName><![CDATA[驭屏车控]]></appName>
+  <frame>0</frame>
+  <editable>false</editable>
+  <resourceType>rearscreen</resourceType>
+  <subResourceType>tools</subResourceType>
+  <isLightApp>true</isLightApp>
+  <isThirdParties>true</isThirdParties>
+  <rearScreenVersion>1</rearScreenVersion>
+  <deviceRelatedRearScreen>popsicle:rearscreen|madrid:rearscreen</deviceRelatedRearScreen>
+  <authors><author locale="zh_CN"><![CDATA[DriveDeck]]></author></authors>
+  <designers><designer locale="zh_CN"><![CDATA[DriveDeck]]></designer></designers>
+  <titles><title locale="zh_CN"><![CDATA[驭屏车控]]></title></titles>
+  <descriptions><description locale="zh_CN"><![CDATA[从背屏应用卡一键进入驭屏车控完整界面]]></description></descriptions>
+  <appNames><appName locale="zh_CN"><![CDATA[驭屏车控]]></appName></appNames>
+</theme>

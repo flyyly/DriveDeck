@@ -1,0 +1,30 @@
+{
+  "title": "驭屏车控",
+  "desc": "从背屏应用卡一键进入驭屏车控完整界面",
+  "id": "back_screen_card_bs_drivedeck_0000000000000001",
+  "versionCode": 1,
+  "widgetCategory": "",
+  "typeTag": "",
+  "editable": false,
+  "isCustomEdit": false,
+  "autoTheme": false,
+  "bindAction": "",
+  "bindApp": "",
+  "bindAppPermission": "",
+  "authorMap": {
+    "fallback": "DriveDeck",
+    "zh_CN": "DriveDeck"
+  },
+  "designerMap": {
+    "fallback": "DriveDeck",
+    "zh_CN": "DriveDeck"
+  },
+  "titleMap": {
+    "fallback": "驭屏车控",
+    "zh_CN": "驭屏车控"
+  },
+  "descMap": {
+    "fallback": "从背屏应用卡一键进入驭屏车控完整界面",
+    "zh_CN": "从背屏应用卡一键进入驭屏车控完整界面"
+  }
+}

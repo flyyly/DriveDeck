@@ -1,0 +1,17 @@
+{
+  "id": "bs_drivedeck_0000000000000001",
+  "title": "驭屏车控",
+  "description": "从背屏应用卡一键进入驭屏车控完整界面",
+  "version": "1.0.0",
+  "versionCode": 1,
+  "appName": {
+    "fallback": "驭屏车控",
+    "zh_CN": "驭屏车控",
+    "en_US": "DriveDeck"
+  },
+  "bindApp": "com.drivedeck.app",
+  "appCardType": 1,
+  "isGame": false,
+  "isPreset": false,
+  "themeResourceDir": "back_screen_card"
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "resId": "bs_drivedeck_0000000000000001",
+    "appName": "{\"fallback\":\"驭屏车控\",\"zh_CN\":\"驭屏车控\",\"en_US\":\"DriveDeck\"}",
+    "mtzPath": "/data/system/theme_magic/users/0/back_screen_card/bs_drivedeck_0000000000000001/rearscreen",
+    "bindApp": "com.drivedeck.app",
+    "appIconPath": "/data/system/theme_magic/users/0/back_screen_card/bs_drivedeck_0000000000000001/app/app_icon.png",
+    "previewLightPath": "/data/system/theme_magic/users/0/back_screen_card/bs_drivedeck_0000000000000001/preview/preview_rearscreen_popsicle_0.jpg",
+    "previewDarkPath": "/data/system/theme_magic/users/0/back_screen_card/bs_drivedeck_0000000000000001/preview/preview_rearscreen_popsicle_dark_0.jpg",
+    "isGame": false,
+    "isPreset": false,
+    "appCardType": 1
+  }
+]

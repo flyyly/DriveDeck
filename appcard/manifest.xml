@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- DriveDeck rear-screen app card. The button (and init shortcut) open the native car UI via CardEntry. -->
+<Widget version="2" frameRate="1" screenWidth="976" scaleByDensity="false" useHardwareCanvas="true">
+  <ExternalCommands>
+    <Trigger action="init">
+      <IntentCommand action="com.drivedeck.app.action.OPEN_REAR" package="com.drivedeck.app" class="com.drivedeck.rear.CardEntry"/>
+    </Trigger>
+  </ExternalCommands>
+  <Rectangle x="0" y="0" w="976" h="596" fillColor="#FF06100C"/>
+  <Image src="assets/card_bg.jpg" x="0" y="0" w="976" h="596"/>
+  <Text x="342" y="48" size="20" color="#FF68E1C5" text="背屏直达" fontFamily="mipro-demibold"/>
+  <Text x="338" y="78" size="62" color="#FFF1F7F6" text="驭屏车控" fontFamily="mipro-demibold"/>
+  <Text x="342" y="158" size="24" color="#FFBED4CF" text="连接官方车控 · 一触即达" fontFamily="mipro-regular"/>
+  <Button x="566" y="478" w="342" h="82" interceptTouch="true">
+    <Normal>
+      <Rectangle x="0" y="0" w="342" h="82" fillColor="#FF68E1C5" cornerRadius="41,41"/>
+      <Text x="0" y="0" w="342" h="82" size="29" color="#FF071410" text="进入车控  ›" fontFamily="mipro-demibold" align="center" alignV="center"/>
+    </Normal>
+    <Pressed>
+      <Rectangle x="0" y="0" w="342" h="82" fillColor="#FF9BF2DF" cornerRadius="41,41"/>
+      <Text x="0" y="0" w="342" h="82" size="29" color="#FF071410" text="进入车控  ›" fontFamily="mipro-demibold" align="center" alignV="center"/>
+    </Pressed>
+    <Triggers>
+      <Trigger action="up">
+        <IntentCommand action="com.drivedeck.app.action.OPEN_REAR" package="com.drivedeck.app" class="com.drivedeck.rear.CardEntry"/>
+      </Trigger>
+    </Triggers>
+  </Button>
+</Widget>

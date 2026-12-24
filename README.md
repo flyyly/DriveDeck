@@ -1,4 +1,4 @@
-# 驭屏 · DriveDeck 2.2.7
+# 驭屏 · DriveDeck 2.3.0
 
 适用于小米背屏的多品牌车控应用。背屏仅显示专用车控界面，连接车主已登录绑定的官方 App 车控卡片以读取车况并提交控车操作。
 
@@ -11,6 +11,7 @@
 - 车辆应用目录完整展示 30 个品牌及真实车标，按拼音 A–Z 排序。已安装的可用适配可选中，未安装或待适配项目显示状态。官方同名车况小组件合并展示，优先保留当前绑定。
 - 四个背屏图标默认统一为浅白色。操作时图标呈现旋转进度环、开启向外扩展、关闭向内收起的短动画，成功显示勾形对号，异常用暖色或红色反馈。空调启用时图标缓慢旋转，并根据官方制热、制冷状态显示橙色或蓝色。
 - 点击快捷图标请求官方原生控车动作，显示官方执行结果。车锁图标随实际锁车状态切换，解锁仅执行解锁。用户可启用操作密码，官方自身的授权及后备箱安全确认仍生效。后备箱安全确认使用底部快捷区内的图标式确认条。
+- 背屏应用卡入口：新增「驭屏车控」MAML 应用卡和轻量 `CardEntry` 入口，在系统背屏应用卡列表中点击即可回到完整车控界面。卡片包与安装限制见 `docs/app-card.md`。
 - 应用内功能永久免费。原车页面镜像投屏功能已移除。
 
 ## 安装
@@ -20,6 +21,12 @@
 3. 在设置页进入「背屏按钮设置」，点击位置及功能图标，保存后回到车况页启动背屏控车。
 
 本次版本的应用包名为 `com.drivedeck.app`，采用独立的 DriveDeck 发布签名，因此早期版本的设置以及卡片绑定需重新配置。
+
+## 背屏应用卡入口
+
+`releases/DriveDeck-AppCard-1.0.0.zip` 是「驭屏车控」应用卡包。点击卡片后通过 `com.drivedeck.app.action.OPEN_REAR` 调用 `CardEntry`：已有背屏会话时直接回到车控画面；冷启动时在主屏拉起 `Panel`，由原有 `autoProject()` 自动投屏。
+
+普通 APK 不能自行写入小米的背屏应用卡列表。当前设备（HyperOS 4.0.10.0）可通过 root 安装，运行 `scripts/install_app_card_root.ps1` 即可写入卡片并合并 `appInfo.json`；没有 root 的设备需要等待该卡上架小米主题商店/应用卡中心，或使用由用户自行安装的系统级增强环境。完整说明与真机验证结果见 `docs/app-card.md`。
 
 ## 目录
 
@@ -31,7 +38,10 @@ app/                       APKtool 可重新构建的工程
   res/                     Android 资源
   smali/                   恢复的底层背屏及车控实现
 src/main/java/             新增 UI、按键分页、大众安徽卡片和车辆页适配 Java 源码
+appcard/                   背屏应用卡 MAML 源码、图标和预览图
 scripts/build.ps1          编译 Java、合并 DEX、构建 APK 及签名
+scripts/build_app_card.py  打包 DriveDeck 应用卡 ZIP/MRC 与 appInfo 注册片段
+docs/app-card.md           应用卡入口、构建、安装及验证说明
 docs/vehicle-adapters.md   车型和控车适配说明
 releases/                  本地 APK 输出目录
 ```
@@ -56,7 +66,13 @@ releases/                  本地 APK 输出目录
   -PasswordFile 'D:\path\signing-password.txt'
 ```
 
-签名 APK 输出为 `releases/DriveDeck-2.2.7.apk`。
+签名 APK 输出为 `releases/DriveDeck-2.3.0.apk`。应用卡包使用 Python 标准库即可重新打包；只有修改卡面图片时才需要先运行 `scripts/make_appcard_art.py`（Pillow）。
+
+```powershell
+python .\scripts\build_app_card.py
+```
+
+输出 `releases/DriveDeck-AppCard-1.0.0.zip`、`releases/DriveDeck-AppCard-1.0.0.mrc` 以及供 root 安装使用的 `releases/DriveDeck-AppCard-1.0.0.appinfo.json`。
 
 ## 车型图片与图标来源
 
@@ -68,6 +84,8 @@ releases/                  本地 APK 输出目录
 ## 当前验证状态
 
 2.2.7 已安装至小米 17 Pro Max。已验证 30 个品牌的选择目录及滚动时固定的返回栏、独立官方小组件选择页、清理大众安徽旧的预览绑定、空调启动和关闭时的图标进度与状态动效，以及后备箱官方安全确认条的取消操作。此前 2.2.6 大众安徽与众 07 实车测试期间，官方返回 409 km、92% 的车辆读数。
+
+2.3.0 已在同一台小米 17 Pro Max（HyperOS 4.0.10.0.XPBCNXM）验证：`CardEntry` 冷启动可拉起 `Panel` 并自动进入背屏车控，已运行会话中从背屏再次触发也能正常回到车控；应用卡包可在系统应用卡详情页被正确解析和预览（标题、描述、图标、预览图）。测试机未 root，系统在点击「添加」时返回 `insertAppWidget result=-7`，因此没有向测试机的 `appInfo.json` 写入条目，原有「海豹鼓手」卡片保持不变。应用卡落盘需 root 或官方上架，详见 `docs/app-card.md`。
 
 - 已通过背屏验证解锁、上锁、车窗通风、车窗关闭、鸣笛、闪灯、空调开启，均收到官方成功结果。
 - 实测空调暖风橙色、极速降温蓝色，并将空调恢复为关闭、目标温度 24℃。动态定位修复后已复测空调启动及暖风颜色。
