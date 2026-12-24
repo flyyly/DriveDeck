@@ -191,7 +191,7 @@
 
     iget-object v0, p0, Lcom/drivedeck/rear/StaticView$Ctl;->this$0:Lcom/drivedeck/rear/StaticView;
 
-    invoke-static {v0, p0}, Lcom/drivedeck/rear/StaticView;->-$$Nest$mshowControlConfirmation(Lcom/drivedeck/rear/StaticView;Lcom/drivedeck/rear/StaticView$Ctl;)V
+    invoke-static {v0, p0}, Lcom/drivedeck/rear/StaticView;->-$$Nest$mpress(Lcom/drivedeck/rear/StaticView;Lcom/drivedeck/rear/StaticView$Ctl;)V
 
     return-void
 

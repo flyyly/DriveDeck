@@ -141,65 +141,261 @@ public final class DriveDeckUi {
     }
 
     public static void home(Activity panel) {
-        try {
-            LinearLayout root = (LinearLayout) field(panel, "homeBody");
-            if (root.findViewWithTag("drive-deck-home") != null) return;
-            root.setBackgroundColor(BG);
-            root.setPadding(dp(panel, 20), dp(panel, 18), dp(panel, 20), dp(panel, 42));
-            View name = (View) field(panel, "homePresetName");
-            View mainCard = name;
-            while (mainCard.getParent() != root && mainCard.getParent() instanceof View) mainCard = (View)mainCard.getParent();
-            if (mainCard.getParent() != root) return;
-            LinearLayout look = (LinearLayout) field(panel, "lookBox");
-            LinearLayout background = (LinearLayout) field(panel, "backgroundBox");
-            if (root.getChildCount() > 0 && root.getChildAt(0) != mainCard) root.removeViewAt(0);
-            LinearLayout heading = column(panel);
-            heading.setTag("drive-deck-home");
-            TextView mark = text(panel, "驭屏", 35, WHITE, true);
-            mark.setLetterSpacing(0.06f);
-            add(heading, mark, 0);
-            add(heading, text(panel, "DRIVEDECK  ·  背屏车控", 12, TEAL, true), dp(panel, 7));
-            root.addView(heading, 0, new LinearLayout.LayoutParams(-1, -2));
-            mainCard.setBackground(shape(CARD, LINE, dp(panel, 22)));
-            if (mainCard.getLayoutParams() instanceof LinearLayout.LayoutParams) {
-                LinearLayout.LayoutParams lp = (LinearLayout.LayoutParams) mainCard.getLayoutParams();
-                lp.topMargin = dp(panel, 22);
-                mainCard.setLayoutParams(lp);
-            }
-            TextView preset = (TextView) name;
-            preset.setTextColor(WHITE);
-            preset.setTextSize(25);
+        try{
+            LinearLayout root=(LinearLayout)field(panel,"homeBody");
+            if(root.findViewWithTag("deck-vehicle")!=null)return;
+            root.setBackgroundColor(BG);root.setPadding(dp(panel,20),dp(panel,20),dp(panel,20),dp(panel,24));
+            View name=(View)field(panel,"homePresetName");
+            View mainCard=name;
+            while(mainCard.getParent()!=root&&mainCard.getParent() instanceof View)mainCard=(View)mainCard.getParent();
+            if(mainCard.getParent()!=root)return;
+            LinearLayout background=(LinearLayout)field(panel,"backgroundBox");
+            detach(mainCard);detach(background);
+            root.removeAllViews();
+            mainCard.setTag("deck-vehicle");mainCard.setBackground(shape(CARD,LINE,dp(panel,24)));
+            root.addView(mainCard,new LinearLayout.LayoutParams(-1,-2));
+            TextView preset=(TextView)name;preset.setTextColor(WHITE);preset.setTextSize(25);
             ((TextView)field(panel,"homeState")).setTextColor(TEAL);
-            TextView primary = (TextView)field(panel,"actionButton");
-            primary.setTextColor(BG);
-            primary.setBackground(shape(TEAL, 0, dp(panel, 14)));
-            View mode3d=(View)field(panel,"mode3d"); View modeStatic=(View)field(panel,"modeStatic"); mode3d.setVisibility(View.GONE);modeStatic.setVisibility(View.GONE);if(mode3d.getParent() instanceof View)((View)mode3d.getParent()).setVisibility(View.GONE);
-            LinearLayout quick = new LinearLayout(panel);
-            quick.setOrientation(LinearLayout.HORIZONTAL);
-            TextView bind = button(panel, "连接车控卡片", () -> run(panel, "pickCarWidget"));
-            TextView official = button(panel, "背屏按钮设置", () -> ControlPager.configure(panel));
-            LinearLayout.LayoutParams first = new LinearLayout.LayoutParams(0, dp(panel, 52), 1f);
-            first.rightMargin = dp(panel, 10);
-            quick.addView(bind, first);
-            quick.addView(official, new LinearLayout.LayoutParams(0, dp(panel, 52), 1f));
-            detach(look);
-            if (background != null) detach(background);
-            add(root, quick, dp(panel, 15));
-            LinearLayout settings = column(panel);
-            TextView expand = button(panel, "背屏设置   +", () -> {
-                boolean opened = settings.getVisibility() != View.VISIBLE;
-                settings.setVisibility(opened ? View.VISIBLE : View.GONE);
-                TextView toggle = (TextView) root.findViewWithTag("drive-deck-settings");
-                toggle.setText(opened ? "背屏设置   −" : "背屏设置   +");
+            ((View)field(panel,"homeDetail")).setVisibility(View.GONE);
+            View modes=(View)field(panel,"mode3d");
+            if(modes.getParent() instanceof View)((View)modes.getParent()).setVisibility(View.GONE);
+            TextView primary=(TextView)field(panel,"actionButton");
+            primary.setTextColor(BG);primary.setBackground(shape(TEAL,0,dp(panel,14)));
+            primary.setOnClickListener(v->{
+                if(!shizukuGranted(panel)){selectTab(panel,true);return;}
+                try{
+                    android.content.SharedPreferences prefs=(android.content.SharedPreferences)field(panel,"prefs");
+                    prefs.edit().putBoolean("setupDone",true).apply();
+                    run(panel,"onPrimaryAction");
+                }catch(Exception e){Log.w("DriveDeck","start panel",e);}
             });
-            expand.setTag("drive-deck-settings");
-            add(root, expand, dp(panel, 12));
-            add(settings, look, 0);
-            if (background != null) add(settings, background, 0);
-            settings.setVisibility(View.GONE);
-            add(root, settings, 0);
-            add(root, text(panel, "车控授权与执行由所选品牌官方 App 提供。", 12, MUTED, false), dp(panel, 18));
-        } catch (ReflectiveOperationException | RuntimeException e) { Log.w("DriveDeck", "home layout", e); }
+
+            LinearLayout settings=column(panel);settings.setTag("deck-settings-page");
+            add(root,settings,0);settings.setVisibility(View.GONE);
+            add(settings,text(panel,"设置",28,WHITE,true),0);
+
+            LinearLayout authorization=section(panel);
+            add(authorization,text(panel,"Shizuku",17,WHITE,true),0);
+            TextView status=text(panel,"",14,MUTED,false);status.setTag("deck-auth-state");add(authorization,status,dp(panel,8));
+            TextView grant=button(panel,"授权 Shizuku",()->{run(panel,"setupShizuku");refreshAuthorization(panel);});
+            grant.setTag("deck-auth-button");add(authorization,grant,dp(panel,12));
+            add(settings,authorization,dp(panel,20));
+
+            add(settings,text(panel,"车辆连接",14,MUTED,true),dp(panel,24));
+            LinearLayout vehicle=section(panel);
+            add(vehicle,settingLink(panel,"切换车辆应用",()->run(panel,"showPresetPicker")),0);
+            add(vehicle,settingLink(panel,"连接车控卡片",()->{
+                if(!shizukuGranted(panel)){Toast.makeText(panel,"请先授权 Shizuku",Toast.LENGTH_SHORT).show();return;}
+                run(panel,"pickCarWidget");
+            }),dp(panel,8));
+            add(settings,vehicle,dp(panel,10));
+
+            add(settings,text(panel,"背屏设置",14,MUTED,true),dp(panel,24));
+            add(settings,settingLink(panel,"背屏按钮设置",()->ControlPager.configure(panel)),dp(panel,10));
+            if(background!=null){
+                background.setBackground(shape(CARD,LINE,dp(panel,18)));add(settings,background,dp(panel,12));
+            }
+
+            android.widget.ScrollView scroll=(android.widget.ScrollView)field(panel,"homeScroll");
+            scroll.setFillViewport(true);
+            FrameLayout frame=(FrameLayout)scroll.getParent();
+            frame.setBackgroundColor(BG);
+            LinearLayout nav=new LinearLayout(panel);nav.setTag("deck-navigation");
+            nav.setGravity(Gravity.CENTER);nav.setBackground(shape(CARD,LINE,dp(panel,19)));
+            nav.setPadding(dp(panel,8),dp(panel,4),dp(panel,8),dp(panel,4));
+            nav.addView(navItem(panel,"车况",false),new LinearLayout.LayoutParams(0,-1,1));
+            nav.addView(navItem(panel,"设置",true),new LinearLayout.LayoutParams(0,-1,1));
+            FrameLayout.LayoutParams navParams=new FrameLayout.LayoutParams(-1,dp(panel,66),Gravity.BOTTOM);
+            navParams.setMargins(dp(panel,16),0,dp(panel,16),dp(panel,10));frame.addView(nav,navParams);
+            FrameLayout.LayoutParams scrollParams=(FrameLayout.LayoutParams)scroll.getLayoutParams();
+            scrollParams.bottomMargin=dp(panel,86);scroll.setLayoutParams(scrollParams);
+            selectTab(panel,false);refreshAuthorization(panel);
+        }catch(Exception e){Log.w("DriveDeck","home layout",e);}
+    }
+
+    private static LinearLayout section(Context context){
+        LinearLayout view=column(context);
+        view.setBackground(shape(CARD,LINE,dp(context,18)));
+        int pad=dp(context,16);view.setPadding(pad,pad,pad,pad);
+        return view;
+    }
+
+    private static TextView settingLink(Context context,String label,Runnable action){
+        TextView view=button(context,label+"   ›",action);
+        view.setGravity(Gravity.CENTER_VERTICAL|Gravity.LEFT);
+        view.setMinHeight(dp(context,54));return view;
+    }
+
+    private static View navItem(Activity panel,String label,boolean settings){
+        LinearLayout item=column(panel);item.setGravity(Gravity.CENTER);item.setTag(settings?"deck-nav-settings":"deck-nav-car");
+        NavGlyph glyph=new NavGlyph(panel,settings);item.addView(glyph,new LinearLayout.LayoutParams(dp(panel,25),dp(panel,25)));
+        TextView title=text(panel,label,12,MUTED,true);title.setGravity(Gravity.CENTER);item.addView(title);
+        item.setContentDescription(label);item.setOnClickListener(v->selectTab(panel,settings));return item;
+    }
+
+    private static final class NavGlyph extends View{
+        private final boolean gear;private final Paint paint=new Paint(Paint.ANTI_ALIAS_FLAG);
+        NavGlyph(Context context,boolean gear){super(context);this.gear=gear;}
+        @Override protected void onDraw(Canvas c){
+            super.onDraw(c);c.save();c.scale(getWidth()/24f,getHeight()/24f);
+            paint.setColor(isSelected()?TEAL:MUTED);paint.setStyle(Paint.Style.STROKE);paint.setStrokeWidth(1.7f);paint.setStrokeCap(Paint.Cap.ROUND);paint.setStrokeJoin(Paint.Join.ROUND);
+            if(gear){
+                android.graphics.Path outline=new android.graphics.Path();
+                for(int i=0;i<32;i++){double angle=i*Math.PI/16;float r=(i%4==0||i%4==3)?9.5f:7.5f;float x=12+(float)Math.cos(angle)*r,y=12+(float)Math.sin(angle)*r;if(i==0)outline.moveTo(x,y);else outline.lineTo(x,y);}
+                outline.close();c.drawPath(outline,paint);c.drawCircle(12,12,3.2f,paint);
+            }else{
+                android.graphics.Path car=new android.graphics.Path();car.moveTo(3,12);car.lineTo(5.4f,6.8f);car.quadTo(6,5.2f,8,5.2f);car.lineTo(16,5.2f);car.quadTo(18,5.2f,18.6f,6.8f);car.lineTo(21,12);car.lineTo(21,18);car.lineTo(3,18);car.close();c.drawPath(car,paint);
+                c.drawLine(3,12,21,12,paint);c.drawLine(6,15,8,15,paint);c.drawLine(16,15,18,15,paint);c.drawLine(5,18,5,20,paint);c.drawLine(19,18,19,20,paint);
+            }
+            c.restore();
+        }
+    }
+
+    private static boolean shizukuGranted(Activity panel){
+        try{return shizukuFlag("granted",new Class<?>[0]);}catch(Exception e){return false;}
+    }
+    private static boolean shizukuFlag(String name,Class<?>[] types,Object... args)throws Exception{
+        Method m=Class.forName("com.drivedeck.rear.Shizuku").getDeclaredMethod(name,types);m.setAccessible(true);return (Boolean)m.invoke(null,args);
+    }
+    private static void refreshAuthorization(Activity panel){
+        try{
+            LinearLayout root=(LinearLayout)field(panel,"homeBody");
+            TextView status=root.findViewWithTag("deck-auth-state"),button=root.findViewWithTag("deck-auth-button");
+            if(status==null||button==null)return;
+            boolean installed=shizukuFlag("installed",new Class<?>[]{Context.class},panel);
+            boolean granted=shizukuGranted(panel),alive=shizukuFlag("alive",new Class<?>[0]);
+            status.setText(granted?"已授权":!installed?"未安装":alive?"待授权":"服务未启动");status.setTextColor(granted?TEAL:MUTED);
+            button.setText(granted?"已连接":!installed?"下载 Shizuku":alive?"授权 Shizuku":"打开 Shizuku");
+            button.setEnabled(!granted);button.setAlpha(granted?.65f:1f);
+        }catch(Exception e){Log.w("DriveDeck","authorization status",e);}
+    }
+
+    private static void selectTab(Activity panel,boolean settings){
+        try{
+            LinearLayout root=(LinearLayout)field(panel,"homeBody");
+            View editor=root.findViewWithTag("deck-button-editor");
+            if(editor!=null)root.removeView(editor);
+            View vehicle=root.findViewWithTag("deck-vehicle"),options=root.findViewWithTag("deck-settings-page");
+            if(vehicle==null||options==null)return;
+            vehicle.setVisibility(settings?View.GONE:View.VISIBLE);options.setVisibility(settings?View.VISIBLE:View.GONE);
+            android.widget.ScrollView scroll=(android.widget.ScrollView)field(panel,"homeScroll");
+            FrameLayout frame=(FrameLayout)scroll.getParent();LinearLayout nav=frame.findViewWithTag("deck-navigation");
+            if(nav!=null){
+                nav.setVisibility(View.VISIBLE);
+                for(int i=0;i<2;i++){
+                    LinearLayout item=(LinearLayout)nav.getChildAt(i);
+                    boolean active= settings==(i==1);item.setBackground(shape(active?0xff203b3d:CARD,0,dp(panel,12)));
+                    View glyph=item.getChildAt(0);glyph.setSelected(active);glyph.invalidate();((TextView)item.getChildAt(1)).setTextColor(active?TEAL:MUTED);
+                }
+            }
+            FrameLayout.LayoutParams lp=(FrameLayout.LayoutParams)scroll.getLayoutParams();lp.bottomMargin=dp(panel,86);scroll.setLayoutParams(lp);
+            scroll.scrollTo(0,0);refreshAuthorization(panel);
+        }catch(Exception e){Log.w("DriveDeck","switch tab",e);}
+    }
+
+    public static void showPage(Activity panel,String page){
+        try{
+            setField(panel,"pageName","home");
+            ((View)field(panel,"setupScroll")).setVisibility(View.GONE);
+            ((View)field(panel,"settingsScroll")).setVisibility(View.GONE);
+            ((View)field(panel,"advancedScroll")).setVisibility(View.GONE);
+            ((View)field(panel,"homeScroll")).setVisibility(View.VISIBLE);
+            selectTab(panel,!"home".equals(page));
+            run(panel,"updateHome");
+        }catch(Exception e){Log.w("DriveDeck","show page",e);}
+    }
+
+    public static boolean back(Activity panel){
+        try{
+            LinearLayout root=(LinearLayout)field(panel,"homeBody");
+            if(root.findViewWithTag("deck-button-editor")!=null){selectTab(panel,true);return true;}
+            View settings=root.findViewWithTag("deck-settings-page");
+            if(settings!=null&&settings.getVisibility()==View.VISIBLE){selectTab(panel,false);return true;}
+        }catch(Exception ignored){}
+        return false;
+    }
+
+    public static void updateHomeStyle(Activity panel){
+        try{
+            ((View)field(panel,"homeDetail")).setVisibility(View.GONE);
+            if(!shizukuGranted(panel)){
+                TextView state=(TextView)field(panel,"homeState"),primary=(TextView)field(panel,"actionButton");
+                state.setText("待连接");primary.setText("前往设置");primary.setContentDescription("前往设置");
+            }
+            refreshAuthorization(panel);
+        }catch(Exception e){Log.w("DriveDeck","home style",e);}
+    }
+
+    static void showButtonEditor(Activity panel){
+        try{
+            LinearLayout root=(LinearLayout)field(panel,"homeBody");
+            View old=root.findViewWithTag("deck-button-editor");if(old!=null)root.removeView(old);
+            root.findViewWithTag("deck-vehicle").setVisibility(View.GONE);
+            root.findViewWithTag("deck-settings-page").setVisibility(View.GONE);
+            android.widget.ScrollView scroll=(android.widget.ScrollView)field(panel,"homeScroll");
+            FrameLayout frame=(FrameLayout)scroll.getParent();frame.findViewWithTag("deck-navigation").setVisibility(View.GONE);
+            FrameLayout.LayoutParams lp=(FrameLayout.LayoutParams)scroll.getLayoutParams();lp.bottomMargin=0;scroll.setLayoutParams(lp);
+            ButtonEditor editor=new ButtonEditor(panel);editor.setTag("deck-button-editor");add(root,editor,0);scroll.scrollTo(0,0);
+        }catch(Exception e){Log.w("DriveDeck","button editor",e);}
+    }
+
+    private static final class ButtonEditor extends LinearLayout{
+        private final Activity panel;
+        private final int[] choices=new int[8];
+        private final LinearLayout[] positions=new LinearLayout[8];
+        private final LinearLayout[] options=new LinearLayout[8];
+        private final TextView selection;
+        private int active;
+        ButtonEditor(Activity panel){
+            super(panel);this.panel=panel;setOrientation(VERTICAL);
+            for(int i=0;i<8;i++)choices[i]=ControlPager.selection(panel,i);
+            LinearLayout header=new LinearLayout(panel);header.setGravity(Gravity.CENTER_VERTICAL);
+            TextView back=button(panel,"‹",()->selectTab(panel,true));back.setContentDescription("返回设置");header.addView(back,new LinearLayout.LayoutParams(dp(panel,44),dp(panel,44)));
+            TextView title=text(panel,"背屏按钮设置",21,WHITE,true);LinearLayout.LayoutParams titleLp=new LinearLayout.LayoutParams(0,-2,1);titleLp.leftMargin=dp(panel,13);header.addView(title,titleLp);
+            TextView save=button(panel,"保存",()->{
+                ControlPager.save(panel,choices);selectTab(panel,true);Toast.makeText(panel,"背屏按钮已保存",Toast.LENGTH_SHORT).show();
+            });save.setTextColor(BG);save.setBackground(shape(TEAL,0,dp(panel,12)));header.addView(save,new LinearLayout.LayoutParams(dp(panel,75),dp(panel,44)));add(this,header,0);
+            add(this,text(panel,"点击一个位置，然后选择功能",14,MUTED,false),dp(panel,20));
+            for(int p=0;p<2;p++){
+                add(this,text(panel,p==0?"第一页":"第二页",15,TEAL,true),dp(panel,20));
+                LinearLayout row=new LinearLayout(panel);
+                for(int i=0;i<4;i++){
+                    final int slot=p*4+i;positions[slot]=tile(panel,choices[slot],()->{active=slot;render();});
+                    LinearLayout.LayoutParams cell=new LinearLayout.LayoutParams(0,dp(panel,78),1);if(i>0)cell.leftMargin=dp(panel,8);row.addView(positions[slot],cell);
+                }
+                add(this,row,dp(panel,10));
+            }
+            selection=text(panel,"",15,WHITE,true);add(this,selection,dp(panel,28));
+            for(int p=0;p<2;p++){
+                LinearLayout row=new LinearLayout(panel);
+                for(int i=0;i<4;i++){
+                    final int option=p*4+i;options[option]=tile(panel,option,()->{choices[active]=option;render();});
+                    LinearLayout.LayoutParams cell=new LinearLayout.LayoutParams(0,dp(panel,86),1);if(i>0)cell.leftMargin=dp(panel,8);row.addView(options[option],cell);
+                }
+                add(this,row,dp(panel,10));
+            }
+            render();
+        }
+        private LinearLayout tile(Context context,int choice,Runnable action){
+            LinearLayout tile=column(context);tile.setGravity(Gravity.CENTER);tile.setPadding(0,dp(context,7),0,dp(context,7));
+            ImageView icon=new ImageView(context);icon.setScaleType(ImageView.ScaleType.FIT_CENTER);tile.addView(icon,new LinearLayout.LayoutParams(dp(context,29),dp(context,29)));
+            TextView title=text(context,"",12,WHITE,false);title.setGravity(Gravity.CENTER);LinearLayout.LayoutParams params=new LinearLayout.LayoutParams(-1,-2);params.topMargin=dp(context,8);tile.addView(title,params);
+            tile.setOnClickListener(v->action.run());paintTile(tile,choice,false);return tile;
+        }
+        private void paintTile(LinearLayout tile,int choice,boolean selected){
+            tile.setBackground(shape(selected?0xff21413f:CARD,selected?TEAL:LINE,dp(panel,13)));
+            ImageView icon=(ImageView)tile.getChildAt(0);icon.setImageBitmap(ControlPager.loadIcon(panel,ControlPager.key(choice)));icon.setImageTintList(android.content.res.ColorStateList.valueOf(selected?TEAL:WHITE));
+            TextView title=(TextView)tile.getChildAt(1);title.setText(ControlPager.title(choice));title.setTextColor(selected?TEAL:WHITE);
+            tile.setContentDescription(ControlPager.title(choice));
+        }
+        private void render(){
+            selection.setText("第"+(active/4+1)+"页 · 位置 "+(active%4+1)+" · 选择功能");
+            for(int i=0;i<8;i++){
+                paintTile(positions[i],choices[i],i==active);
+                positions[i].setContentDescription("第"+(i/4+1)+"页位置"+(i%4+1)+" "+ControlPager.title(choices[i]));
+                paintTile(options[i],i,choices[active]==i);
+            }
+        }
     }
 
     public static void setup(Activity panel) {
@@ -404,11 +600,12 @@ public final class DriveDeckUi {
     public static void afterUpdate(FrameLayout root,JSONObject actual){
         try{
             TextView range=(TextView)field(root,"range"),unit=(TextView)field(root,"unit"),charging=(TextView)field(root,"charging"),updated=(TextView)field(root,"updated"),hint=(TextView)field(root,"hint");
+            boolean live=actual==null;
             if(actual==null){actual=VwLiveBridge.data(root);VwLiveBridge.poll(root);if(actual!=null&&!actual.optString("range").isEmpty()){range.setText(actual.optString("range"));range.setVisibility(View.VISIBLE);unit.setText(actual.optString("unit","km"));unit.setVisibility(View.VISIBLE);}}
             ImageView energy=(ImageView)field(root,"energy");String battery="";
             if(actual!=null){JSONArray facts=actual.optJSONArray("readings");if(facts!=null)for(int i=0;i<facts.length();i++){JSONObject fact=facts.optJSONObject(i);if(fact!=null&&"battery".equals(fact.optString("icon"))){String t=fact.optString("text");if(t.matches("[0-9]{1,3}(?:\\.[0-9]+)?\\s*[%％]")){battery=t;break;}}}}
             if(actual==null||actual.optString("range").isEmpty()){range.setText("—");range.setVisibility(View.VISIBLE);unit.setText("km");unit.setVisibility(View.VISIBLE);}
-            if(!battery.isEmpty()){float value=Float.parseFloat(battery.replaceAll("[^0-9.]",""));energy.setImageLevel(Math.max(0,Math.min(10000,Math.round(value*100))));energy.setVisibility(View.VISIBLE);if(charging.getText().length()==0||charging.getVisibility()!=View.VISIBLE){charging.setText("电量 "+battery);charging.setVisibility(View.VISIBLE);}}
+            if(!battery.isEmpty()){float value=Float.parseFloat(battery.replaceAll("[^0-9.]",""));energy.setImageLevel(Math.max(0,Math.min(10000,Math.round(value*100))));energy.setVisibility(View.VISIBLE);if(live||charging.getText().length()==0||charging.getVisibility()!=View.VISIBLE){charging.setText("电量 "+battery);charging.setVisibility(View.VISIBLE);}}
             else if(actual==null){energy.setVisibility(View.GONE);charging.setText("");charging.setVisibility(View.GONE);}
             updated.setVisibility(View.GONE);
             ((View)field(root,"facts")).setVisibility(View.GONE);
@@ -428,6 +625,7 @@ public final class DriveDeckUi {
     }
 
     public static void homeData(Activity panel){
+        updateHomeStyle(panel);
         try{
             FrameLayout rear=(FrameLayout)field(panel,"staticView");if(rear==null)return;
             JSONObject data=VwLiveBridge.data(rear);if(data==null)return;

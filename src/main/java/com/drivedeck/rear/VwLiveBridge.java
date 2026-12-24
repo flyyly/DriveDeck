@@ -1,7 +1,6 @@
 package com.drivedeck.rear;
 
 import android.app.Activity;
-import android.app.AlertDialog;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.os.SystemClock;
@@ -20,9 +19,9 @@ import java.util.function.Consumer;
 final class VwLiveBridge {
     private static final String PACKAGE=VwWidgetAdapter.PACKAGE;
     private static volatile Snapshot snapshot;
-    private static volatile boolean busy;
+    private static volatile boolean busy, actionInProgress;
     private static final android.os.Handler MAIN=new android.os.Handler(android.os.Looper.getMainLooper());
-    private static long lastRead,lastWake;
+    private static long lastRead,lastWake,lastClimateRead;
     private static final Map<String,String> ACTIONS=new HashMap<>();
     static {ACTIONS.put("lock","CarControlSwitchComponent_door");ACTIONS.put("window","CarControlSwitchComponent_window");ACTIONS.put("trunk","CarControlSwitchComponent_trunk");ACTIONS.put("find","CarControlSwitchComponent_honk");ACTIONS.put("flash","CarControlSwitchComponent_flash");}
     private static final class Snapshot {
@@ -42,21 +41,28 @@ final class VwLiveBridge {
     private static int display(Object panel){try{Object waker=DriveDeckUi.field(panel,"waker");Object display=DriveDeckUi.field(waker,"display");return display==null?-1:(Integer)DriveDeckUi.field(display,"id");}catch(Exception e){return -1;}}
     private static Snapshot read(Context context,int display)throws Exception{
         if(display<0)return null;
-        Object result=helper(context,"vw-read",Integer.toString(display));if(!success(result)){Log.d("DriveDeckVW","read display "+display+" unavailable: "+DriveDeckUi.field(result,"code"));return null;}
+        boolean detail=display>1&&SystemClock.elapsedRealtime()-lastClimateRead>=15000;
+        Object result=detail?helper(context,"vw-read",Integer.toString(display),"climate"):helper(context,"vw-read",Integer.toString(display));if(!success(result)){Log.d("DriveDeckVW","read display "+display+" unavailable: "+DriveDeckUi.field(result,"code"));return null;}
         String value=output(result);int start=value.indexOf("OK:{");if(start<0)return null;
         JSONObject tree=new JSONObject(value.substring(start+3).trim());
         String range=tree.optString("range"),unit=tree.optString("unit","km"),battery=tree.optString("battery");
         Map<String,Boolean> available=new HashMap<>();JSONObject actions=tree.optJSONObject("actions");if(actions!=null){java.util.Iterator<String> keys=actions.keys();while(keys.hasNext()){String key=keys.next();available.put(key,actions.optBoolean(key));}}
         if(range.isEmpty()&&battery.isEmpty())return null;
         JSONArray facts=new JSONArray();if(!battery.isEmpty())facts.put(new JSONObject().put("name","电量").put("text",battery).put("icon","battery"));
-        JSONObject resultData=new JSONObject().put("range",range).put("unit",unit).put("readings",facts).put("updated","");
+        String mode=tree.optString("climate"),power=tree.optString("climatePower");
+        if(mode.isEmpty()&&"on".equals(power)&&!detail&&snapshot!=null&&snapshot.display==display&&SystemClock.elapsedRealtime()-lastClimateRead<15000){
+            mode=snapshot.data.optString("climate");
+        }
+        if(detail&&"on".equals(power))lastClimateRead=SystemClock.elapsedRealtime();
+        if("off".equals(power)){mode="";lastClimateRead=0;}
+        JSONObject resultData=new JSONObject().put("range",range).put("unit",unit).put("readings",facts).put("climate",mode).put("updated","");
         return new Snapshot(display,resultData,available);
     }
     static JSONObject data(FrameLayout root){Snapshot s=snapshot;return isTarget(root)&&s!=null&&SystemClock.elapsedRealtime()-s.time<60000?s.data:null;}
     static boolean available(FrameLayout root,String key){Snapshot s=snapshot;return isTarget(root)&&s!=null&&SystemClock.elapsedRealtime()-s.time<12000&&Boolean.TRUE.equals(s.available.get(key));}
-    static void refresh(FrameLayout root){lastRead=0;poll(root);}
+    static void refresh(FrameLayout root){lastRead=0;lastClimateRead=0;poll(root);}
     static void poll(FrameLayout root){
-        if(!isTarget(root)||busy||SystemClock.elapsedRealtime()-lastRead<5000)return;
+        if(!isTarget(root)||busy||actionInProgress||SystemClock.elapsedRealtime()-lastRead<5000)return;
         lastRead=SystemClock.elapsedRealtime();busy=true;
         new Thread(()->{
             Snapshot found=null;
@@ -69,20 +75,51 @@ final class VwLiveBridge {
             });
         },"deck-car-read").start();
     }
-    static void confirm(FrameLayout root,String key,String label){
-        if(!available(root,key)){Toast.makeText(root.getContext(),"原车控车暂不可用",Toast.LENGTH_SHORT).show();return;}
-        Activity activity=(Activity)root.getContext();new AlertDialog.Builder(activity).setTitle("确认"+label).setMessage("执行官方 App 的车辆控制操作？").setNegativeButton("取消",null).setPositiveButton("确认",(d,w)->{
-            try{
-                Object panel=DriveDeckUi.field(root,"panel");SharedPreferences prefs=(SharedPreferences)DriveDeckUi.field(panel,"prefs");Class<?> pinType=Class.forName("com.drivedeck.rear.PinPad");Method needed=pinType.getDeclaredMethod("needed",SharedPreferences.class);needed.setAccessible(true);
-                if((Boolean)needed.invoke(null,prefs)){Object pin=DriveDeckUi.field(panel,"pinPad");if(pin==null)return;DriveDeckUi.call(pin,"ask",new Class<?>[]{Runnable.class},(Runnable)()->execute(root,key));}else execute(root,key);
-            }catch(Exception error){Log.w("DriveDeckVW","control permission",error);}
-        }).show();
+    static String climate(FrameLayout root){
+        JSONObject data=data(root);return data==null?"":data.optString("climate");
     }
+
+    /** Only an explicit active mode can change the icon color. */
+    static String climateMode(String value){
+        if(value==null)return "";
+        String label=value.toLowerCase(java.util.Locale.ROOT);
+        if(label.contains("制冷中")||label.contains("正在制冷")||label.contains("冷风运行")||label.contains("cooling active")||label.contains("cooling on"))return "cool";
+        if(label.contains("制热中")||label.contains("正在制热")||label.contains("暖风运行")||label.contains("预热中")||label.contains("heating active")||label.contains("heating on"))return "heat";
+        return "";
+    }
+
+    static void confirm(FrameLayout root,String key,String label){
+        if(!available(root,key)||actionInProgress){Toast.makeText(root.getContext(),"原车控车暂不可用",Toast.LENGTH_SHORT).show();return;}
+        try{
+            Object panel=DriveDeckUi.field(root,"panel");
+            SharedPreferences prefs=(SharedPreferences)DriveDeckUi.field(panel,"prefs");
+            Class<?> pinType=Class.forName("com.drivedeck.rear.PinPad");
+            Method needed=pinType.getDeclaredMethod("needed",SharedPreferences.class);needed.setAccessible(true);
+            if((Boolean)needed.invoke(null,prefs)){
+                Object pin=DriveDeckUi.field(panel,"pinPad");
+                if(pin!=null)DriveDeckUi.call(pin,"ask",new Class<?>[]{Runnable.class},(Runnable)()->execute(root,key));
+            }else execute(root,key);
+        }catch(Exception error){Log.w("DriveDeckVW","control permission",error);}
+    }
+
     private static void execute(FrameLayout root,String key){
-        if(!available(root,key))return;
-        Snapshot s=snapshot;new Thread(()->{
-            boolean ok=false;try{Object result=helper(root.getContext(),"vw-action",Integer.toString(s.display),key);ok=success(result)&&output(result).contains("OK:action");}catch(Exception e){Log.w("DriveDeckVW","official vehicle control",e);}
-            final boolean sent=ok;MAIN.post(()->{Toast.makeText(root.getContext(),sent?"已提交给官方车控，请留意原车确认或反馈":"官方车控当前不可执行",Toast.LENGTH_SHORT).show();lastRead=0;poll(root);});
+        if(!available(root,key)||actionInProgress)return;
+        Snapshot s=snapshot;actionInProgress=true;
+        new Thread(()->{
+            boolean ok=false;
+            try{
+                // The reader and action use the same accessibility connection.
+                for(int i=0;busy&&i<40;i++)SystemClock.sleep(100);
+                if(!busy&&available(root,key)){
+                    Object result=helper(root.getContext(),"vw-action",Integer.toString(s.display),key);
+                    ok=success(result)&&output(result).contains("OK:action");
+                }
+            }catch(Exception e){Log.w("DriveDeckVW","official vehicle control",e);}
+            final boolean sent=ok;MAIN.post(()->{
+                actionInProgress=false;lastClimateRead=0;
+                Toast.makeText(root.getContext(),sent?"已提交给官方车控":"官方车控当前不可执行",Toast.LENGTH_SHORT).show();
+                lastRead=0;poll(root);
+            });
         },"deck-car-action").start();
     }
 }

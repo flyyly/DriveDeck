@@ -36,7 +36,7 @@
 
     iget-object v1, p0, Lcom/drivedeck/rear/ControlPager$$ExternalSyntheticLambda1;->f$1:Ljava/lang/String;
 
-    invoke-virtual {v0, v1, p1}, Lcom/drivedeck/rear/ControlPager;->lambda$update$1$com-drivedeck-rear-ControlPager(Ljava/lang/String;Landroid/view/View;)V
+    invoke-virtual {v0, v1, p1}, Lcom/drivedeck/rear/ControlPager;->lambda$update$0$com-drivedeck-rear-ControlPager(Ljava/lang/String;Landroid/view/View;)V
 
     return-void
 .end method

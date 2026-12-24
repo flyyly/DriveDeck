@@ -25084,6 +25084,12 @@
 .method public onBackPressed()V
     .locals 3
 
+    invoke-static {p0}, Lcom/drivedeck/rear/DriveDeckUi;->back(Landroid/app/Activity;)Z
+    move-result v0
+    if-eqz v0, :deck_back_default
+    return-void
+    :deck_back_default
+
     .line 253
     iget-object v0, p0, Lcom/drivedeck/rear/Panel;->pageName:Ljava/lang/String;
 
@@ -25603,7 +25609,7 @@
     goto :goto_1
 
     :cond_4
-    const-string p1, "setup"
+    const-string p1, "home"
 
     :goto_1
     invoke-virtual {p0, p1}, Lcom/drivedeck/rear/Panel;->showPage(Ljava/lang/String;)V
@@ -28192,143 +28198,8 @@
 .end method
 
 .method showPage(Ljava/lang/String;)V
-    .locals 7
-
-    .line 242
-    const-string v0, "setup"
-
-    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v1
-
-    const-string v2, "home"
-
-    if-nez v1, :cond_0
-
-    move-object p1, v2
-
-    .line 243
-    :cond_0
-    iput-object p1, p0, Lcom/drivedeck/rear/Panel;->pageName:Ljava/lang/String;
-
-    .line 244
-    iget-object v1, p0, Lcom/drivedeck/rear/Panel;->setupScroll:Landroid/widget/ScrollView;
-
-    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v3
-
-    const/4 v4, 0x0
-
-    const/16 v5, 0x8
-
-    if-eqz v3, :cond_1
-
-    move v3, v4
-
-    goto :goto_0
-
-    :cond_1
-    move v3, v5
-
-    :goto_0
-    invoke-virtual {v1, v3}, Landroid/widget/ScrollView;->setVisibility(I)V
-
-    .line 245
-    iget-object v1, p0, Lcom/drivedeck/rear/Panel;->homeScroll:Landroid/widget/ScrollView;
-
-    invoke-virtual {v2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v3
-
-    if-eqz v3, :cond_2
-
-    move v3, v4
-
-    goto :goto_1
-
-    :cond_2
-    move v3, v5
-
-    :goto_1
-    invoke-virtual {v1, v3}, Landroid/widget/ScrollView;->setVisibility(I)V
-
-    .line 246
-    iget-object v1, p0, Lcom/drivedeck/rear/Panel;->settingsScroll:Landroid/widget/ScrollView;
-
-    const-string v3, "settings"
-
-    invoke-virtual {v3, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v3
-
-    if-eqz v3, :cond_3
-
-    move v3, v4
-
-    goto :goto_2
-
-    :cond_3
-    move v3, v5
-
-    :goto_2
-    invoke-virtual {v1, v3}, Landroid/widget/ScrollView;->setVisibility(I)V
-
-    .line 247
-    iget-object v1, p0, Lcom/drivedeck/rear/Panel;->advancedScroll:Landroid/widget/ScrollView;
-
-    const-string v3, "advanced"
-
-    invoke-virtual {v3, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v6
-
-    if-eqz v6, :cond_4
-
-    goto :goto_3
-
-    :cond_4
-    move v4, v5
-
-    :goto_3
-    invoke-virtual {v1, v4}, Landroid/widget/ScrollView;->setVisibility(I)V
-
-    .line 248
-    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_5
-
-    invoke-direct {p0}, Lcom/drivedeck/rear/Panel;->buildSetup()V
-
-    goto :goto_4
-
-    .line 249
-    :cond_5
-    invoke-virtual {v2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_6
-
-    invoke-virtual {p0}, Lcom/drivedeck/rear/Panel;->updateHome()V
-
-    goto :goto_4
-
-    .line 250
-    :cond_6
-    invoke-virtual {v3, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result p1
-
-    if-eqz p1, :cond_7
-
-    invoke-virtual {p0}, Lcom/drivedeck/rear/Panel;->updateHome()V
-
-    .line 251
-    :cond_7
-    :goto_4
+    .locals 0
+    invoke-static {p0, p1}, Lcom/drivedeck/rear/DriveDeckUi;->showPage(Landroid/app/Activity;Ljava/lang/String;)V
     return-void
 .end method
 
@@ -29641,6 +29512,7 @@
 
     invoke-direct {p0}, Lcom/drivedeck/rear/Panel;->buildSetup()V
 
+    invoke-static {p0}, Lcom/drivedeck/rear/DriveDeckUi;->updateHomeStyle(Landroid/app/Activity;)V
     return-void
 
     .line 1249
@@ -30289,11 +30161,13 @@
 
     .line 1306
     :cond_18
+    invoke-static {p0}, Lcom/drivedeck/rear/DriveDeckUi;->updateHomeStyle(Landroid/app/Activity;)V
     return-void
 
     .line 1247
     :cond_19
     :goto_c
+    invoke-static {p0}, Lcom/drivedeck/rear/DriveDeckUi;->updateHomeStyle(Landroid/app/Activity;)V
     return-void
 .end method
 

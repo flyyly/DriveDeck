@@ -7,21 +7,17 @@
 
 
 # instance fields
-.field public final synthetic f$0:Landroid/widget/LinearLayout;
-
-.field public final synthetic f$1:Landroid/widget/LinearLayout;
+.field public final synthetic f$0:Landroid/app/Activity;
 
 
 # direct methods
-.method public synthetic constructor <init>(Landroid/widget/LinearLayout;Landroid/widget/LinearLayout;)V
+.method public synthetic constructor <init>(Landroid/app/Activity;)V
     .locals 0
 
     .line 0
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p1, p0, Lcom/drivedeck/rear/DriveDeckUi$$ExternalSyntheticLambda5;->f$0:Landroid/widget/LinearLayout;
-
-    iput-object p2, p0, Lcom/drivedeck/rear/DriveDeckUi$$ExternalSyntheticLambda5;->f$1:Landroid/widget/LinearLayout;
+    iput-object p1, p0, Lcom/drivedeck/rear/DriveDeckUi$$ExternalSyntheticLambda5;->f$0:Landroid/app/Activity;
 
     return-void
 .end method
@@ -29,14 +25,12 @@
 
 # virtual methods
 .method public final run()V
-    .locals 2
+    .locals 1
 
     .line 0
-    iget-object v0, p0, Lcom/drivedeck/rear/DriveDeckUi$$ExternalSyntheticLambda5;->f$0:Landroid/widget/LinearLayout;
+    iget-object v0, p0, Lcom/drivedeck/rear/DriveDeckUi$$ExternalSyntheticLambda5;->f$0:Landroid/app/Activity;
 
-    iget-object v1, p0, Lcom/drivedeck/rear/DriveDeckUi$$ExternalSyntheticLambda5;->f$1:Landroid/widget/LinearLayout;
-
-    invoke-static {v0, v1}, Lcom/drivedeck/rear/DriveDeckUi;->lambda$home$3(Landroid/widget/LinearLayout;Landroid/widget/LinearLayout;)V
+    invoke-static {v0}, Lcom/drivedeck/rear/DriveDeckUi;->lambda$home$2(Landroid/app/Activity;)V
 
     return-void
 .end method

@@ -30,7 +30,7 @@
     .line 0
     iget-object v0, p0, Lcom/drivedeck/rear/DriveDeckUi$$ExternalSyntheticLambda2;->f$0:Ljava/lang/Object;
 
-    invoke-static {v0, p1}, Lcom/drivedeck/rear/DriveDeckUi;->lambda$rear$5(Ljava/lang/Object;Landroid/view/View;)V
+    invoke-static {v0, p1}, Lcom/drivedeck/rear/DriveDeckUi;->lambda$rear$8(Ljava/lang/Object;Landroid/view/View;)V
 
     return-void
 .end method

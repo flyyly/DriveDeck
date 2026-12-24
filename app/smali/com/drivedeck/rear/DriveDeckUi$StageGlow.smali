@@ -22,10 +22,10 @@
 .method private constructor <init>()V
     .locals 2
 
-    .line 276
+    .line 472
     invoke-direct {p0}, Landroid/graphics/drawable/Drawable;-><init>()V
 
-    .line 277
+    .line 473
     new-instance v0, Landroid/graphics/Paint;
 
     const/4 v1, 0x1
@@ -40,7 +40,7 @@
 .method synthetic constructor <init>(Lcom/drivedeck/rear/DriveDeckUi$1;)V
     .locals 0
 
-    .line 276
+    .line 472
     invoke-direct {p0}, Lcom/drivedeck/rear/DriveDeckUi$StageGlow;-><init>()V
 
     return-void
@@ -51,7 +51,7 @@
 .method public draw(Landroid/graphics/Canvas;)V
     .locals 12
 
-    .line 279
+    .line 475
     invoke-virtual {p0}, Lcom/drivedeck/rear/DriveDeckUi$StageGlow;->getBounds()Landroid/graphics/Rect;
 
     move-result-object v0
@@ -80,13 +80,13 @@
 
     goto :goto_0
 
-    .line 280
+    .line 476
     :cond_0
     const v3, -0xf4dada
 
     invoke-virtual {p1, v3}, Landroid/graphics/Canvas;->drawColor(I)V
 
-    .line 281
+    .line 477
     iget-object v4, p0, Lcom/drivedeck/rear/DriveDeckUi$StageGlow;->paint:Landroid/graphics/Paint;
 
     new-instance v5, Landroid/graphics/RadialGradient;
@@ -137,12 +137,12 @@
 
     invoke-virtual {v4, v5}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
-    .line 282
+    .line 478
     iget-object v1, p0, Lcom/drivedeck/rear/DriveDeckUi$StageGlow;->paint:Landroid/graphics/Paint;
 
     invoke-virtual {p1, v0, v1}, Landroid/graphics/Canvas;->drawRect(Landroid/graphics/Rect;Landroid/graphics/Paint;)V
 
-    .line 283
+    .line 479
     iget v1, v0, Landroid/graphics/Rect;->top:I
 
     int-to-float v1, v1
@@ -153,7 +153,7 @@
 
     add-float v5, v1, v2
 
-    .line 284
+    .line 480
     iget-object v1, p0, Lcom/drivedeck/rear/DriveDeckUi$StageGlow;->paint:Landroid/graphics/Paint;
 
     new-instance v3, Landroid/graphics/LinearGradient;
@@ -182,7 +182,7 @@
 
     invoke-virtual {v1, v3}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
-    .line 285
+    .line 481
     iget v1, v0, Landroid/graphics/Rect;->left:I
 
     int-to-float v4, v1
@@ -201,17 +201,17 @@
 
     invoke-virtual/range {v3 .. v8}, Landroid/graphics/Canvas;->drawRect(FFFFLandroid/graphics/Paint;)V
 
-    .line 286
+    .line 482
     iget-object p1, p0, Lcom/drivedeck/rear/DriveDeckUi$StageGlow;->paint:Landroid/graphics/Paint;
 
     const/4 v0, 0x0
 
     invoke-virtual {p1, v0}, Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;
 
-    .line 287
+    .line 483
     return-void
 
-    .line 279
+    .line 475
     :cond_1
     :goto_0
     return-void
@@ -228,7 +228,7 @@
 .method public getOpacity()I
     .locals 1
 
-    .line 290
+    .line 486
     const/4 v0, -0x1
 
     return v0
@@ -237,13 +237,13 @@
 .method public setAlpha(I)V
     .locals 0
 
-    .line 288
+    .line 484
     return-void
 .end method
 
 .method public setColorFilter(Landroid/graphics/ColorFilter;)V
     .locals 0
 
-    .line 289
+    .line 485
     return-void
 .end method

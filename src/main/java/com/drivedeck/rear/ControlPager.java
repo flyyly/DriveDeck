@@ -1,7 +1,6 @@
 package com.drivedeck.rear;
 
 import android.app.Activity;
-import android.app.AlertDialog;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.content.res.ColorStateList;
@@ -10,12 +9,9 @@ import android.graphics.BitmapFactory;
 import android.view.Gravity;
 import android.view.MotionEvent;
 import android.view.View;
-import android.widget.ArrayAdapter;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.Spinner;
-import android.widget.TextView;
 import android.widget.Toast;
 import java.io.InputStream;
 import java.util.List;
@@ -24,35 +20,51 @@ import java.util.Map;
 import java.util.HashMap;
 
 /** Two configurable pages. Icons are the original OEM UI artwork supplied with the reference APK. */
-public final class ControlPager extends LinearLayout {
+public final class ControlPager extends FrameLayout {
     private static final String[] KEYS={"lock","trunk","find","air","unlock","window","charge","flash"};
     private static final String[] TITLES={"车锁","后备箱","寻车","空调","解锁","车窗","充电","闪灯"};
     private final FrameLayout root;
     private final Map<String,Bitmap> images=new HashMap<>();
     private int page;
     private float touchX,touchY;
-    private boolean swiping;
+    private boolean swiping, animating;
+    private int direction;
+    private final LinearLayout[] rows=new LinearLayout[2];
+    private final String[] lastState={"",""};
     boolean forwarded;
-    private String lastState="";
 
-    ControlPager(FrameLayout root){super(root.getContext());this.root=root;setOrientation(HORIZONTAL);setGravity(Gravity.CENTER);setTag("deck-controls");setClickable(true);}
+    ControlPager(FrameLayout root){
+        super(root.getContext());this.root=root;
+        setTag("deck-controls");setClickable(true);setClipChildren(true);
+        for(int i=0;i<2;i++){
+            rows[i]=new LinearLayout(getContext());
+            rows[i].setOrientation(LinearLayout.HORIZONTAL);
+            rows[i].setGravity(Gravity.CENTER);
+            addView(rows[i],new FrameLayout.LayoutParams(-1,-1));
+            rows[i].setVisibility(i==page?VISIBLE:INVISIBLE);
+        }
+    }
     private static SharedPreferences prefs(Context context){return context.getSharedPreferences("deck_buttons",Context.MODE_PRIVATE);}
     private static int index(String key){for(int i=0;i<KEYS.length;i++)if(KEYS[i].equals(key))return i;return 0;}
     private static String slot(Context context,int idx){String value=prefs(context).getString("slot"+idx,KEYS[idx]);for(String key:KEYS)if(key.equals(value))return value;return KEYS[idx];}
 
     static void configure(Activity context){
-        LinearLayout content=new LinearLayout(context);content.setOrientation(VERTICAL);int p=DriveDeckUi.dp(context,17);content.setPadding(p,p,p,p);
-        Spinner[] fields=new Spinner[8];
-        for(int i=0;i<8;i++){
-            if(i%4==0){TextView heading=new TextView(context);heading.setText(i==0?"第一页":"第二页 · 左右滑动切换");heading.setTextColor(0xff74d9c4);heading.setTextSize(15);heading.setPadding(0,p/2,0,p/2);content.addView(heading);}
-            LinearLayout row=new LinearLayout(context);row.setGravity(Gravity.CENTER_VERTICAL);
-            TextView label=new TextView(context);label.setText("位置 "+(i%4+1));label.setTextColor(0xffd6e3e7);row.addView(label,new LinearLayout.LayoutParams(0,-2,1));
-            Spinner spinner=new Spinner(context);ArrayAdapter<String> adapter=new ArrayAdapter<>(context,android.R.layout.simple_spinner_dropdown_item,TITLES);spinner.setAdapter(adapter);spinner.setSelection(index(slot(context,i)));fields[i]=spinner;row.addView(spinner,new LinearLayout.LayoutParams(0,DriveDeckUi.dp(context,40),2));content.addView(row);
-        }
-        android.widget.ScrollView scroll=new android.widget.ScrollView(context);scroll.addView(content);
-        new AlertDialog.Builder(context).setTitle("背屏按钮设置").setView(scroll).setNegativeButton("取消",null).setPositiveButton("保存",(dialog,which)->{
-            SharedPreferences.Editor editor=prefs(context).edit();for(int i=0;i<8;i++)editor.putString("slot"+i,KEYS[fields[i].getSelectedItemPosition()]);editor.apply();Toast.makeText(context,"背屏按钮已保存",Toast.LENGTH_SHORT).show();
-        }).show();
+        DriveDeckUi.showButtonEditor(context);
+    }
+
+    static String title(int idx){return TITLES[idx];}
+    static String key(int idx){return KEYS[idx];}
+    static int count(){return KEYS.length;}
+    static int selection(Context context,int idx){return index(slot(context,idx));}
+    static void save(Context context,int[] choices){
+        SharedPreferences.Editor editor=prefs(context).edit();
+        for(int i=0;i<choices.length;i++)editor.putString("slot"+i,KEYS[choices[i]]);
+        editor.apply();
+    }
+    static Bitmap loadIcon(Context context,String key){
+        try(InputStream in=context.getAssets().open("vw-controls/"+key+".png")){
+            return BitmapFactory.decodeStream(in);
+        }catch(Exception ignored){return null;}
     }
 
     private String semantic(Object button) throws ReflectiveOperationException{
@@ -79,21 +91,50 @@ public final class ControlPager extends LinearLayout {
     }
 
     private Bitmap icon(String key){
-        if(!images.containsKey(key)){try(InputStream in=getContext().getAssets().open("vw-controls/"+key+".png")){images.put(key,BitmapFactory.decodeStream(in));}catch(Exception ignored){}}
+        if(!images.containsKey(key))images.put(key,loadIcon(getContext(),key));
         return images.get(key);
+    }
+
+    private int color(String key,List<?> actions,int mapped){
+        if(!key.equals("air"))return 0xffe0f1eb;
+        String mode=VwLiveBridge.climate(root);
+        if(mode.isEmpty()&&mapped>=0){
+            try{mode=VwLiveBridge.climateMode(String.valueOf(DriveDeckUi.field(actions.get(mapped),"label")));}catch(Exception ignored){}
+        }
+        if(mode.equals("heat"))return 0xffffa45b;
+        if(mode.equals("cool"))return 0xff63b8ff;
+        return 0xffe0f1eb;
     }
 
     void update(){
         try{
-            List<?> actions=(List<?>)DriveDeckUi.field(root,"allControls");StringBuilder state=new StringBuilder().append(page);
-            int[] mapped=new int[4];boolean[] available=new boolean[4];String[] keys=new String[4];
-            for(int i=0;i<4;i++){keys[i]=slot(getContext(),page*4+i);mapped[i]=actualIndex(keys[i],actions);available[i]=keys[i].equals("refresh")||(mapped[i]>=0&&(Boolean)DriveDeckUi.field(actions.get(mapped[i]),"enabled"))||VwLiveBridge.available(root,keys[i]);state.append('|').append(keys[i]).append(':').append(available[i]);}
-            if(state.toString().equals(lastState)&&getChildCount()==4)return;
-            lastState=state.toString();removeAllViews();
-            for(int i=0;i<4;i++){
-                String key=keys[i];ImageView iconView=new ImageView(getContext());iconView.setImageBitmap(icon(key));iconView.setImageTintList(ColorStateList.valueOf(0xffe0f1eb));iconView.setScaleType(ImageView.ScaleType.FIT_CENTER);iconView.setAlpha(available[i]?1f:.52f);iconView.setContentDescription(TITLES[index(key)]);
-                int pad=Math.round(getHeight()*.24f);if(pad<=0)pad=DriveDeckUi.dp(getContext(),6);iconView.setPadding(pad,pad,pad,pad);
-                iconView.setOnClickListener(v->activate(key));addView(iconView,new LinearLayout.LayoutParams(0,-1,1));
+            List<?> actions=(List<?>)DriveDeckUi.field(root,"allControls");
+            for(int p=0;p<2;p++){
+                StringBuilder state=new StringBuilder();
+                boolean[] available=new boolean[4];
+                String[] keys=new String[4];
+                int[] colors=new int[4];
+                for(int i=0;i<4;i++){
+                    keys[i]=slot(getContext(),p*4+i);
+                    int mapped=actualIndex(keys[i],actions);
+                    available[i]=(mapped>=0&&(Boolean)DriveDeckUi.field(actions.get(mapped),"enabled"))||VwLiveBridge.available(root,keys[i]);
+                    colors[i]=color(keys[i],actions,mapped);
+                    state.append('|').append(keys[i]).append(':').append(available[i]).append(':').append(colors[i]);
+                }
+                LinearLayout row=rows[p];
+                if(state.toString().equals(lastState[p])&&row.getChildCount()==4)continue;
+                lastState[p]=state.toString();row.removeAllViews();
+                for(int i=0;i<4;i++){
+                    String key=keys[i];
+                    ImageView iconView=new ImageView(getContext());
+                    iconView.setImageBitmap(icon(key));iconView.setImageTintList(ColorStateList.valueOf(colors[i]));
+                    iconView.setScaleType(ImageView.ScaleType.FIT_CENTER);iconView.setAlpha(1f);
+                    iconView.setContentDescription(TITLES[index(key)]+(available[i]?"":"，暂不可用"));
+                    int pad=Math.round(getHeight()*.24f);if(pad<=0)pad=DriveDeckUi.dp(getContext(),6);
+                    iconView.setPadding(pad,pad,pad,pad);
+                    iconView.setOnClickListener(v->{if(!animating&&!swiping){v.performHapticFeedback(android.view.HapticFeedbackConstants.CONTEXT_CLICK);activate(key);}});
+                    row.addView(iconView,new LinearLayout.LayoutParams(0,-1,1));
+                }
             }
         }catch(Exception error){android.util.Log.w("DriveDeck","control pager",error);}
     }
@@ -110,14 +151,57 @@ public final class ControlPager extends LinearLayout {
     }
 
     @Override public boolean onInterceptTouchEvent(MotionEvent event){
-        if(event.getActionMasked()==MotionEvent.ACTION_DOWN){touchX=event.getX();touchY=event.getY();swiping=false;return false;}
-        if(event.getActionMasked()==MotionEvent.ACTION_MOVE&&Math.abs(event.getX()-touchX)>Math.max(20,getWidth()*.06f)&&Math.abs(event.getX()-touchX)>Math.abs(event.getY()-touchY)){swiping=true;return true;}
+        if(animating)return true;
+        if(event.getActionMasked()==MotionEvent.ACTION_DOWN){
+            touchX=event.getX();touchY=event.getY();swiping=false;direction=0;return false;
+        }
+        if(event.getActionMasked()==MotionEvent.ACTION_MOVE&&Math.abs(event.getX()-touchX)>android.view.ViewConfiguration.get(getContext()).getScaledTouchSlop()&&Math.abs(event.getX()-touchX)>Math.abs(event.getY()-touchY)){
+            swiping=true;drag(event.getX()-touchX);return true;
+        }
         return false;
     }
-    @Override public boolean onTouchEvent(MotionEvent event){
-        if(event.getActionMasked()==MotionEvent.ACTION_DOWN){touchX=event.getX();touchY=event.getY();return true;}
-        if(event.getActionMasked()==MotionEvent.ACTION_UP&&Math.abs(event.getX()-touchX)>Math.max(20,getWidth()*.06f)){page=1-page;lastState="";update();android.util.Log.i("DriveDeck","control page "+page);swiping=false;return true;}
-        return true;
+
+    private void drag(float distance){
+        int width=getWidth();if(width<=0)return;
+        direction=distance<0?1:-1;
+        float offset=Math.max(-width,Math.min(width,distance));
+        LinearLayout active=rows[page],next=rows[1-page];
+        next.setVisibility(VISIBLE);
+        active.setTranslationX(offset);
+        next.setTranslationX(offset+direction*width);
     }
-    @Override protected void onSizeChanged(int w,int h,int ow,int oh){super.onSizeChanged(w,h,ow,oh);if(h!=oh){lastState="";post(this::update);}}
+
+    private void settle(boolean change){
+        if(!swiping)return;
+        final int old=page,next=1-page;
+        final float edge=direction*getWidth();
+        animating=true;swiping=false;
+        android.view.animation.DecelerateInterpolator easing=new android.view.animation.DecelerateInterpolator(1.5f);
+        rows[old].animate().translationX(change?-edge:0).setDuration(240).setInterpolator(easing).start();
+        rows[next].animate().translationX(change?0:edge).setDuration(240).setInterpolator(easing).withEndAction(()->{
+            if(change){page=next;android.util.Log.i("DriveDeck","control page "+page);}
+            rows[page].setTranslationX(0);rows[page].setVisibility(VISIBLE);
+            rows[1-page].setVisibility(INVISIBLE);rows[1-page].setTranslationX(0);
+            animating=false;direction=0;update();
+        }).start();
+    }
+
+    @Override public boolean onTouchEvent(MotionEvent event){
+        if(animating)return true;
+        switch(event.getActionMasked()){
+            case MotionEvent.ACTION_DOWN: touchX=event.getX();touchY=event.getY();swiping=false;return true;
+            case MotionEvent.ACTION_MOVE:
+                if(swiping||Math.abs(event.getX()-touchX)>android.view.ViewConfiguration.get(getContext()).getScaledTouchSlop()){
+                    swiping=true;drag(event.getX()-touchX);
+                }return true;
+            case MotionEvent.ACTION_UP:
+                settle(Math.abs(event.getX()-touchX)>Math.max(20,getWidth()*.10f));return true;
+            case MotionEvent.ACTION_CANCEL: settle(false);return true;
+            default:return true;
+        }
+    }
+    @Override protected void onSizeChanged(int w,int h,int ow,int oh){
+        super.onSizeChanged(w,h,ow,oh);
+        if(h!=oh){lastState[0]="";lastState[1]="";post(this::update);}
+    }
 }

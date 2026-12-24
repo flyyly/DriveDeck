@@ -36,7 +36,7 @@
 
     iget-boolean v1, p0, Lcom/drivedeck/rear/VwLiveBridge$$ExternalSyntheticLambda0;->f$1:Z
 
-    invoke-static {v0, v1}, Lcom/drivedeck/rear/VwLiveBridge;->lambda$execute$6(Landroid/widget/FrameLayout;Z)V
+    invoke-static {v0, v1}, Lcom/drivedeck/rear/VwLiveBridge;->lambda$execute$5(Landroid/widget/FrameLayout;Z)V
 
     return-void
 .end method
