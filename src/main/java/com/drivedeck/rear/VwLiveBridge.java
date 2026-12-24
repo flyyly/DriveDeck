@@ -12,15 +12,22 @@ import java.lang.reflect.Method;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Consumer;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import android.view.Display;
 
 /** Reads the OEM vehicle page using the existing authorized Shizuku UI service. No vehicle network API is used. */
 final class VwLiveBridge {
     private static final String PACKAGE=VwWidgetAdapter.PACKAGE;
     private static volatile Snapshot snapshot;
-    private static volatile boolean busy, actionInProgress;
+    private static boolean busy,actionInProgress;
     private static final android.os.Handler MAIN=new android.os.Handler(android.os.Looper.getMainLooper());
-    private static long lastRead,lastWake,lastClimateRead;
-    private static final String[] SUPPORTED={"lock","unlock","window","trunk","find","flash","air","charge"};
+    private static final ExecutorService WORKER=Executors.newSingleThreadExecutor(r->new Thread(r,"deck-car-io"));
+    static final long POLL_INTERVAL=12000;
+    private static final long CLIMATE_INTERVAL=45000;
+    private static long lastRead,lastWake;
+    private static volatile long lastClimateProbe;
+    private static Method shellHelper;
     private static final class Snapshot {
         final int display;
         final JSONObject data;
@@ -30,15 +37,22 @@ final class VwLiveBridge {
     }
     private VwLiveBridge(){}
     private static Object helper(Context context,String... args)throws Exception{
-        Class<?> type=Class.forName("com.drivedeck.rear.Shizuku");Method m=type.getDeclaredMethod("helper",Context.class,String[].class);m.setAccessible(true);return m.invoke(null,context.getApplicationContext(),args);
+        if(shellHelper==null){
+            Class<?> type=Class.forName("com.drivedeck.rear.Shizuku");
+            shellHelper=type.getDeclaredMethod("helper",Context.class,String[].class);
+            shellHelper.setAccessible(true);
+        }
+        return shellHelper.invoke(null,context.getApplicationContext(),args);
     }
     private static String output(Object result)throws Exception{return (String)DriveDeckUi.field(result,"out");}
     private static boolean success(Object result)throws Exception{return ((Integer)DriveDeckUi.field(result,"code"))==0;}
-    private static boolean isTarget(FrameLayout root){try{return PACKAGE.equals(DriveDeckUi.call(DriveDeckUi.field(root,"panel"),"castPackage",new Class<?>[0]));}catch(Exception e){return false;}}
+    static boolean isTarget(FrameLayout root){try{return PACKAGE.equals(DriveDeckUi.call(DriveDeckUi.field(root,"panel"),"castPackage",new Class<?>[0]));}catch(Exception e){return false;}}
     private static int display(Object panel){try{Object waker=DriveDeckUi.field(panel,"waker");Object display=DriveDeckUi.field(waker,"display");return display==null?-1:(Integer)DriveDeckUi.field(display,"id");}catch(Exception e){return -1;}}
     private static Snapshot read(Context context,int display)throws Exception{
         if(display<0)return null;
-        boolean detail=display>1&&SystemClock.elapsedRealtime()-lastClimateRead>=15000;
+        long now=SystemClock.elapsedRealtime();
+        boolean detail=display>1&&now-lastClimateProbe>=CLIMATE_INTERVAL;
+        if(detail)lastClimateProbe=now;
         Object result=detail?helper(context,"vw-read",Integer.toString(display),"climate"):helper(context,"vw-read",Integer.toString(display));if(!success(result)){Log.d("DriveDeckVW","read display "+display+" unavailable: "+DriveDeckUi.field(result,"code"));return null;}
         String value=output(result);int start=value.indexOf("OK:{");if(start<0)return null;
         JSONObject tree=new JSONObject(value.substring(start+3).trim());
@@ -50,46 +64,56 @@ final class VwLiveBridge {
         Snapshot prior=snapshot;
         boolean sameSession=prior!=null&&prior.display==display;
         double target=tree.optDouble("targetTemp",Double.NaN),cabin=tree.optDouble("cabinTemp",Double.NaN);
-        boolean targetChanged=sameSession&&tree.has("targetTemp")&&target!=prior.data.optDouble("targetTemp",Double.NaN);
-        if("on".equals(power)){
-            if(detail&&!mode.isEmpty())lastClimateRead=SystemClock.elapsedRealtime();
-            else if(targetChanged)lastClimateRead=0;
-            if(mode.isEmpty()&&!targetChanged&&sameSession&&SystemClock.elapsedRealtime()-lastClimateRead<15000)mode=prior.data.optString("climate");
+        if(!"on".equals(power)&&!"off".equals(power)&&sameSession){
+            power=prior.data.optString("climatePower");
+            if(mode.isEmpty())mode=prior.data.optString("climate");
+        }
+        if("on".equals(power)&&mode.isEmpty()){
+            if(sameSession&&Double.compare(target,prior.data.optDouble("targetTemp",Double.NaN))==0)
+                mode=prior.data.optString("climate");
             if(mode.isEmpty()&&Double.isFinite(target)&&Double.isFinite(cabin)){
                 if(target-cabin>0.5)mode="heat";else if(cabin-target>0.5)mode="cool";
             }
-        }else if("off".equals(power)){mode="";lastClimateRead=0;}
-        else if(sameSession&&SystemClock.elapsedRealtime()-prior.time<12000){
-            mode=prior.data.optString("climate");power=prior.data.optString("climatePower");
         }
-        JSONObject resultData=new JSONObject().put("range",range).put("unit",unit).put("readings",facts).put("climate",mode).put("climatePower",power).put("updated","");
-        for(String name:new String[]{"doorUnlocked","windowOpen","trunkOpen","targetTemp","cabinTemp"})if(tree.has(name))resultData.put(name,tree.get(name));
+        if("off".equals(power))mode="";
+        JSONObject resultData=new JSONObject().put("range",range).put("unit",unit).put("readings",facts)
+                .put("climate",mode).put("climatePower",power).put("updated","");
+        for(String name:new String[]{"doorUnlocked","windowOpen","trunkOpen","targetTemp","cabinTemp"}){
+            if(tree.has(name))resultData.put(name,tree.get(name));
+            else if(sameSession&&prior.data.has(name))resultData.put(name,prior.data.get(name));
+        }
         return new Snapshot(display,resultData,available);
     }
     static JSONObject data(FrameLayout root){Snapshot s=snapshot;return isTarget(root)&&s!=null&&SystemClock.elapsedRealtime()-s.time<60000?s.data:null;}
-    static boolean available(FrameLayout root,String key){Snapshot s=snapshot;return isTarget(root)&&s!=null&&SystemClock.elapsedRealtime()-s.time<12000&&Boolean.TRUE.equals(s.available.get(key));}
+    static boolean available(FrameLayout root,String key){Snapshot s=snapshot;return isTarget(root)&&s!=null&&SystemClock.elapsedRealtime()-s.time<POLL_INTERVAL*2&&Boolean.TRUE.equals(s.available.get(key));}
     static boolean supports(FrameLayout root,String key){
-        if(!isTarget(root))return false;
-        for(String supported:SUPPORTED)if(supported.equals(key))return true;
-        return false;
+        return isTarget(root)&&VwLiveCommand.supports(key);
     }
     static boolean unlocked(FrameLayout root){
         JSONObject data=data(root);return data!=null&&data.optBoolean("doorUnlocked");
     }
-    static void refresh(FrameLayout root){lastRead=0;lastClimateRead=0;poll(root);}
+    static void refresh(FrameLayout root){lastRead=0;lastClimateProbe=0;poll(root);}
     static void poll(FrameLayout root){
-        if(!isTarget(root)||busy||actionInProgress||SystemClock.elapsedRealtime()-lastRead<5000)return;
+        Display screen=root.getDisplay();
+        if(!root.isAttachedToWindow()||!root.isShown()||screen==null||screen.getState()!=Display.STATE_ON
+                ||!isTarget(root)||busy||actionInProgress||SystemClock.elapsedRealtime()-lastRead<POLL_INTERVAL)return;
         lastRead=SystemClock.elapsedRealtime();busy=true;
-        new Thread(()->{
+        WORKER.execute(()->{
             Snapshot found=null;
             try{Object panel=DriveDeckUi.field(root,"panel");int hidden=display(panel);found=read(root.getContext(),hidden);if(found==null)found=read(root.getContext(),0);}catch(Exception error){Log.w("DriveDeckVW","read official vehicle screen",error);}
             final Snapshot reading=found;
             MAIN.post(()->{
-                busy=false;if(!root.isAttachedToWindow()||!isTarget(root))return;
-                if(reading!=null){snapshot=reading;Log.i("DriveDeckVW","official UI readings available; actions="+reading.available.keySet().size());DriveDeckUi.afterUpdate(root,null);}
-                else if(SystemClock.elapsedRealtime()-lastWake>20000){lastWake=SystemClock.elapsedRealtime();try{Object panel=DriveDeckUi.field(root,"panel"),waker=DriveDeckUi.field(panel,"waker");DriveDeckUi.call(waker,"wake",new Class<?>[]{String.class,Consumer.class},PACKAGE,(Consumer<Boolean>)ok->{if(ok){lastRead=0;MAIN.postDelayed(()->{if(root.isAttachedToWindow())poll(root);},1500);}});}catch(Exception ex){Log.w("DriveDeckVW","prepare official background page",ex);}}
+                busy=false;if(!root.isAttachedToWindow()||!isTarget(root)||actionInProgress)return;
+                if(reading!=null){
+                    snapshot=reading;
+                    Log.i("DriveDeckVW","official UI readings available; actions="+reading.available.keySet().size());
+                    DriveDeckUi.afterUpdate(root,null);
+                    try{DriveDeckUi.homeData((android.app.Activity)DriveDeckUi.field(root,"panel"));}
+                    catch(ReflectiveOperationException error){Log.w("DriveDeckVW","update front vehicle status",error);}
+                }
+                else if(SystemClock.elapsedRealtime()-lastWake>45000){lastWake=SystemClock.elapsedRealtime();try{Object panel=DriveDeckUi.field(root,"panel"),waker=DriveDeckUi.field(panel,"waker");DriveDeckUi.call(waker,"wake",new Class<?>[]{String.class,Consumer.class},PACKAGE,(Consumer<Boolean>)ok->{if(ok){lastRead=0;MAIN.postDelayed(()->{if(root.isAttachedToWindow())poll(root);},1500);}});}catch(Exception ex){Log.w("DriveDeckVW","prepare official background page",ex);}}
             });
-        },"deck-car-read").start();
+        });
     }
     static String climate(FrameLayout root){
         JSONObject data=data(root);return data==null?"":data.optString("climate");
@@ -107,8 +131,9 @@ final class VwLiveBridge {
     static boolean active(FrameLayout root,String key){
         JSONObject data=data(root);if(data==null)return false;
         switch(key){
-            case "air":return "on".equals(data.optString("climatePower"));
-            case "lock":case "unlock":return data.optBoolean("doorUnlocked");
+            case "warm":return "heat".equals(data.optString("climate"));
+            case "cool":return "cool".equals(data.optString("climate"));
+            case "lock":return data.optBoolean("doorUnlocked");
             case "window":return data.optBoolean("windowOpen");
             case "trunk":return data.optBoolean("trunkOpen");
             default:return false;
@@ -134,8 +159,6 @@ final class VwLiveBridge {
     private static void execute(FrameLayout root,String key){
         if(!supports(root,key)||actionInProgress)return;
         actionInProgress=true;ControlPager.feedback(root,key,"pending","正在执行车控");
-        Snapshot current=snapshot;
-        if(current!=null&&current.display==0){prepareAction(root,key);return;}
         executeOnce(root,key,true);
     }
 
@@ -143,20 +166,18 @@ final class VwLiveBridge {
         try{
             Object panel=DriveDeckUi.field(root,"panel"),waker=DriveDeckUi.field(panel,"waker");
             DriveDeckUi.call(waker,"wake",new Class<?>[]{String.class,Consumer.class},PACKAGE,(Consumer<Boolean>)ok->{
-                if(ok&&root.isAttachedToWindow())MAIN.postDelayed(()->executeOnce(root,key,false),1000);
+                if(ok&&root.isAttachedToWindow())executeOnce(root,key,false);
                 else finishAction(root,key,-1,null);
             });
         }catch(Exception error){Log.w("DriveDeckVW","prepare car action",error);finishAction(root,key,-1,null);}
     }
 
     private static void executeOnce(FrameLayout root,String key,boolean retryBeforeTouch){
-        new Thread(()->{
+        WORKER.execute(()->{
             JSONObject response=null;int display=-1;
             try{
-                // The reader and action share the accessibility connection.
-                for(int i=0;busy&&i<50;i++)SystemClock.sleep(100);
                 Object panel=DriveDeckUi.field(root,"panel");display=display(panel);
-                if(!busy&&display>1)response=command(root,"vw-action",display,key);
+                if(display>1&&root.isAttachedToWindow())response=command(root,"vw-action",display,key);
             }catch(Exception e){Log.w("DriveDeckVW","official vehicle control",e);}
             final JSONObject result=response;final int actionDisplay=display;
             MAIN.post(()->{
@@ -166,7 +187,7 @@ final class VwLiveBridge {
                 }
                 finishAction(root,key,actionDisplay,result);
             });
-        },"deck-car-action").start();
+        });
     }
 
     private static JSONObject command(FrameLayout root,String operation,int display,String key)throws Exception{
@@ -186,20 +207,33 @@ final class VwLiveBridge {
             if(!displayed)resolveSafety(root,key,display,false);
             return;
         }
-        actionInProgress=false;lastClimateRead=0;lastRead=0;
+        actionInProgress=false;lastRead=0;
+        Snapshot current=snapshot;
+        if(current!=null&&current.display==display&&result!=null&&"success".equals(status)){
+            try{
+                if(result.has("doorUnlocked"))current.data.put("doorUnlocked",result.getBoolean("doorUnlocked"));
+                if(result.has("active")&&"window".equals(key))current.data.put("windowOpen",result.getBoolean("active"));
+                if(result.has("active")&&"trunk".equals(key))current.data.put("trunkOpen",result.getBoolean("active"));
+                if(("warm".equals(key)||"cool".equals(key))&&result.has("active")){
+                    boolean active=result.getBoolean("active");
+                    current.data.put("climate",active?("warm".equals(key)?"heat":"cool"):"");
+                    current.data.put("climatePower",active?"on":"off");
+                }
+            }catch(org.json.JSONException error){Log.w("DriveDeckVW","update confirmed state",error);}
+        }
         if(root.isAttachedToWindow()){
             ControlPager.feedback(root,key,status,message);
-            poll(root);
+            DriveDeckUi.afterUpdate(root,null);
         }
     }
 
     private static void resolveSafety(FrameLayout root,String key,int display,boolean confirm){
         ControlPager.feedback(root,key,confirm?"pending":"cancelled",confirm?"正在执行":"已取消");
-        new Thread(()->{
+        WORKER.execute(()->{
             JSONObject response=null;
             try{response=command(root,confirm?"vw-confirm":"vw-cancel",display,key);}
             catch(Exception error){Log.w("DriveDeckVW","official safety reply",error);}
             final JSONObject result=response;MAIN.post(()->finishAction(root,key,display,result));
-        },"deck-car-confirm").start();
+        });
     }
 }

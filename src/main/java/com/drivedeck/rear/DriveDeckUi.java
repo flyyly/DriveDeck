@@ -41,14 +41,62 @@ import java.util.List;
 
 /** The redesigned surfaces keep the existing approved vehicle-widget and projection actions. */
 public final class DriveDeckUi {
-    private static final int BG = 0xff0a1016;
-    private static final int CARD = 0xff131d26;
-    private static final int LINE = 0xff2c3c49;
-    private static final int TEAL = 0xff68e1c5;
-    private static final int WHITE = 0xfff1f6f7;
-    private static final int MUTED = 0xffa5b6c1;
+    private static final int BG = 0xff111111;
+    private static final int CARD = 0xff1c1c1c;
+    private static final int LINE = 0xff343434;
+    private static final int GOLD = 0xffefd184;
+    private static final int WHITE = 0xfff5f3ef;
+    private static final int MUTED = 0xffaaa9a6;
     private static final String VW = "com.dssomobile.oneApp";
     private static final String VW_PROVIDER = "com.dssomobile.oneapp.app.app.cea_mm_widget.widget.cea_mm.widget_provider.";
+
+    private static final android.os.Handler MAIN=new android.os.Handler(android.os.Looper.getMainLooper());
+    private static long lastRearRecovery;
+
+    /** Recover a lost app surface without taking focus away from the system rear screen. */
+    public static void rearDestroyed(Activity screen,Activity panel){
+        if(panel==null)return;
+        try{
+            if(field(panel,"rear")!=screen)return;
+            setField(panel,"rear",null);
+            recoverRear(panel,1800);
+        }catch(ReflectiveOperationException error){Log.w("DriveDeck","disconnect rear surface",error);}
+    }
+
+    public static void rearStaged(Activity panel){recoverRear(panel,6000);}
+
+    public static void rearWoke(Activity panel){
+        try{
+            if(field(panel,"rear")==null){
+                recoverRear(panel,1800);
+            }else{
+                FrameLayout root=(FrameLayout)field(panel,"staticView");
+                if(root!=null)VwLiveBridge.poll(root);
+            }
+        }catch(ReflectiveOperationException error){Log.w("DriveDeck","handle rear display wake",error);}
+    }
+
+    private static void recoverRear(Activity panel,long delay){
+        MAIN.postDelayed(()->{
+            if(panel.isDestroyed()||panel.isFinishing())return;
+            try{
+                if(!(Boolean)field(panel,"running")||(Boolean)field(panel,"staging")
+                        ||(Boolean)field(panel,"rearHomeRequested")||field(panel,"rear")!=null)return;
+                android.hardware.display.DisplayManager displays=panel.getSystemService(android.hardware.display.DisplayManager.class);
+                android.view.Display rear=displays.getDisplay(1);
+                long now=android.os.SystemClock.elapsedRealtime();
+                if(rear==null||rear.getState()!=android.view.Display.STATE_ON||now-lastRearRecovery<15000)return;
+                Class<?> shizuku=Class.forName("com.drivedeck.rear.Shizuku");
+                java.lang.reflect.Method granted=shizuku.getDeclaredMethod("granted");
+                granted.setAccessible(true);
+                if(!(Boolean)granted.invoke(null))return;
+                lastRearRecovery=now;
+                setField(panel,"running",false);
+                call(panel,"start",new Class<?>[0]);
+                Log.i("DriveDeck","restarting lost rear surface");
+            }catch(ReflectiveOperationException|RuntimeException error){Log.w("DriveDeck","recover rear surface",error);}
+        },delay);
+    }
 
     private DriveDeckUi() {}
 
@@ -156,12 +204,12 @@ public final class DriveDeckUi {
             mainCard.setTag("deck-vehicle");mainCard.setBackground(shape(CARD,LINE,dp(panel,24)));
             root.addView(mainCard,new LinearLayout.LayoutParams(-1,-2));
             TextView preset=(TextView)name;preset.setTextColor(WHITE);preset.setTextSize(25);
-            ((TextView)field(panel,"homeState")).setTextColor(TEAL);
+            ((TextView)field(panel,"homeState")).setTextColor(GOLD);
             ((View)field(panel,"homeDetail")).setVisibility(View.GONE);
             View modes=(View)field(panel,"mode3d");
             if(modes.getParent() instanceof View)((View)modes.getParent()).setVisibility(View.GONE);
             TextView primary=(TextView)field(panel,"actionButton");
-            primary.setTextColor(BG);primary.setBackground(shape(TEAL,0,dp(panel,14)));
+            primary.setTextColor(BG);primary.setBackground(shape(GOLD,0,dp(panel,14)));
             primary.setOnClickListener(v->{
                 if(!shizukuGranted(panel)){selectTab(panel,true);return;}
                 try{
@@ -239,7 +287,7 @@ public final class DriveDeckUi {
         NavGlyph(Context context,boolean gear){super(context);this.gear=gear;}
         @Override protected void onDraw(Canvas c){
             super.onDraw(c);c.save();c.scale(getWidth()/24f,getHeight()/24f);
-            paint.setColor(isSelected()?TEAL:MUTED);paint.setStyle(Paint.Style.STROKE);paint.setStrokeWidth(1.7f);paint.setStrokeCap(Paint.Cap.ROUND);paint.setStrokeJoin(Paint.Join.ROUND);
+            paint.setColor(isSelected()?GOLD:MUTED);paint.setStyle(Paint.Style.STROKE);paint.setStrokeWidth(1.7f);paint.setStrokeCap(Paint.Cap.ROUND);paint.setStrokeJoin(Paint.Join.ROUND);
             if(gear){
                 android.graphics.Path outline=new android.graphics.Path();
                 for(int i=0;i<32;i++){double angle=i*Math.PI/16;float r=(i%4==0||i%4==3)?9.5f:7.5f;float x=12+(float)Math.cos(angle)*r,y=12+(float)Math.sin(angle)*r;if(i==0)outline.moveTo(x,y);else outline.lineTo(x,y);}
@@ -265,7 +313,7 @@ public final class DriveDeckUi {
             if(status==null||button==null)return;
             boolean installed=shizukuFlag("installed",new Class<?>[]{Context.class},panel);
             boolean granted=shizukuGranted(panel),alive=shizukuFlag("alive",new Class<?>[0]);
-            status.setText(granted?"已授权":!installed?"未安装":alive?"待授权":"服务未启动");status.setTextColor(granted?TEAL:MUTED);
+            status.setText(granted?"已授权":!installed?"未安装":alive?"待授权":"服务未启动");status.setTextColor(granted?GOLD:MUTED);
             button.setText(granted?"已连接":!installed?"下载 Shizuku":alive?"授权 Shizuku":"打开 Shizuku");
             button.setEnabled(!granted);button.setAlpha(granted?.65f:1f);
         }catch(Exception e){Log.w("DriveDeck","authorization status",e);}
@@ -288,8 +336,8 @@ public final class DriveDeckUi {
                 nav.setVisibility(View.VISIBLE);
                 for(int i=0;i<2;i++){
                     LinearLayout item=(LinearLayout)nav.getChildAt(i);
-                    boolean active= settings==(i==1);item.setBackground(shape(active?0xff203b3d:CARD,0,dp(panel,12)));
-                    View glyph=item.getChildAt(0);glyph.setSelected(active);glyph.invalidate();((TextView)item.getChildAt(1)).setTextColor(active?TEAL:MUTED);
+                    boolean active= settings==(i==1);item.setBackground(shape(active?0xff332d20:CARD,0,dp(panel,12)));
+                    View glyph=item.getChildAt(0);glyph.setSelected(active);glyph.invalidate();((TextView)item.getChildAt(1)).setTextColor(active?GOLD:MUTED);
                 }
             }
             FrameLayout.LayoutParams lp=(FrameLayout.LayoutParams)scroll.getLayoutParams();lp.topMargin=0;lp.bottomMargin=dp(panel,86);scroll.setLayoutParams(lp);
@@ -456,11 +504,11 @@ public final class DriveDeckUi {
                     if(index>=apps.size()){row.addView(new View(panel),lp);continue;}
                     VehicleApp app=apps.get(index);
                     LinearLayout tile=column(panel);tile.setGravity(Gravity.CENTER);tile.setPadding(dp(panel,3),dp(panel,8),dp(panel,3),dp(panel,8));
-                    tile.setBackground(shape(app.selected?0xff203b3d:CARD,app.selected?TEAL:LINE,dp(panel,15)));
+                    tile.setBackground(shape(app.selected?0xff332d20:CARD,app.selected?GOLD:LINE,dp(panel,15)));
                     tile.addView(brandBadge(panel,app.pkg,54));
                     TextView label=text(panel,app.name,13,WHITE,true);label.setGravity(Gravity.CENTER);label.setSingleLine(true);
                     add(tile,label,dp(panel,7));
-                    TextView status=text(panel,app.selected?"当前应用":app.installed?(app.preset==null?"待适配":"已安装"):"未安装",11,app.selected?TEAL:MUTED,false);status.setGravity(Gravity.CENTER);
+                    TextView status=text(panel,app.selected?"当前应用":app.installed?(app.preset==null?"待适配":"已安装"):"未安装",11,app.selected?GOLD:MUTED,false);status.setGravity(Gravity.CENTER);
                     add(tile,status,dp(panel,4));
                     tile.setContentDescription(app.name+" "+status.getText());
                     if(app.installed&&app.preset!=null){
@@ -541,12 +589,12 @@ public final class DriveDeckUi {
                 final AppWidgetProviderInfo widget=entry.getValue();
                 boolean selected=current!=null&&current.provider.equals(widget.provider);
                 LinearLayout card=new LinearLayout(panel);card.setGravity(Gravity.CENTER_VERTICAL);int pad=dp(panel,16);
-                card.setPadding(pad,pad,pad,pad);card.setBackground(shape(selected?0xff203b3d:CARD,selected?TEAL:LINE,dp(panel,18)));
+                card.setPadding(pad,pad,pad,pad);card.setBackground(shape(selected?0xff332d20:CARD,selected?GOLD:LINE,dp(panel,18)));
                 card.addView(brandBadge(panel,pkg,58));
                 LinearLayout copy=column(panel);LinearLayout.LayoutParams cp=new LinearLayout.LayoutParams(0,-2,1);cp.leftMargin=dp(panel,14);
                 add(copy,text(panel,entry.getKey(),17,WHITE,true),0);
                 add(copy,text(panel,name,13,MUTED,false),dp(panel,6));card.addView(copy,cp);
-                TextView state=text(panel,selected?"已连接":"连接",13,TEAL,true);state.setGravity(Gravity.CENTER);card.addView(state);
+                TextView state=text(panel,selected?"已连接":"连接",13,GOLD,true);state.setGravity(Gravity.CENTER);card.addView(state);
                 card.setContentDescription(name+" "+entry.getKey()+" "+state.getText());
                 card.setOnClickListener(v->{
                     try{
@@ -575,23 +623,29 @@ public final class DriveDeckUi {
 
     private static final class ButtonEditor extends LinearLayout{
         private final Activity panel;
-        private final int[] choices=new int[8];
+        private final int[] choices;
         private final LinearLayout[] positions=new LinearLayout[8];
-        private final LinearLayout[] options=new LinearLayout[8];
+        private final LinearLayout[] options=new LinearLayout[ControlPager.count()];
         private final TextView selection;
         private int active;
         ButtonEditor(Activity panel){
             super(panel);this.panel=panel;setOrientation(VERTICAL);
-            for(int i=0;i<8;i++)choices[i]=ControlPager.selection(panel,i);
+            choices=ControlPager.selection(panel);
             LinearLayout header=new LinearLayout(panel);header.setGravity(Gravity.CENTER_VERTICAL);
             TextView back=button(panel,"‹",()->selectTab(panel,true));back.setContentDescription("返回设置");header.addView(back,new LinearLayout.LayoutParams(dp(panel,44),dp(panel,44)));
             TextView title=text(panel,"背屏按钮设置",21,WHITE,true);LinearLayout.LayoutParams titleLp=new LinearLayout.LayoutParams(0,-2,1);titleLp.leftMargin=dp(panel,13);header.addView(title,titleLp);
             TextView save=button(panel,"保存",()->{
-                ControlPager.save(panel,choices);selectTab(panel,true);Toast.makeText(panel,"背屏按钮已保存",Toast.LENGTH_SHORT).show();
-            });save.setTextColor(BG);save.setBackground(shape(TEAL,0,dp(panel,12)));header.addView(save,new LinearLayout.LayoutParams(dp(panel,75),dp(panel,44)));add(this,header,0);
-            add(this,text(panel,"点击一个位置，然后选择功能",14,MUTED,false),dp(panel,20));
+                ControlPager.save(panel,choices);
+                try{
+                    FrameLayout rear=(FrameLayout)field(panel,"staticView");
+                    if(rear!=null)rearControls(rear);
+                }catch(ReflectiveOperationException error){Log.w("DriveDeck","apply rear shortcuts",error);}
+                selectTab(panel,true);
+                Toast.makeText(panel,"背屏按钮已保存",Toast.LENGTH_SHORT).show();
+            });save.setTextColor(BG);save.setBackground(shape(GOLD,0,dp(panel,12)));header.addView(save,new LinearLayout.LayoutParams(dp(panel,75),dp(panel,44)));add(this,header,0);
+            add(this,text(panel,"先选择背屏位置，再从下方添加快捷车控。",14,MUTED,false),dp(panel,20));
             for(int p=0;p<2;p++){
-                add(this,text(panel,p==0?"第一页":"第二页",15,TEAL,true),dp(panel,20));
+                add(this,text(panel,p==0?"第一页":"第二页",15,GOLD,true),dp(panel,20));
                 LinearLayout row=new LinearLayout(panel);
                 for(int i=0;i<4;i++){
                     final int slot=p*4+i;positions[slot]=tile(panel,choices[slot],()->{active=slot;render();});
@@ -600,26 +654,54 @@ public final class DriveDeckUi {
                 add(this,row,dp(panel,10));
             }
             selection=text(panel,"",15,WHITE,true);add(this,selection,dp(panel,28));
-            for(int p=0;p<2;p++){
+            add(this,text(panel,"可用功能取决于车型和官方应用的快捷车控。",12,MUTED,false),dp(panel,8));
+            for(int start=0;start<options.length;start+=4){
                 LinearLayout row=new LinearLayout(panel);
                 for(int i=0;i<4;i++){
-                    final int option=p*4+i;options[option]=tile(panel,option,()->{choices[active]=option;render();});
-                    LinearLayout.LayoutParams cell=new LinearLayout.LayoutParams(0,dp(panel,86),1);if(i>0)cell.leftMargin=dp(panel,8);row.addView(options[option],cell);
+                    final int option=start+i;
+                    View cellView=new View(panel);
+                    if(option<options.length){
+                        options[option]=tile(panel,option,()->selectOption(option));
+                        cellView=options[option];
+                    }
+                    LinearLayout.LayoutParams cell=new LinearLayout.LayoutParams(0,dp(panel,85),1);
+                    if(i>0)cell.leftMargin=dp(panel,8);
+                    row.addView(cellView,cell);
                 }
                 add(this,row,dp(panel,10));
             }
             render();
         }
+        private void selectOption(int option){
+            if("lock".equals(ControlPager.key(option))){
+                for(int i=0;i<choices.length;i++){
+                    if(i!=active&&choices[i]==option)choices[i]=choices[active];
+                }
+            }
+            choices[active]=option;
+            render();
+        }
+
         private LinearLayout tile(Context context,int choice,Runnable action){
-            LinearLayout tile=column(context);tile.setGravity(Gravity.CENTER);tile.setPadding(0,dp(context,7),0,dp(context,7));
-            ImageView icon=new ImageView(context);icon.setScaleType(ImageView.ScaleType.FIT_CENTER);tile.addView(icon,new LinearLayout.LayoutParams(dp(context,29),dp(context,29)));
-            TextView title=text(context,"",12,WHITE,false);title.setGravity(Gravity.CENTER);LinearLayout.LayoutParams params=new LinearLayout.LayoutParams(-1,-2);params.topMargin=dp(context,8);tile.addView(title,params);
+            LinearLayout tile=column(context);tile.setGravity(Gravity.CENTER);tile.setPadding(0,dp(context,4),0,dp(context,4));
+            ImageView icon=new ImageView(context);
+            icon.setScaleType(ImageView.ScaleType.FIT_CENTER);
+            int inset=dp(context,10);icon.setPadding(inset,inset,inset,inset);
+            tile.addView(icon,new LinearLayout.LayoutParams(dp(context,46),dp(context,46)));
+            TextView title=text(context,"",12,WHITE,false);title.setGravity(Gravity.CENTER);LinearLayout.LayoutParams params=new LinearLayout.LayoutParams(-1,-2);params.topMargin=dp(context,4);tile.addView(title,params);
             tile.setOnClickListener(v->action.run());paintTile(tile,choice,false);return tile;
         }
         private void paintTile(LinearLayout tile,int choice,boolean selected){
-            tile.setBackground(shape(selected?0xff21413f:CARD,selected?TEAL:LINE,dp(panel,13)));
-            ImageView icon=(ImageView)tile.getChildAt(0);icon.setImageBitmap(ControlPager.loadIcon(panel,ControlPager.key(choice)));icon.setImageTintList(android.content.res.ColorStateList.valueOf(selected?TEAL:WHITE));
-            TextView title=(TextView)tile.getChildAt(1);title.setText(ControlPager.title(choice));title.setTextColor(selected?TEAL:WHITE);
+            tile.setBackground(shape(selected?0xff3b3020:CARD,selected?GOLD:LINE,dp(panel,13)));
+            ImageView icon=(ImageView)tile.getChildAt(0);
+            String key=ControlPager.key(choice);
+            if(!key.equals(icon.getTag())){
+                icon.setTag(key);
+                icon.setImageBitmap(ControlPager.loadIcon(panel,key));
+            }
+            icon.setBackground(shape(selected?0xff4b3b23:0xff2a2a2a,0,dp(panel,24)));
+            icon.setImageTintList(android.content.res.ColorStateList.valueOf(selected?GOLD:WHITE));
+            TextView title=(TextView)tile.getChildAt(1);title.setText(ControlPager.title(choice));title.setTextColor(selected?GOLD:WHITE);
             tile.setContentDescription(ControlPager.title(choice));
         }
         private void render(){
@@ -627,8 +709,8 @@ public final class DriveDeckUi {
             for(int i=0;i<8;i++){
                 paintTile(positions[i],choices[i],i==active);
                 positions[i].setContentDescription("第"+(i/4+1)+"页位置"+(i%4+1)+" "+ControlPager.title(choices[i]));
-                paintTile(options[i],i,choices[active]==i);
             }
+            for(int i=0;i<options.length;i++)paintTile(options[i],i,choices[active]==i);
         }
     }
 
@@ -636,7 +718,7 @@ public final class DriveDeckUi {
         try {
             LinearLayout root = (LinearLayout)field(panel, "setupBody");
             if(root==null || root.getChildCount()==0 || root.findViewWithTag("deck-setup-header")!=null)return;
-            root.setBackgroundColor(0xff091319);
+            root.setBackgroundColor(0xff111111);
             root.setPadding(dp(panel, 22), dp(panel, 24), dp(panel, 22), dp(panel, 40));
             if(root.getChildAt(0) instanceof TextView) root.removeViewAt(0);
             LinearLayout header=column(panel); header.setTag("deck-setup-header");
@@ -656,8 +738,8 @@ public final class DriveDeckUi {
                 if(card.getChildCount()>0 && card.getChildAt(0) instanceof LinearLayout){
                     LinearLayout row=(LinearLayout)card.getChildAt(0);
                     if(row.getChildCount()>0 && row.getChildAt(0) instanceof TextView){
-                        TextView step=(TextView)row.getChildAt(0); step.setTextColor(active?TEAL:MUTED); step.setTextSize(13); step.setGravity(Gravity.CENTER);
-                        step.setBackground(shape(active?0xff173d3c:0xff18252c,0,dp(panel,9))); row.getChildAt(0).setLayoutParams(new LinearLayout.LayoutParams(dp(panel,32),dp(panel,32)));
+                        TextView step=(TextView)row.getChildAt(0); step.setTextColor(active?GOLD:MUTED); step.setTextSize(13); step.setGravity(Gravity.CENTER);
+                        step.setBackground(shape(active?0xff493c25:0xff272727,0,dp(panel,9))); row.getChildAt(0).setLayoutParams(new LinearLayout.LayoutParams(dp(panel,32),dp(panel,32)));
                     }
                     if(row.getChildCount()>1&&row.getChildAt(1) instanceof TextView){
                         TextView title=(TextView)row.getChildAt(1); String value=title.getText().toString();
@@ -667,12 +749,12 @@ public final class DriveDeckUi {
                     }
                     if(row.getChildCount()>2&&row.getChildAt(2) instanceof TextView){
                         TextView state=(TextView)row.getChildAt(2);complete=state.getText().toString().startsWith("✓");
-                        state.setTextColor(complete?TEAL:MUTED);state.setTextSize(12);state.setPadding(dp(panel,8),dp(panel,5),dp(panel,8),dp(panel,5));state.setBackground(shape(complete?0xff17423b:0xff23313a,0,dp(panel,12)));
+                        state.setTextColor(complete?GOLD:MUTED);state.setTextSize(12);state.setPadding(dp(panel,8),dp(panel,5),dp(panel,8),dp(panel,5));state.setBackground(shape(complete?0xff3b3020:0xff272727,0,dp(panel,12)));
                     }
                 }
-                View segment=new View(panel); segment.setBackground(shape(complete?TEAL:active?0xff357c71:0xff25333a,0,dp(panel,3)));
+                View segment=new View(panel); segment.setBackground(shape(complete?GOLD:active?0xff947741:0xff383838,0,dp(panel,3)));
                 LinearLayout.LayoutParams sp=new LinearLayout.LayoutParams(0,dp(panel,4),1);sp.rightMargin=dp(panel,5);progress.addView(segment,sp);
-                card.setBackground(shape(active?0xff122329:0xff111d23,active?0xff315c58:0xff203039,dp(panel,19)));
+                card.setBackground(shape(active?0xff24211b:0xff1c1c1c,active?0xff625033:0xff343434,dp(panel,19)));
                 card.setPadding(dp(panel,17),dp(panel,17),dp(panel,17),dp(panel,17));
                 card.setAlpha(active?1f:.72f);
                 if(card.getLayoutParams() instanceof LinearLayout.LayoutParams){LinearLayout.LayoutParams lp=(LinearLayout.LayoutParams)card.getLayoutParams();lp.topMargin=dp(panel,13);card.setLayoutParams(lp);}
@@ -682,7 +764,7 @@ public final class DriveDeckUi {
                         if(t.isClickable()){
                             if(!active||!t.isEnabled()){t.setVisibility(View.GONE);continue;}
                             String label=t.getText().toString();boolean secondary=label.contains("暂不")||label.contains("重新选择")||label.contains("手动");
-                            t.setBackground(shape(secondary?0xff20363c:TEAL,0,dp(panel,12)));t.setTextColor(secondary?WHITE:0xff082922);t.setTextSize(15);t.setMinHeight(dp(panel,50));
+                            t.setBackground(shape(secondary?0xff252525:GOLD,0,dp(panel,12)));t.setTextColor(secondary?WHITE:0xff171410);t.setTextSize(15);t.setMinHeight(dp(panel,50));
                         }else{t.setTextColor(MUTED);t.setTextSize(13);t.setLineSpacing(dp(panel,3),1);}
                     }
                 }
@@ -788,20 +870,32 @@ public final class DriveDeckUi {
     private static Bitmap unyx07Side;
     private static final class SideScene extends Drawable {
         final Bitmap image;final Paint paint=new Paint(Paint.ANTI_ALIAS_FLAG|Paint.FILTER_BITMAP_FLAG);
+        private Shader vehicle,upper,lower,camera;
+        private float left,top,bottom;
         SideScene(Bitmap image){this.image=image;}
+
+        @Override protected void onBoundsChange(Rect bounds){
+            if(bounds.isEmpty()){vehicle=null;return;}
+            float scale=bounds.width()*.67f/image.getWidth();
+            left=bounds.left+bounds.width()*.30f;
+            top=bounds.top+bounds.height()*.255f;
+            bottom=top+image.getHeight()*scale;
+            vehicle=new android.graphics.BitmapShader(image,Shader.TileMode.CLAMP,Shader.TileMode.CLAMP);
+            android.graphics.Matrix transform=new android.graphics.Matrix();
+            transform.postScale(scale,scale);transform.postTranslate(left,top);vehicle.setLocalMatrix(transform);
+            upper=new LinearGradient(0,bounds.top,0,top,0xee091b1c,0x00071116,Shader.TileMode.CLAMP);
+            lower=bottom<bounds.bottom?new LinearGradient(0,bottom,0,bounds.bottom,
+                    new int[]{0x00071116,0xf708191b,0xff071016},new float[]{0,.34f,1},Shader.TileMode.CLAMP):null;
+            camera=new LinearGradient(bounds.left,0,left,0,0x48134b3c,0x00134b3c,Shader.TileMode.CLAMP);
+        }
+
         @Override public void draw(Canvas canvas){
-            Rect b=getBounds();float w=b.width(),h=b.height();if(w<=0||h<=0)return;
-            float imageWidth=w*.67f,scale=imageWidth/image.getWidth();
-            float left=b.left+w*.30f,top=b.top+h*.255f,bottom=top+image.getHeight()*scale;
-            android.graphics.BitmapShader shader=new android.graphics.BitmapShader(image,Shader.TileMode.CLAMP,Shader.TileMode.CLAMP);
-            android.graphics.Matrix transform=new android.graphics.Matrix();transform.postScale(scale,scale);transform.postTranslate(left,top);shader.setLocalMatrix(transform);
-            // Extend the actual scene pixels through the surrounding rear panel. The car is never faded or recolored.
-            paint.setShader(shader);paint.setAlpha(255);canvas.drawRect(b,paint);
-            // Darken only the space beyond the source image for clear status and control areas.
-            if(top>b.top){paint.setShader(new LinearGradient(0,b.top,0,top,new int[]{0xee091b1c,0x00071116},null,Shader.TileMode.CLAMP));canvas.drawRect(b.left,b.top,b.right,top,paint);}
-            if(bottom<b.bottom){paint.setShader(new LinearGradient(0,bottom,0,b.bottom,new int[]{0x00071116,0xf708191b,0xff071016},new float[]{0,.34f,1},Shader.TileMode.CLAMP));canvas.drawRect(b.left,bottom,b.right,b.bottom,paint);}
-            paint.setShader(new LinearGradient(b.left,0,left,0,new int[]{0x48134b3c,0x00134b3c},null,Shader.TileMode.CLAMP));canvas.drawRect(b.left,b.top,left,b.bottom,paint);
-            paint.setShader(null);
+            if(vehicle==null)return;
+            Rect b=getBounds();
+            paint.setShader(vehicle);canvas.drawRect(b,paint);
+            paint.setShader(upper);canvas.drawRect(b.left,b.top,b.right,top,paint);
+            if(lower!=null){paint.setShader(lower);canvas.drawRect(b.left,bottom,b.right,b.bottom,paint);}
+            paint.setShader(camera);canvas.drawRect(b.left,b.top,left,b.bottom,paint);
         }
         @Override public void setAlpha(int alpha){paint.setAlpha(alpha);}
         @Override public void setColorFilter(ColorFilter filter){paint.setColorFilter(filter);}
@@ -809,7 +903,7 @@ public final class DriveDeckUi {
     }
 
     private static Bitmap officialSide(Context context){
-        if(unyx07Side==null){try(InputStream in=context.getAssets().open("unyx07-side.png")){unyx07Side=BitmapFactory.decodeStream(in);}catch(Exception error){Log.w("DriveDeck","side artwork",error);}}
+        if(unyx07Side==null){try(InputStream in=context.getAssets().open("unyx07-side.png")){BitmapFactory.Options options=new BitmapFactory.Options();options.inSampleSize=2;unyx07Side=BitmapFactory.decodeStream(in,null,options);}catch(Exception error){Log.w("DriveDeck","side artwork",error);}}
         return unyx07Side;
     }
 

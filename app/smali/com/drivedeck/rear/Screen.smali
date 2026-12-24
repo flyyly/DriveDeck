@@ -257,6 +257,18 @@
     return-void
 .end method
 
+.method protected onDestroy()V
+    .locals 1
+
+    invoke-super {p0}, Landroid/app/Activity;->onDestroy()V
+
+    sget-object v0, Lcom/drivedeck/rear/Panel;->active:Lcom/drivedeck/rear/Panel;
+
+    invoke-static {p0, v0}, Lcom/drivedeck/rear/DriveDeckUi;->rearDestroyed(Landroid/app/Activity;Landroid/app/Activity;)V
+
+    return-void
+.end method
+
 .method public onWindowFocusChanged(Z)V
     .locals 1
 

@@ -24,10 +24,10 @@
 .method constructor <init>(Landroid/content/Context;Z)V
     .locals 1
 
-    .line 239
+    .line 287
     invoke-direct {p0, p1}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    .line 238
+    .line 286
     new-instance p1, Landroid/graphics/Paint;
 
     const/4 v0, 0x1
@@ -36,7 +36,7 @@
 
     iput-object p1, p0, Lcom/drivedeck/rear/DriveDeckUi$NavGlyph;->paint:Landroid/graphics/Paint;
 
-    .line 239
+    .line 287
     iput-boolean p2, p0, Lcom/drivedeck/rear/DriveDeckUi$NavGlyph;->gear:Z
 
     return-void
@@ -47,7 +47,7 @@
 .method protected onDraw(Landroid/graphics/Canvas;)V
     .locals 14
 
-    .line 241
+    .line 289
     invoke-super {p0, p1}, Landroid/view/View;->onDraw(Landroid/graphics/Canvas;)V
 
     invoke-virtual {p1}, Landroid/graphics/Canvas;->save()I
@@ -72,7 +72,7 @@
 
     invoke-virtual {p1, v0, v2}, Landroid/graphics/Canvas;->scale(FF)V
 
-    .line 242
+    .line 290
     iget-object v0, p0, Lcom/drivedeck/rear/DriveDeckUi$NavGlyph;->paint:Landroid/graphics/Paint;
 
     invoke-virtual {p0}, Lcom/drivedeck/rear/DriveDeckUi$NavGlyph;->isSelected()Z
@@ -81,12 +81,12 @@
 
     if-eqz v1, :cond_0
 
-    const v1, -0x971e3b
+    const v1, -0x102e7c
 
     goto :goto_0
 
     :cond_0
-    const v1, -0x5a493f
+    const v1, -0x55565a
 
     :goto_0
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setColor(I)V
@@ -115,19 +115,19 @@
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStrokeJoin(Landroid/graphics/Paint$Join;)V
 
-    .line 243
+    .line 291
     iget-boolean v0, p0, Lcom/drivedeck/rear/DriveDeckUi$NavGlyph;->gear:Z
 
     const/high16 v1, 0x41400000    # 12.0f
 
     if-eqz v0, :cond_5
 
-    .line 244
+    .line 292
     new-instance v0, Landroid/graphics/Path;
 
     invoke-direct {v0}, Landroid/graphics/Path;-><init>()V
 
-    .line 245
+    .line 293
     const/4 v2, 0x0
 
     :goto_1
@@ -199,7 +199,7 @@
 
     goto :goto_1
 
-    .line 246
+    .line 294
     :cond_4
     invoke-virtual {v0}, Landroid/graphics/Path;->close()V
 
@@ -213,12 +213,12 @@
 
     invoke-virtual {p1, v1, v1, v0, v2}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 247
+    .line 295
     move-object v8, p1
 
     goto :goto_5
 
-    .line 248
+    .line 296
     :cond_5
     new-instance v0, Landroid/graphics/Path;
 
@@ -266,7 +266,7 @@
 
     invoke-virtual {p1, v0, v1}, Landroid/graphics/Canvas;->drawPath(Landroid/graphics/Path;Landroid/graphics/Paint;)V
 
-    .line 249
+    .line 297
     const/high16 v6, 0x41400000    # 12.0f
 
     iget-object v7, p0, Lcom/drivedeck/rear/DriveDeckUi$NavGlyph;->paint:Landroid/graphics/Paint;
@@ -323,10 +323,10 @@
 
     invoke-virtual/range {v8 .. v13}, Landroid/graphics/Canvas;->drawLine(FFFFLandroid/graphics/Paint;)V
 
-    .line 251
+    .line 299
     :goto_5
     invoke-virtual {v8}, Landroid/graphics/Canvas;->restore()V
 
-    .line 252
+    .line 300
     return-void
 .end method

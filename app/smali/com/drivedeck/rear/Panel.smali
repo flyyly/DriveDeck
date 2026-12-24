@@ -23932,6 +23932,8 @@
 
     invoke-static {p0, p1}, Lcom/drivedeck/rear/KeepAlive;->wanted(Landroid/content/Context;Z)V
 
+    invoke-static {p0}, Lcom/drivedeck/rear/DriveDeckUi;->rearStaged(Landroid/app/Activity;)V
+
     goto :goto_0
 
     .line 2169

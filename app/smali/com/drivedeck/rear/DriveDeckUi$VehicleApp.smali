@@ -37,10 +37,10 @@
         }
     .end annotation
 
-    .line 372
+    .line 420
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 373
+    .line 421
     iput-object p2, p0, Lcom/drivedeck/rear/DriveDeckUi$VehicleApp;->preset:Ljava/lang/Object;
 
     const-string v0, "name"
@@ -67,7 +67,7 @@
 
     iput-object p2, p0, Lcom/drivedeck/rear/DriveDeckUi$VehicleApp;->pkg:Ljava/lang/String;
 
-    .line 374
+    .line 422
     iget-object p2, p0, Lcom/drivedeck/rear/DriveDeckUi$VehicleApp;->pkg:Ljava/lang/String;
 
     invoke-virtual {p2, p3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -98,7 +98,7 @@
     :goto_0
     iput-boolean p1, p0, Lcom/drivedeck/rear/DriveDeckUi$VehicleApp;->installed:Z
 
-    .line 375
+    .line 423
     iget-object p1, p0, Lcom/drivedeck/rear/DriveDeckUi$VehicleApp;->name:Ljava/lang/String;
 
     invoke-static {p1}, Lcom/drivedeck/rear/DriveDeckUi;->access$300(Ljava/lang/String;)Ljava/lang/String;
@@ -107,7 +107,7 @@
 
     iput-object p1, p0, Lcom/drivedeck/rear/DriveDeckUi$VehicleApp;->sort:Ljava/lang/String;
 
-    .line 376
+    .line 424
     return-void
 .end method
 
@@ -119,10 +119,10 @@
         }
     .end annotation
 
-    .line 377
+    .line 425
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 378
+    .line 426
     const/4 v0, 0x0
 
     iput-object v0, p0, Lcom/drivedeck/rear/DriveDeckUi$VehicleApp;->preset:Ljava/lang/Object;
@@ -133,7 +133,7 @@
 
     move-result-object p2
 
-    .line 379
+    .line 427
     const-string v0, "name"
 
     invoke-virtual {p2, v0}, Lorg/json/JSONObject;->getString(Ljava/lang/String;)Ljava/lang/String;
@@ -158,7 +158,7 @@
 
     iput-boolean p2, p0, Lcom/drivedeck/rear/DriveDeckUi$VehicleApp;->selected:Z
 
-    .line 380
+    .line 428
     invoke-virtual {p1}, Landroid/app/Activity;->getPackageManager()Landroid/content/pm/PackageManager;
 
     move-result-object p1
@@ -181,7 +181,7 @@
     :goto_0
     iput-boolean p1, p0, Lcom/drivedeck/rear/DriveDeckUi$VehicleApp;->installed:Z
 
-    .line 381
+    .line 429
     iget-object p1, p0, Lcom/drivedeck/rear/DriveDeckUi$VehicleApp;->name:Ljava/lang/String;
 
     invoke-static {p1}, Lcom/drivedeck/rear/DriveDeckUi;->access$300(Ljava/lang/String;)Ljava/lang/String;
@@ -190,6 +190,6 @@
 
     iput-object p1, p0, Lcom/drivedeck/rear/DriveDeckUi$VehicleApp;->sort:Ljava/lang/String;
 
-    .line 382
+    .line 430
     return-void
 .end method

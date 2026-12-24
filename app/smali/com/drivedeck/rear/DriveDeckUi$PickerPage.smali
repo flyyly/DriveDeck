@@ -26,14 +26,14 @@
 .method constructor <init>(Landroid/app/Activity;Ljava/lang/String;Z)V
     .locals 5
 
-    .line 338
+    .line 386
     invoke-direct {p0, p1}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
     iput-object p1, p0, Lcom/drivedeck/rear/DriveDeckUi$PickerPage;->panel:Landroid/app/Activity;
 
     iput-boolean p3, p0, Lcom/drivedeck/rear/DriveDeckUi$PickerPage;->returnToSettings:Z
 
-    .line 339
+    .line 387
     const/4 p3, 0x1
 
     invoke-virtual {p0, p3}, Lcom/drivedeck/rear/DriveDeckUi$PickerPage;->setOrientation(I)V
@@ -42,7 +42,7 @@
 
     invoke-virtual {p0, v0}, Lcom/drivedeck/rear/DriveDeckUi$PickerPage;->setTag(Ljava/lang/Object;)V
 
-    .line 340
+    .line 388
     new-instance v0, Landroid/widget/LinearLayout;
 
     invoke-direct {v0, p1}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
@@ -61,10 +61,10 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setTag(Ljava/lang/Object;)V
 
-    .line 341
+    .line 389
     iget-object v0, p0, Lcom/drivedeck/rear/DriveDeckUi$PickerPage;->header:Landroid/widget/LinearLayout;
 
-    const v1, -0xf5efea
+    const v1, -0xeeeeef
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setBackgroundColor(I)V
 
@@ -94,7 +94,7 @@
 
     invoke-virtual {v0, v2, v3, v1, v4}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 342
+    .line 390
     new-instance v0, Lcom/drivedeck/rear/DriveDeckUi$PickerPage$$ExternalSyntheticLambda0;
 
     invoke-direct {v0, p0}, Lcom/drivedeck/rear/DriveDeckUi$PickerPage$$ExternalSyntheticLambda0;-><init>(Lcom/drivedeck/rear/DriveDeckUi$PickerPage;)V
@@ -109,7 +109,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setContentDescription(Ljava/lang/CharSequence;)V
 
-    .line 343
+    .line 391
     iget-object v1, p0, Lcom/drivedeck/rear/DriveDeckUi$PickerPage;->header:Landroid/widget/LinearLayout;
 
     new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
@@ -128,16 +128,16 @@
 
     invoke-virtual {v1, v0, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 344
+    .line 392
     const/high16 v0, 0x41b00000    # 22.0f
 
-    const v1, -0xe0909
+    const v1, -0xa0c11
 
     invoke-static {p1, p2, v0, v1, p3}, Lcom/drivedeck/rear/DriveDeckUi;->access$100(Landroid/content/Context;Ljava/lang/String;FIZ)Landroid/widget/TextView;
 
     move-result-object p2
 
-    .line 345
+    .line 393
     new-instance p3, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v0, -0x2
@@ -156,12 +156,12 @@
 
     iput p1, p3, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
-    .line 346
+    .line 394
     iget-object p1, p0, Lcom/drivedeck/rear/DriveDeckUi$PickerPage;->header:Landroid/widget/LinearLayout;
 
     invoke-virtual {p1, p2, p3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 347
+    .line 395
     return-void
 .end method
 
@@ -170,7 +170,7 @@
 .method close()V
     .locals 2
 
-    .line 348
+    .line 396
     iget-object v0, p0, Lcom/drivedeck/rear/DriveDeckUi$PickerPage;->panel:Landroid/app/Activity;
 
     iget-boolean v1, p0, Lcom/drivedeck/rear/DriveDeckUi$PickerPage;->returnToSettings:Z

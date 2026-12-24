@@ -3,7 +3,7 @@ package com.drivedeck.rear;
 import android.accessibilityservice.AccessibilityServiceInfo;
 import android.app.UiAutomation;
 import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
+import android.graphics.BitmapRegionDecoder;
 import android.graphics.Rect;
 import android.os.SystemClock;
 import java.io.ByteArrayOutputStream;
@@ -29,15 +29,36 @@ public final class VwLiveCommand {
     }
 
     private static final String PACKAGE="com.dssomobile.oneApp";
+    private static final String SHORTCUT_PREFIX="CarControlSwitchComponent_";
+    private static final String UNLOCK_PROMPT="远程解锁，是否同时启动车辆？";
+    private static final Pattern BATTERY=Pattern.compile("(?:100|[0-9]{1,2})\\s*[%％]");
+    private static final Pattern COMPACT=Pattern.compile(
+            "^\\s*([0-9]{1,4})\\s*km\\s*剩余电量\\s*((?:100|[0-9]{1,2})\\s*[%％])",Pattern.CASE_INSENSITIVE);
     private static final Map<String,String> CONTROL_IDS=new LinkedHashMap<>();
     private static final Map<String,String> CONTROL_LABELS=new LinkedHashMap<>();
     static {
-        CONTROL_IDS.put("lock","CarControlSwitchComponent_door");CONTROL_LABELS.put("lock","车锁");
-        CONTROL_IDS.put("window","CarControlSwitchComponent_window");CONTROL_LABELS.put("window","车窗");
-        CONTROL_IDS.put("trunk","CarControlSwitchComponent_trunk");CONTROL_LABELS.put("trunk","后备箱");
-        CONTROL_IDS.put("find","CarControlSwitchComponent_honk");CONTROL_LABELS.put("find","鸣笛");
-        CONTROL_IDS.put("flash","CarControlSwitchComponent_flash");CONTROL_LABELS.put("flash","闪灯");
+        register("lock","door","车锁");
+        register("window","window","车窗");
+        register("trunk","trunk","后备箱");
+        register("find","honk","鸣笛");
+        register("flash","flash","闪灯");
+        register("start","start","远程启动");
+        register("parking","tempLock","临停");
+        register("closeWindows","closeAllWindows","一键升窗");
+        register("sunshade","behindSkySunShade","遮阳帘");
+        register("sunroof","sunroof","天窗");
+        register("power12v","trunkPower","12V电源");
+        register("preheat","batteryWarm","电池预热");
+        register("warm","quickWarm","极速升温");
+        register("cool","quickCool","极速降温");
     }
+
+    private static void register(String key,String id,String label){
+        CONTROL_IDS.put(key,SHORTCUT_PREFIX+id);
+        CONTROL_LABELS.put(key,label);
+    }
+
+    static boolean supports(String key){return CONTROL_LABELS.containsKey(key);}
 
     private static void worker(String[] args){
         UiAutomation automation=null;HandlerThread thread=new HandlerThread("deck-action");int status=1;
@@ -54,8 +75,8 @@ public final class VwLiveCommand {
             switch(args[0]){
                 case "vw-read": result=read(session,args.length>2&&"climate".equals(args[2]));break;
                 case "vw-action": result=action(session,args[2]);break;
-                case "vw-confirm": result=officialSafety(session,true);break;
-                case "vw-cancel": result=officialSafety(session,false);break;
+                case "vw-confirm": result=officialSafety(session,args[2],true);break;
+                case "vw-cancel": result=officialSafety(session,args[2],false);break;
                 default: throw new IllegalArgumentException("unsupported");
             }
             System.out.println("OK:"+result);status=0;
@@ -85,29 +106,32 @@ public final class VwLiveCommand {
         void back()throws Exception{
             if(display>1)new ProcessBuilder("input","-d",Integer.toString(display),"keyevent","4").start().waitFor();
         }
+        boolean scrollShortcuts(AccessibilityNodeInfo row,boolean later)throws Exception{
+            if(display<=1||!PACKAGE.equals(String.valueOf(row.getPackageName())))return false;
+            Rect bounds=new Rect();row.getBoundsInScreen(bounds);
+            int left=bounds.left+bounds.width()/8,right=bounds.right-bounds.width()/8;
+            return swipe(later?right:left,bounds.centerY(),later?left:right,bounds.centerY(),270);
+        }
+        private boolean swipe(int x1,int y1,int x2,int y2,int duration)throws Exception{
+            return new ProcessBuilder("input","-d",Integer.toString(display),"swipe",Integer.toString(x1),Integer.toString(y1),
+                    Integer.toString(x2),Integer.toString(y2),Integer.toString(duration)).start().waitFor()==0;
+        }
         boolean scroll(AccessibilityNodeInfo root,boolean down)throws Exception{
             if(display<=1||root==null||!mainPage(root))return false;
             Rect b=new Rect();root.getBoundsInScreen(b);if(b.width()<200||b.height()<400)return false;
             int x=b.centerX(),from=b.top+(int)(b.height()*(down?.79f:.32f)),to=b.top+(int)(b.height()*(down?.58f:.62f));
-            return new ProcessBuilder("input","-d",Integer.toString(display),"swipe",Integer.toString(x),Integer.toString(from),Integer.toString(x),Integer.toString(to),"380").start().waitFor()==0;
+            return swipe(x,from,x,to,300);
         }
     }
 
     private static JSONObject read(Session session,boolean detail)throws Exception{
         JSONObject data=new JSONObject(),actions=new JSONObject();
-        AccessibilityNodeInfo root=session.root();scan(root,data,actions,0);
+        AccessibilityNodeInfo root=vehicleRoot(session);
+        scan(root,data,actions,0);
         if(session.display>1&&mainPage(root)){
             AccessibilityNodeInfo card=climateCard(root);
-            // Vehicle-state banners can push the power button below the viewport.
-            // When the user is already below the control area, return toward the controls.
-            for(int attempt=0;attempt<2&&(card==null||powerButton(card)==null);attempt++){
-                if(!session.scroll(root,climateBelow(root,card)))break;
-                SystemClock.sleep(650);root=session.root();
-                if(!mainPage(root))break;
-                scan(root,data,actions,0);card=climateCard(root);
-            }
             if(card!=null&&powerButton(card)!=null){
-                String power=powerState(card);data.put("climatePower",power);
+                String power=detail?powerState(card):"unknown";data.put("climatePower",power);
                 Float cabin=temperature(label(card)),target=targetTemperature(card);
                 if(target!=null)data.put("targetTemp",target);
                 if(cabin!=null)data.put("cabinTemp",cabin);
@@ -118,6 +142,35 @@ public final class VwLiveCommand {
             }
         }
         data.put("actions",actions);return data;
+    }
+
+    private static AccessibilityNodeInfo vehicleRoot(Session session)throws Exception{
+        AccessibilityNodeInfo root=session.root();
+        if(root==null||session.display<=1||mainPage(root))return root;
+        // Volkswagen's promotional overlay is a three-element group with an unlabeled close view.
+        // Require the observed detail button, artwork, order and geometry before touching the close view.
+        AccessibilityNodeInfo details=findDescription(root,"了解详情",true,0);
+        if(details==null||!details.isClickable())return root;
+        AccessibilityNodeInfo group=details.getParent();
+        if(group==null||group.getChildCount()!=3||!details.equals(group.getChild(0)))return root;
+        AccessibilityNodeInfo artwork=group.getChild(1),close=group.getChild(2);
+        if(artwork==null||close==null||!"android.widget.ImageView".equals(String.valueOf(artwork.getClassName()))
+                ||!"android.view.View".equals(String.valueOf(close.getClassName()))
+                ||!close.isEnabled()||!label(close).isEmpty())return root;
+        Rect poster=new Rect(),button=new Rect(),more=new Rect(),screen=new Rect();
+        artwork.getBoundsInScreen(poster);close.getBoundsInScreen(button);
+        details.getBoundsInScreen(more);root.getBoundsInScreen(screen);
+        if(poster.width()<screen.width()*.60f||poster.height()<screen.height()*.35f
+                ||!poster.contains(more)||button.top<poster.bottom
+                ||Math.abs(button.centerX()-poster.centerX())>screen.width()*.04f
+                ||button.width()>screen.width()*.12f||button.height()>screen.width()*.12f)return root;
+        if(!session.tap(close))return root;
+        for(int i=0;i<6;i++){
+            SystemClock.sleep(85);
+            root=session.root();
+            if(mainPage(root))break;
+        }
+        return root;
     }
 
     private static boolean climateBelow(AccessibilityNodeInfo root,AccessibilityNodeInfo card){
@@ -138,11 +191,19 @@ public final class VwLiveCommand {
     /** Flutter marks these checkboxes disabled even while their normal touchscreen handlers work.
         Match the exact visible ID, class, and label; the OEM still decides whether to act. */
     private static boolean shortcut(AccessibilityNodeInfo node,String key){
-        return node!=null&&node.isVisibleToUser()&&node.isClickable()
-                &&PACKAGE.equals(String.valueOf(node.getPackageName()))
-                &&"android.widget.CheckBox".equals(String.valueOf(node.getClassName()))
-                &&CONTROL_IDS.get(key).equals(node.getViewIdResourceName())
-                &&CONTROL_LABELS.get(key).equals(label(node));
+        if(node==null||!node.isVisibleToUser()||!node.isClickable()
+                ||!PACKAGE.equals(String.valueOf(node.getPackageName()))
+                ||!"android.widget.CheckBox".equals(String.valueOf(node.getClassName())))return false;
+        String id=node.getViewIdResourceName();
+        String expected=CONTROL_IDS.get(key);
+        return expected!=null&&expected.equals(id)&&CONTROL_LABELS.get(key).equals(label(node));
+    }
+
+    private static AccessibilityNodeInfo findShortcut(AccessibilityNodeInfo root,String key){
+        String id=CONTROL_IDS.get(key);
+        if(id==null)return null;
+        AccessibilityNodeInfo node=findId(root,id,0);
+        return shortcut(node,key)?node:null;
     }
 
     private static void scan(AccessibilityNodeInfo node,JSONObject data,JSONObject actions,int depth)throws Exception{
@@ -151,21 +212,22 @@ public final class VwLiveCommand {
             String id=String.valueOf(node.getViewIdResourceName()),value=label(node);
             if(id.equals("_CarMileagePowerState_cruisingRange")&&value.matches("[0-9]{1,4}"))data.put("range",value);
             if(id.equals("_CarMileagePowerState_unit")&&value.length()<6)data.put("unit",value);
-            if(id.equals("_CarMileagePowerState_soc")){Matcher m=Pattern.compile("(?:100|[0-9]{1,2})\\s*[%％]").matcher(value);if(m.find())data.put("battery",m.group());}
-            // The collapsed scroll header exposes the same real readings in a combined description.
-            Matcher compact=Pattern.compile("^\\s*([0-9]{1,4})\\s*km\\s*剩余电量\\s*((?:100|[0-9]{1,2})\\s*[%％])",Pattern.CASE_INSENSITIVE).matcher(value);
-            if(compact.find()){data.put("range",compact.group(1));data.put("unit","km");data.put("battery",compact.group(2));}
-            for(String key:CONTROL_IDS.keySet())if(CONTROL_IDS.get(key).equals(id)){
-                boolean visible=shortcut(node,key);actions.put(key,visible);
-                if("lock".equals(key)){actions.put("unlock",visible);if(visible)data.put("doorUnlocked",node.isChecked());}
-                if("window".equals(key)&&visible)data.put("windowOpen",node.isChecked());
-                if("trunk".equals(key)&&visible)data.put("trunkOpen",node.isChecked());
+            if(id.equals("_CarMileagePowerState_soc")){Matcher m=BATTERY.matcher(value);if(m.find())data.put("battery",m.group());}
+            if(value.contains("剩余电量")){
+                Matcher compact=COMPACT.matcher(value);
+                if(compact.find()){data.put("range",compact.group(1));data.put("unit","km");data.put("battery",compact.group(2));}
+            }
+            if(id.startsWith(SHORTCUT_PREFIX)){
+                for(String key:CONTROL_LABELS.keySet())if(shortcut(node,key)){
+                    actions.put(key,true);
+                    if("lock".equals(key))data.put("doorUnlocked",node.isChecked());
+                    if("window".equals(key))data.put("windowOpen",node.isChecked());
+                    if("trunk".equals(key))data.put("trunkOpen",node.isChecked());
+                }
             }
             if(value.startsWith("车内温度")){
                 String mode=climateMode(node,0);if(!mode.isEmpty())data.put("climate",mode);
-                actions.put("air",powerButton(node)!=null);
             }
-            if(value.startsWith("充电中心")&&node.isClickable()&&node.isEnabled())actions.put("charge",true);
         }
         for(int i=0;i<node.getChildCount();i++)scan(node.getChild(i),data,actions,depth+1);
     }
@@ -216,59 +278,115 @@ public final class VwLiveCommand {
         return new JSONObject().put("status",state).put("message",message);
     }
 
+    private static boolean withinControls(AccessibilityNodeInfo root,AccessibilityNodeInfo target){
+        if(target==null)return false;
+        Rect bounds=new Rect(),screen=new Rect();
+        target.getBoundsInScreen(bounds);root.getBoundsInScreen(screen);
+        int safeTop=screen.top+Math.round(screen.height()*.15f);
+        int safeBottom=screen.bottom-Math.round(screen.height()*.085f);
+        return bounds.height()>=35&&bounds.width()>=35&&bounds.top>=safeTop&&bounds.bottom<=safeBottom
+                &&bounds.left>=screen.left&&bounds.right<=screen.right;
+    }
+
+    private static AccessibilityNodeInfo shortcutStrip(AccessibilityNodeInfo root){
+        for(String key:CONTROL_IDS.keySet()){
+            AccessibilityNodeInfo anchor=findShortcut(root,key);
+            if(anchor==null)continue;
+            AccessibilityNodeInfo row=anchor.getParent();
+            if(row!=null&&row.getChildCount()>=2&&withinControls(root,row))return row;
+        }
+        return null;
+    }
+
     private static AccessibilityNodeInfo locate(Session session,String key)throws Exception{
         AccessibilityNodeInfo root=session.root();
-        if(!mainPage(root))return null;
-        for(int i=0;i<7;i++){
-            AccessibilityNodeInfo target;
-            if("air".equals(key))target=powerButton(climateCard(root));
-            else if("charge".equals(key)){
-                target=findDescription(root,"充电中心",false,0);
-                if(target!=null&&(!target.isClickable()||!target.isEnabled()))target=null;
-            }else{
-                String mapped="unlock".equals(key)?"lock":key;
-                target=findId(root,CONTROL_IDS.get(mapped),0);
-                if(!shortcut(target,mapped))target=null;
+        for(int i=0;i<4&&mainPage(root);i++){
+            AccessibilityNodeInfo target=findShortcut(root,key);
+            if(withinControls(root,target))return target;
+            AccessibilityNodeInfo row=shortcutStrip(root);
+            if(row!=null){
+                // Search both ends of the verified OEM shortcut strip; scrolling never invokes a control.
+                for(boolean later:new boolean[]{true,true,false,false}){
+                    if(!session.scrollShortcuts(row,later))break;
+                    SystemClock.sleep(190);
+                    root=session.root();
+                    if(!mainPage(root))return null;
+                    target=findShortcut(root,key);
+                    if(withinControls(root,target))return target;
+                    row=shortcutStrip(root);
+                    if(row==null)break;
+                }
+                return null;
             }
-            boolean down=("air".equals(key)||"charge".equals(key))&&climateBelow(root,climateCard(root));
-            if(target!=null){
-                Rect b=new Rect(),screen=new Rect();target.getBoundsInScreen(b);root.getBoundsInScreen(screen);
-                int safeTop=screen.top+Math.round(screen.height()*.15f),safeBottom=screen.bottom-Math.round(screen.height()*.085f);
-                if(b.height()>=35&&b.width()>=35&&b.top>=safeTop&&b.bottom<=safeBottom)return target;
-                down=b.top>=safeTop;
-            }
-            if(!session.scroll(root,down))return null;
-            SystemClock.sleep(650);root=session.root();
-            if(!mainPage(root))return null;
+            Rect screen=new Rect(),bounds=new Rect();
+            root.getBoundsInScreen(screen);
+            if(target!=null)target.getBoundsInScreen(bounds);
+            boolean down=target!=null&&bounds.top>=screen.top+screen.height()*.15f;
+            if(!session.scroll(root,down))break;
+            SystemClock.sleep(180);
+            root=session.root();
         }
         return null;
     }
 
     private static JSONObject action(Session session,String key)throws Exception{
-        if(session.display<=1)return result("unavailable","车控后台尚未连接");
-        if(!CONTROL_IDS.containsKey(key)&&!"unlock".equals(key)&&!"air".equals(key)&&!"charge".equals(key))return result("unavailable","官方 App 未提供此功能");
-        AccessibilityNodeInfo target;
-        try{target=locate(session,key);}
-        catch(Exception noRoot){return result("not_ready","官方车辆页尚未连接");}
-        if(target==null)return result("unavailable","请先打开官方车辆页");
+        if(session.display<=1)return result("not_ready","车控后台尚未连接");
+        if(!CONTROL_LABELS.containsKey(key))return result("unavailable","官方 App 未提供此功能");
+        AccessibilityNodeInfo root=vehicleRoot(session);
+        if(!mainPage(root))return result("not_ready","官方车辆页尚未连接");
+        AccessibilityNodeInfo target=locate(session,key);
+        if(target==null&&("warm".equals(key)||"cool".equals(key)))return climateAction(session,key);
+        if(target==null)return result("unavailable","请先在官方 App 的首页添加该快捷车控");
+
+        root=session.root();
+        target=findShortcut(root,key);
+        if(!mainPage(root)||!withinControls(root,target))return result("not_ready","官方快捷入口正在更新");
         boolean before=target.isChecked();
-        boolean unlocking=("lock".equals(key)||"unlock".equals(key))&&!before;
-        if("unlock".equals(key)&&target.isChecked())return result("already","车辆已解锁");
-        if("charge".equals(key))return charge(session,target);
+        String baseline=feedback(root,key,before);
         if(!session.tap(target))return result("unavailable","官方车控控件当前无法操作");
-        if(unlocking){
-            for(int i=0;i<8;i++){
-                SystemClock.sleep(150);AccessibilityNodeInfo root=session.root();
-                if(findDescription(root,"远程解锁，是否同时启动车辆？",true,0)!=null){
-                    AccessibilityNodeInfo only=exactButton(root,"仅解锁");
-                    if(only!=null&&session.tap(only))return receipt(session,"unlock",before);
-                    return result("unavailable","请在官方 App 完成解锁操作");
-                }
-                String feedback=feedback(root,"unlock");
-                if(!feedback.isEmpty())return result(feedback.contains("失败")?"failed":"success",feedback);
-            }
+        return receipt(session,key,isToggle(key)?before:null,baseline,true);
+    }
+
+    private static JSONObject climateAction(Session session,String key)throws Exception{
+        AccessibilityNodeInfo root=session.root(),card=climateCard(root);
+        for(int i=0;i<3&&!withinControls(root,card);i++){
+            if(!session.scroll(root,climateBelow(root,card)))break;
+            SystemClock.sleep(180);
+            root=session.root();card=climateCard(root);
         }
-        return receipt(session,key,before);
+        if(!withinControls(root,card)||!card.performAction(AccessibilityNodeInfo.ACTION_CLICK))
+            return result("unavailable","官方空调页当前不可用");
+
+        String id="warm".equals(key)?"_CarHvacModeState__quickWarm":"_CarHvacModeState__quickCool";
+        for(int i=0;i<10;i++){
+            SystemClock.sleep(90);
+            root=session.root();
+            AccessibilityNodeInfo mode=findId(root,id,0);
+            if(!climateModeButton(mode,key))continue;
+            boolean before=mode.isChecked();
+            if(!session.tap(mode))return result("unavailable","官方空调模式当前无法操作");
+            JSONObject response=receipt(session,key,before,feedback(root,key,before),false);
+            if(!"authorization".equals(response.optString("status"))){
+                AccessibilityNodeInfo current=session.root();
+                if(findId(current,id,0)!=null)session.back();
+            }
+            return response;
+        }
+        return result("unavailable","官方 App 未提供此空调模式");
+    }
+
+    private static boolean climateModeButton(AccessibilityNodeInfo mode,String key){
+        return mode!=null&&mode.isVisibleToUser()&&mode.isClickable()
+                &&PACKAGE.equals(String.valueOf(mode.getPackageName()))
+                &&"android.widget.CheckBox".equals(String.valueOf(mode.getClassName()))
+                &&CONTROL_LABELS.get(key).equals(label(mode));
+    }
+
+    private static boolean isToggle(String key){
+        switch(key){
+            case "find":case "flash":case "closeWindows":return false;
+            default:return true;
+        }
     }
 
     private static final String[] SAFETY_PROMPTS={"请确认周边安全，是否开启？","请确认周边安全，是否关闭？"};
@@ -277,88 +395,102 @@ public final class VwLiveCommand {
         return "";
     }
 
-    private static JSONObject officialSafety(Session session,boolean confirm)throws Exception{
-        if(session.display<=1)return result("unavailable","官方车控连接已失效");
+    private static JSONObject officialSafety(Session session,String key,boolean confirm)throws Exception{
+        if(session.display<=1||!"trunk".equals(key))return result("unavailable","官方车控连接已失效");
         AccessibilityNodeInfo root=session.root();
         String prompt=safetyPrompt(root);
         if(prompt.isEmpty())return result("unavailable","官方安全提示已失效");
+        boolean before=prompt.contains("关闭");
+        String baseline=feedback(root,key,before);
         AccessibilityNodeInfo button=exactButton(root,confirm?"确认":"取消");
         if(button==null||!session.tap(button))return result("unavailable","官方安全提示当前不可操作");
-        if(confirm){SystemClock.sleep(300);return receipt(session,"trunk",prompt.contains("关闭"));}
+        if(confirm)return receipt(session,key,before,baseline,false);
         return result("cancelled","已取消");
     }
 
-    private static JSONObject receipt(Session session,String key,Boolean before)throws Exception{
-        for(int i=0;i<30;i++){
-            SystemClock.sleep(180);AccessibilityNodeInfo root=session.root();
-            String safety=safetyPrompt(root);if(!safety.isEmpty())return result("confirm",safety);
-            String message=feedback(root,key);
-            if(!message.isEmpty())return result(message.contains("失败")||message.contains("无法")||message.contains("超时")?"failed":"success",message);
-            if(findDescription(root,"操作密码",false,0)!=null||findDescription(root,"请输入密码",false,0)!=null)return result("authorization","请在官方 App 完成安全验证");
-            if(before!=null&&("lock".equals(key)||"unlock".equals(key)||"window".equals(key)||"trunk".equals(key))){
-                String mapped="unlock".equals(key)?"lock":key;
-                AccessibilityNodeInfo control=findId(root,CONTROL_IDS.get(mapped),0);
-                if(shortcut(control,mapped)&&control.isChecked()!=before){
-                    if("window".equals(key))return result("success",control.isChecked()?"车窗已开启通风":"车窗已关闭");
-                    if("trunk".equals(key))return result("success",control.isChecked()?"后备箱已开启":"后备箱已关闭");
-                    return result("success",control.isChecked()?"车辆解锁成功":"车辆上锁成功");
+    private static JSONObject receipt(Session session,String key,Boolean before,String baseline,boolean allowSafety)throws Exception{
+        boolean unlocking="lock".equals(key)&&Boolean.FALSE.equals(before);
+        boolean unlockChoiceSent=false;
+        String failure="";
+        long changedSince=0,failedSince=0;
+        long deadline=SystemClock.elapsedRealtime()+5600;
+        while(SystemClock.elapsedRealtime()<deadline){
+            SystemClock.sleep(115);
+            AccessibilityNodeInfo root=session.root();
+            if(unlocking&&!unlockChoiceSent&&findDescription(root,UNLOCK_PROMPT,true,0)!=null){
+                AccessibilityNodeInfo only=exactButton(root,"仅解锁");
+                if(only==null||!session.tap(only))
+                    return result("authorization","请在官方 App 完成解锁操作");
+                unlockChoiceSent=true;
+                deadline=SystemClock.elapsedRealtime()+5600;
+                continue;
+            }
+            if(allowSafety&&"trunk".equals(key)){
+                String safety=safetyPrompt(root);
+                if(!safety.isEmpty())return result("confirm",safety);
+            }
+            if(findDescription(root,"操作密码",false,0)!=null||findDescription(root,"请输入密码",false,0)!=null)
+                return result("authorization","请在官方 App 完成安全验证");
+            if(before!=null){
+                AccessibilityNodeInfo control=findShortcut(root,key);
+                if(control==null&&("warm".equals(key)||"cool".equals(key))){
+                    AccessibilityNodeInfo mode=findId(root,"warm".equals(key)?"_CarHvacModeState__quickWarm":"_CarHvacModeState__quickCool",0);
+                    if(climateModeButton(mode,key))control=mode;
+                }
+                if(control!=null&&control.isChecked()!=before){
+                    if(!"lock".equals(key))return result("success",CONTROL_LABELS.get(key)+(before?"已关闭":"已开启")).put("active",!before);
+                    if(changedSince==0)changedSince=SystemClock.elapsedRealtime();
+                }else changedSince=0;
+            }
+            String message=feedback(root,key,before);
+            if(!message.equals(baseline)){
+                baseline="";
+                if(!message.isEmpty()){
+                    if(message.contains("失败")||message.contains("无法")||message.contains("超时")){
+                        failure=message;
+                        if(failedSince==0)failedSince=SystemClock.elapsedRealtime();
+                    }else{
+                        JSONObject response=result("success",message);
+                        if("lock".equals(key))response.put("doorUnlocked",unlocking);
+                        if(("warm".equals(key)||"cool".equals(key))&&before!=null)response.put("active",!before);
+                        return response;
+                    }
                 }
             }
+            long now=SystemClock.elapsedRealtime();
+            if(failedSince>0&&changedSince==0&&now-failedSince>=650)return result("failed",failure);
         }
+        if(!failure.isEmpty())return result("failed",failure);
+        if(changedSince>0&&SystemClock.elapsedRealtime()-changedSince>=800)
+            return result("success",unlocking?"已同步解锁状态":"已同步上锁状态").put("doorUnlocked",unlocking);
         return result("submitted","已提交官方车控，等待车辆反馈");
     }
 
-    private static String feedback(AccessibilityNodeInfo root,String key){
+    private static String feedback(AccessibilityNodeInfo root,String key,Boolean before){
         if(root==null)return "";
-        String[] terms;
-        switch(key){
-            case "lock":case "unlock":terms=new String[]{"车辆解锁成功","车辆上锁成功","车辆解锁失败","车辆上锁失败"};break;
-            case "air":terms=new String[]{"空调已开启","空调已关闭","空调开启失败","空调关闭失败"};break;
-            case "window":terms=new String[]{"车窗已开启通风","车窗已关闭","车窗开启失败","车窗关闭失败","车窗关闭成功"};break;
-            case "trunk":terms=new String[]{"后备箱已开启","后备箱已关闭","后备箱开启成功","后备箱关闭成功","后备箱开启失败","后备箱关闭失败","后备箱控制失败","后备箱已解锁","后备箱解锁成功","后备箱解锁失败"};break;
-            case "find":terms=new String[]{"鸣笛成功","车辆鸣笛成功","鸣笛失败","车辆鸣笛失败","车辆已鸣笛","鸣笛已开启","寻车成功"};break;
-            case "flash":terms=new String[]{"闪灯成功","车辆闪灯成功","闪灯失败","车辆闪灯失败","车辆已闪灯","闪灯已开启"};break;
-            case "charge":terms=new String[]{"充电已开启","充电已停止","充电开启失败","充电停止失败"};break;
-            default:return "";
+        if("lock".equals(key)){
+            String direction=Boolean.TRUE.equals(before)?"上锁":"解锁";
+            for(String suffix:new String[]{"成功","失败","超时"}){
+                String term="车辆"+direction+suffix;
+                if(findDescription(root,term,true,0)!=null)return term;
+            }
+            return "";
         }
-        for(String term:terms)if(findDescription(root,term,true,0)!=null)return term;
-        return officialFeedback(root,key,0);
+        if("find".equals(key)&&findDescription(root,"寻车成功",true,0)!=null)return "寻车成功";
+        return officialFeedback(root,CONTROL_LABELS.get(key),0);
     }
 
-    private static String officialFeedback(AccessibilityNodeInfo node,String key,int depth){
-        if(node==null||depth>60||!node.isVisibleToUser())return "";
+    private static String officialFeedback(AccessibilityNodeInfo node,String subject,int depth){
+        if(subject==null||node==null||depth>60||!node.isVisibleToUser())return "";
         String value=label(node).trim();
-        String subject="air".equals(key)?"空调":"charge".equals(key)?"充电":("lock".equals(key)||"unlock".equals(key))?"车辆":CONTROL_LABELS.get(key);
-        if(subject!=null&&value.length()<=45&&value.contains(subject)&&
-                (value.contains("成功")||value.contains("失败")||value.contains("已启动")||value.contains("已停止")||value.contains("无法")||value.contains("超时")))return value;
-        for(int i=0;i<node.getChildCount();i++){String found=officialFeedback(node.getChild(i),key,depth+1);if(!found.isEmpty())return found;}
-        return "";
-    }
-
-    private static JSONObject charge(Session session,AccessibilityNodeInfo card)throws Exception{
-        if(!session.tap(card))return result("unavailable","无法打开官方充电中心");
-        int pages=1;
-        try{
-            for(int i=0;i<10;i++){
-                SystemClock.sleep(180);AccessibilityNodeInfo root=session.root();
-                AccessibilityNodeInfo manager=exactButton(root,"充电管理");
-                if(manager==null)continue;
-                if(!session.tap(manager))return result("unavailable","无法打开官方充电管理");
-                pages=2;break;
-            }
-            if(pages!=2)return result("unavailable","官方充电管理当前无法打开");
-            for(int i=0;i<10;i++){
-                SystemClock.sleep(180);AccessibilityNodeInfo root=session.root();
-                if(findDescription(root,"充电管理",true,0)==null)continue;
-                AccessibilityNodeInfo button=exactButton(root,"开始充电");
-                if(button==null)button=exactButton(root,"停止充电");
-                if(button!=null&&session.tap(button))return receipt(session,"charge",null);
-                if(findDescription(root,"充电限值",false,0)!=null)return result("unavailable","官方未提供充电启停按钮，请检查车辆是否接入充电桩");
-            }
-            return result("unavailable","官方充电管理当前未提供启停操作");
-        }finally{
-            for(int i=0;i<pages;i++){session.back();SystemClock.sleep(180);}
+        if(value.length()<=45&&value.contains(subject)&&
+                (value.contains("成功")||value.contains("失败")||value.contains("已开启")||value.contains("已关闭")
+                        ||value.contains("已启动")||value.contains("已停止")||value.contains("无法")||value.contains("超时")))return value;
+        for(int i=0;i<node.getChildCount();i++){
+            String found=officialFeedback(node.getChild(i),subject,depth+1);
+            if(!found.isEmpty())return found;
         }
+        return "";
     }
 
     private static String label(AccessibilityNodeInfo node){
@@ -399,12 +531,18 @@ public final class VwLiveCommand {
             if(!match.find())return "unknown";
             String token=match.group(1);if(match.find())return "unknown";
             Process cap=new ProcessBuilder("screencap","-d",token,"-p").start();
-            try(InputStream input=cap.getInputStream()){screenshot=BitmapFactory.decodeStream(input);}
+            try(InputStream input=cap.getInputStream()){
+                BitmapRegionDecoder decoder=BitmapRegionDecoder.newInstance(input,false);
+                if(decoder==null)return "unknown";
+                try{
+                    if(!bounds.intersect(0,0,decoder.getWidth(),decoder.getHeight()))return "unknown";
+                    screenshot=decoder.decodeRegion(bounds,null);
+                }finally{decoder.recycle();}
+            }
             if(cap.waitFor()!=0||screenshot==null)return "unknown";
-            if(!bounds.intersect(0,0,screenshot.getWidth(),screenshot.getHeight()))return "unknown";
             int white=0,gold=0;
-            for(int y=bounds.top;y<bounds.bottom;y++){
-                for(int x=bounds.left;x<bounds.right;x++){
+            for(int y=0;y<screenshot.getHeight();y++){
+                for(int x=0;x<screenshot.getWidth();x++){
                     int pixel=screenshot.getPixel(x,y);
                     int r=(pixel>>16)&255,g=(pixel>>8)&255,b=pixel&255;
                     if(r>170&&g>130&&b<175&&r-b>45&&g-b>25)gold++;

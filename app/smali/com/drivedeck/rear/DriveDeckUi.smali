@@ -17,7 +17,7 @@
 
 
 # static fields
-.field private static final BG:I = -0xf5efea
+.field private static final BG:I = -0xeeeeef
 
 .field private static final BRAND_IDS:Ljava/util/Map;
     .annotation system Ldalvik/annotation/Signature;
@@ -30,19 +30,23 @@
     .end annotation
 .end field
 
-.field private static final CARD:I = -0xece2da
+.field private static final CARD:I = -0xe3e3e4
 
-.field private static final LINE:I = -0xd3c3b7
+.field private static final GOLD:I = -0x102e7c
 
-.field private static final MUTED:I = -0x5a493f
+.field private static final LINE:I = -0xcbcbcc
 
-.field private static final TEAL:I = -0x971e3b
+.field private static final MAIN:Landroid/os/Handler;
+
+.field private static final MUTED:I = -0x55565a
 
 .field private static final VW:Ljava/lang/String; = "com.dssomobile.oneApp"
 
 .field private static final VW_PROVIDER:Ljava/lang/String; = "com.dssomobile.oneapp.app.app.cea_mm_widget.widget.cea_mm.widget_provider."
 
-.field private static final WHITE:I = -0xe0909
+.field private static final WHITE:I = -0xa0c11
+
+.field private static lastRearRecovery:J
 
 .field private static unyx07Side:Landroid/graphics/Bitmap;
 
@@ -51,14 +55,25 @@
 .method static constructor <clinit>()V
     .locals 32
 
-    .line 419
+    .line 53
+    new-instance v0, Landroid/os/Handler;
+
+    invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
+
+    move-result-object v1
+
+    invoke-direct {v0, v1}, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
+
+    sput-object v0, Lcom/drivedeck/rear/DriveDeckUi;->MAIN:Landroid/os/Handler;
+
+    .line 467
     new-instance v0, Ljava/util/HashMap;
 
     invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
 
     sput-object v0, Lcom/drivedeck/rear/DriveDeckUi;->BRAND_IDS:Ljava/util/Map;
 
-    .line 421
+    .line 469
     const-string v0, "com.lynkco.customer"
 
     const-string v1, "lynk"
@@ -303,7 +318,7 @@
 
     move-result-object v0
 
-    .line 427
+    .line 475
     const/4 v1, 0x0
 
     move v2, v1
@@ -329,7 +344,7 @@
 
     goto :goto_0
 
-    .line 428
+    .line 476
     :cond_0
     return-void
 .end method
@@ -337,7 +352,7 @@
 .method private constructor <init>()V
     .locals 0
 
-    .line 53
+    .line 101
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -430,7 +445,7 @@
 .method private static add(Landroid/widget/LinearLayout;Landroid/view/View;I)V
     .locals 3
 
-    .line 135
+    .line 183
     new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v1, -0x1
@@ -439,20 +454,20 @@
 
     invoke-direct {v0, v1, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 136
+    .line 184
     iput p2, v0, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
-    .line 137
+    .line 185
     invoke-virtual {p0, p1, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 138
+    .line 186
     return-void
 .end method
 
 .method public static afterUpdate(Landroid/widget/FrameLayout;Lorg/json/JSONObject;)V
     .locals 17
 
-    .line 836
+    .line 930
     move-object/from16 v0, p0
 
     const-string v1, "unit"
@@ -498,7 +513,7 @@
     :try_end_0
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
 
-    .line 837
+    .line 931
     const/4 v8, 0x0
 
     if-nez p1, :cond_0
@@ -510,7 +525,7 @@
     :cond_0
     move v9, v8
 
-    .line 838
+    .line 932
     :goto_0
     const-string v10, "km"
 
@@ -556,7 +571,7 @@
     :cond_1
     move-object/from16 v11, p1
 
-    .line 839
+    .line 933
     :cond_2
     :goto_1
     const-string v1, "energy"
@@ -569,7 +584,7 @@
     :try_end_1
     .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_1} :catch_0
 
-    .line 840
+    .line 934
     const-string v12, ""
 
     if-eqz v11, :cond_5
@@ -645,7 +660,7 @@
     :cond_5
     move/from16 v16, v9
 
-    .line 841
+    .line 935
     move-object v8, v12
 
     :goto_3
@@ -674,7 +689,7 @@
 
     invoke-virtual {v4, v2}, Landroid/widget/TextView;->setVisibility(I)V
 
-    .line 842
+    .line 936
     :cond_7
     invoke-virtual {v8}, Ljava/lang/String;->isEmpty()Z
 
@@ -763,7 +778,7 @@
 
     goto :goto_4
 
-    .line 843
+    .line 937
     :cond_9
     if-nez v11, :cond_a
 
@@ -773,12 +788,12 @@
 
     invoke-virtual {v5, v3}, Landroid/widget/TextView;->setVisibility(I)V
 
-    .line 844
+    .line 938
     :cond_a
     :goto_4
     invoke-virtual {v6, v3}, Landroid/widget/TextView;->setVisibility(I)V
 
-    .line 845
+    .line 939
     const-string v1, "facts"
 
     invoke-static {v0, v1}, Lcom/drivedeck/rear/DriveDeckUi;->field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
@@ -789,17 +804,17 @@
 
     invoke-virtual {v1, v3}, Landroid/view/View;->setVisibility(I)V
 
-    .line 847
+    .line 941
     invoke-virtual {v7, v3}, Landroid/widget/TextView;->setVisibility(I)V
 
-    .line 848
+    .line 942
     invoke-static {v0}, Lcom/drivedeck/rear/DriveDeckUi;->rearPicture(Landroid/widget/FrameLayout;)V
 
     invoke-static {v0}, Lcom/drivedeck/rear/DriveDeckUi;->rearControls(Landroid/widget/FrameLayout;)V
     :try_end_2
     .catch Ljava/lang/Exception; {:try_start_2 .. :try_end_2} :catch_0
 
-    .line 849
+    .line 943
     goto :goto_5
 
     :catch_0
@@ -811,7 +826,7 @@
 
     invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 850
+    .line 944
     :goto_5
     return-void
 .end method
@@ -819,7 +834,7 @@
 .method private static alphabetical(Ljava/lang/String;)Ljava/lang/String;
     .locals 3
 
-    .line 386
+    .line 434
     const-string v0, "\u957f\u5b89"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
@@ -858,7 +873,7 @@
 
     return-object p0
 
-    .line 387
+    .line 435
     :cond_0
     const-string v0, "\u957f\u57ce"
 
@@ -896,7 +911,7 @@
 
     return-object p0
 
-    .line 388
+    .line 436
     :cond_1
     const-string v0, "\u4e50\u9053"
 
@@ -910,7 +925,7 @@
 
     return-object p0
 
-    .line 390
+    .line 438
     :cond_2
     :try_start_0
     const-string v0, "Han-Latin; NFD; [:Nonspacing Mark:] Remove; NFC; Lower()"
@@ -919,7 +934,7 @@
 
     move-result-object v0
 
-    .line 391
+    .line 439
     invoke-virtual {v0, p0}, Landroid/icu/text/Transliterator;->transliterate(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
@@ -934,10 +949,10 @@
     :try_end_0
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
 
-    .line 390
+    .line 438
     return-object p0
 
-    .line 392
+    .line 440
     :catch_0
     move-exception v0
 
@@ -953,7 +968,7 @@
 .method private static append([[Ljava/lang/String;[[Ljava/lang/String;)[[Ljava/lang/String;
     .locals 3
 
-    .line 908
+    .line 1002
     array-length v0, p0
 
     array-length v1, p1
@@ -966,7 +981,7 @@
 
     check-cast v0, [[Ljava/lang/String;
 
-    .line 909
+    .line 1003
     array-length p0, p0
 
     array-length v1, p1
@@ -975,14 +990,14 @@
 
     invoke-static {p1, v2, v0, p0, v1}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
 
-    .line 910
+    .line 1004
     return-object v0
 .end method
 
 .method public static back(Landroid/app/Activity;)Z
     .locals 4
 
-    .line 314
+    .line 362
     const/4 v0, 0x0
 
     :try_start_0
@@ -994,7 +1009,7 @@
 
     check-cast v1, Landroid/widget/LinearLayout;
 
-    .line 315
+    .line 363
     const-string v2, "deck-button-editor"
 
     invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
@@ -1009,7 +1024,7 @@
 
     return v3
 
-    .line 316
+    .line 364
     :cond_0
     const-string v2, "deck-picker"
 
@@ -1019,7 +1034,7 @@
 
     check-cast v2, Lcom/drivedeck/rear/DriveDeckUi$PickerPage;
 
-    .line 317
+    .line 365
     if-eqz v2, :cond_1
 
     iget-boolean v1, v2, Lcom/drivedeck/rear/DriveDeckUi$PickerPage;->returnToSettings:Z
@@ -1028,7 +1043,7 @@
 
     return v3
 
-    .line 318
+    .line 366
     :cond_1
     const-string v2, "deck-settings-page"
 
@@ -1036,7 +1051,7 @@
 
     move-result-object v1
 
-    .line 319
+    .line 367
     if-eqz v1, :cond_2
 
     invoke-virtual {v1}, Landroid/view/View;->getVisibility()I
@@ -1051,21 +1066,21 @@
 
     return v3
 
-    .line 320
+    .line 368
     :catch_0
     move-exception p0
 
     :cond_2
     nop
 
-    .line 321
+    .line 369
     return v0
 .end method
 
 .method public static beforeUpdate(Landroid/widget/FrameLayout;Lorg/json/JSONObject;)V
     .locals 1
 
-    .line 831
+    .line 925
     :try_start_0
     const-string p1, "panel"
 
@@ -1097,7 +1112,7 @@
 
     invoke-static {p1, v0, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 832
+    .line 926
     :goto_0
     return-void
 .end method
@@ -1110,7 +1125,7 @@
         }
     .end annotation
 
-    .line 486
+    .line 534
     const-string v0, "prefs"
 
     invoke-static {p0, v0}, Lcom/drivedeck/rear/DriveDeckUi;->field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
@@ -1119,7 +1134,7 @@
 
     check-cast v0, Landroid/content/SharedPreferences;
 
-    .line 487
+    .line 535
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v1
@@ -1140,7 +1155,7 @@
 
     invoke-virtual {v1, v2}, Ljava/lang/reflect/Method;->setAccessible(Z)V
 
-    .line 488
+    .line 536
     const/4 v2, 0x0
 
     filled-new-array {p1}, [Ljava/lang/Object;
@@ -1159,7 +1174,7 @@
 
     move-result p1
 
-    .line 489
+    .line 537
     invoke-static {p0}, Landroid/appwidget/AppWidgetManager;->getInstance(Landroid/content/Context;)Landroid/appwidget/AppWidgetManager;
 
     move-result-object p0
@@ -1174,7 +1189,7 @@
 .method private static brandBadge(Landroid/app/Activity;Ljava/lang/String;I)Landroid/widget/ImageView;
     .locals 6
 
-    .line 431
+    .line 479
     new-instance v0, Landroid/widget/ImageView;
 
     invoke-direct {v0, p0}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
@@ -1183,7 +1198,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setScaleType(Landroid/widget/ImageView$ScaleType;)V
 
-    .line 432
+    .line 480
     sget-object v1, Lcom/drivedeck/rear/DriveDeckUi;->BRAND_IDS:Ljava/util/Map;
 
     invoke-interface {v1, p1}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
@@ -1192,7 +1207,7 @@
 
     check-cast v1, Ljava/lang/String;
 
-    .line 433
+    .line 481
     const-string v2, "yipai"
 
     invoke-virtual {v2, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -1225,7 +1240,7 @@
 
     invoke-virtual {v0, v2}, Landroid/widget/ImageView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 434
+    .line 482
     const/high16 v2, 0x40a00000    # 5.0f
 
     invoke-static {p0, v2}, Lcom/drivedeck/rear/DriveDeckUi;->dp(Landroid/content/Context;F)I
@@ -1234,10 +1249,10 @@
 
     invoke-virtual {v0, v2, v2, v2, v2}, Landroid/widget/ImageView;->setPadding(IIII)V
 
-    .line 435
+    .line 483
     nop
 
-    .line 436
+    .line 484
     if-eqz v1, :cond_3
 
     :try_start_0
@@ -1275,7 +1290,7 @@
     :try_end_0
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
 
-    .line 437
+    .line 485
     :try_start_1
     invoke-static {v1}, Landroid/graphics/BitmapFactory;->decodeStream(Ljava/io/InputStream;)Landroid/graphics/Bitmap;
 
@@ -1291,7 +1306,7 @@
 
     move v4, v2
 
-    .line 438
+    .line 486
     :cond_1
     if-eqz v1, :cond_3
 
@@ -1302,7 +1317,7 @@
 
     goto :goto_2
 
-    .line 436
+    .line 484
     :catchall_0
     move-exception v2
 
@@ -1327,11 +1342,11 @@
     :try_end_4
     .catch Ljava/lang/Exception; {:try_start_4 .. :try_end_4} :catch_0
 
-    .line 438
+    .line 486
     :catch_0
     move-exception v1
 
-    .line 439
+    .line 487
     :cond_3
     :goto_2
     if-nez v4, :cond_4
@@ -1354,7 +1369,7 @@
     :catch_1
     move-exception p1
 
-    .line 440
+    .line 488
     :cond_4
     :goto_3
     new-instance p1, Landroid/widget/LinearLayout$LayoutParams;
@@ -1373,15 +1388,15 @@
 
     invoke-virtual {v0, p1}, Landroid/widget/ImageView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 441
+    .line 489
     return-object v0
 .end method
 
 .method private static button(Landroid/content/Context;Ljava/lang/String;Ljava/lang/Runnable;)Landroid/widget/TextView;
     .locals 4
 
-    .line 96
-    const v0, -0xe0909
+    .line 144
+    const v0, -0xa0c11
 
     const/4 v1, 0x1
 
@@ -1391,12 +1406,12 @@
 
     move-result-object p1
 
-    .line 97
+    .line 145
     const/16 v0, 0x11
 
     invoke-virtual {p1, v0}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 98
+    .line 146
     const/high16 v0, 0x41400000    # 12.0f
 
     invoke-static {p0, v0}, Lcom/drivedeck/rear/DriveDeckUi;->dp(Landroid/content/Context;F)I
@@ -1417,7 +1432,7 @@
 
     invoke-virtual {p1, v1, v2, v3, v0}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 99
+    .line 147
     const/high16 v0, 0x41700000    # 15.0f
 
     invoke-static {p0, v0}, Lcom/drivedeck/rear/DriveDeckUi;->dp(Landroid/content/Context;F)I
@@ -1426,9 +1441,9 @@
 
     int-to-float p0, p0
 
-    const v0, -0xece2da
+    const v0, -0xe3e3e4
 
-    const v1, -0xd3c3b7
+    const v1, -0xcbcbcc
 
     invoke-static {v0, v1, p0}, Lcom/drivedeck/rear/DriveDeckUi;->shape(IIF)Landroid/graphics/drawable/GradientDrawable;
 
@@ -1436,21 +1451,21 @@
 
     invoke-virtual {p1, p0}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 100
+    .line 148
     new-instance p0, Lcom/drivedeck/rear/DriveDeckUi$$ExternalSyntheticLambda1;
 
     invoke-direct {p0, p2}, Lcom/drivedeck/rear/DriveDeckUi$$ExternalSyntheticLambda1;-><init>(Ljava/lang/Runnable;)V
 
     invoke-virtual {p1, p0}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 101
+    .line 149
     return-object p1
 .end method
 
 .method public static buttonLabel(Landroid/view/View;Landroid/view/View;)Ljava/lang/String;
     .locals 2
 
-    .line 884
+    .line 978
     if-nez p0, :cond_0
 
     const/4 p0, 0x0
@@ -1462,7 +1477,7 @@
 
     move-result-object p0
 
-    .line 885
+    .line 979
     :goto_0
     if-eqz p0, :cond_1
 
@@ -1487,7 +1502,7 @@
 
     move-result-object p0
 
-    .line 886
+    .line 980
     :cond_2
     const-string v0, ""
 
@@ -1506,7 +1521,7 @@
 
     move-result-object p0
 
-    .line 887
+    .line 981
     :goto_1
     invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
 
@@ -1518,7 +1533,7 @@
 
     move-result-object p0
 
-    .line 888
+    .line 982
     :cond_4
     invoke-virtual {p0}, Ljava/lang/String;->length()I
 
@@ -1556,7 +1571,7 @@
         }
     .end annotation
 
-    .line 68
+    .line 116
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v0
@@ -1565,12 +1580,12 @@
 
     move-result-object p1
 
-    .line 69
+    .line 117
     const/4 p2, 0x1
 
     invoke-virtual {p1, p2}, Ljava/lang/reflect/Method;->setAccessible(Z)V
 
-    .line 70
+    .line 118
     invoke-virtual {p1, p0, p3}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object p0
@@ -1581,24 +1596,24 @@
 .method private static column(Landroid/content/Context;)Landroid/widget/LinearLayout;
     .locals 1
 
-    .line 129
+    .line 177
     new-instance v0, Landroid/widget/LinearLayout;
 
     invoke-direct {v0, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 130
+    .line 178
     const/4 p0, 0x1
 
     invoke-virtual {v0, p0}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 131
+    .line 179
     return-object v0
 .end method
 
 .method private static detach(Landroid/view/View;)V
     .locals 1
 
-    .line 141
+    .line 189
     invoke-virtual {p0}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
 
     move-result-object v0
@@ -1615,7 +1630,7 @@
 
     invoke-virtual {v0, p0}, Landroid/view/ViewGroup;->removeView(Landroid/view/View;)V
 
-    .line 142
+    .line 190
     :cond_0
     return-void
 .end method
@@ -1623,7 +1638,7 @@
 .method static dp(Landroid/content/Context;F)I
     .locals 0
 
-    .line 74
+    .line 122
     invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
     move-result-object p0
@@ -1646,7 +1661,7 @@
 .method private static englishDay()Ljava/lang/String;
     .locals 3
 
-    .line 770
+    .line 852
     new-instance v0, Ljava/text/SimpleDateFormat;
 
     const-string v1, "EEE"
@@ -1680,7 +1695,7 @@
         }
     .end annotation
 
-    .line 695
+    .line 777
     invoke-static {p0, p1}, Lcom/drivedeck/rear/DriveDeckUi;->field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
 
     move-result-object p0
@@ -1702,7 +1717,7 @@
         }
     .end annotation
 
-    .line 56
+    .line 104
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v0
@@ -1711,12 +1726,12 @@
 
     move-result-object p1
 
-    .line 57
+    .line 105
     const/4 v0, 0x1
 
     invoke-virtual {p1, v0}, Ljava/lang/reflect/Field;->setAccessible(Z)V
 
-    .line 58
+    .line 106
     invoke-virtual {p1, p0}, Ljava/lang/reflect/Field;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object p0
@@ -1727,7 +1742,7 @@
 .method public static forwardControls(Landroid/widget/FrameLayout;Landroid/view/MotionEvent;)Z
     .locals 7
 
-    .line 774
+    .line 856
     const/4 v0, 0x0
 
     :try_start_0
@@ -1755,18 +1770,18 @@
 
     goto/16 :goto_3
 
-    .line 775
+    .line 857
     :cond_0
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getActionMasked()I
 
     move-result v2
 
-    .line 776
+    .line 858
     const/4 v3, 0x1
 
     if-nez v2, :cond_5
 
-    .line 777
+    .line 859
     const-string v4, "popup"
 
     invoke-static {p0, v4}, Lcom/drivedeck/rear/DriveDeckUi;->field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
@@ -1797,7 +1812,7 @@
 
     goto :goto_1
 
-    .line 778
+    .line 860
     :cond_1
     const-string v4, "panel"
 
@@ -1833,7 +1848,7 @@
 
     return v0
 
-    .line 779
+    .line 861
     :cond_2
     invoke-virtual {p1}, Landroid/view/MotionEvent;->getX()F
 
@@ -1903,12 +1918,12 @@
 
     goto :goto_2
 
-    .line 777
+    .line 859
     :cond_4
     :goto_1
     return v0
 
-    .line 781
+    .line 863
     :cond_5
     :goto_2
     iget-boolean p0, v1, Lcom/drivedeck/rear/ControlPager;->forwarded:Z
@@ -1917,7 +1932,7 @@
 
     return v0
 
-    .line 782
+    .line 864
     :cond_6
     invoke-static {p1}, Landroid/view/MotionEvent;->obtain(Landroid/view/MotionEvent;)Landroid/view/MotionEvent;
 
@@ -1951,7 +1966,7 @@
     :try_start_2
     invoke-virtual {p0}, Landroid/view/MotionEvent;->recycle()V
 
-    .line 783
+    .line 865
     if-eq v2, v3, :cond_7
 
     const/4 p0, 0x3
@@ -1961,11 +1976,11 @@
     :cond_7
     iput-boolean v0, v1, Lcom/drivedeck/rear/ControlPager;->forwarded:Z
 
-    .line 784
+    .line 866
     :cond_8
     return v3
 
-    .line 782
+    .line 864
     :catchall_0
     move-exception p1
 
@@ -1975,12 +1990,12 @@
     :try_end_2
     .catch Ljava/lang/Exception; {:try_start_2 .. :try_end_2} :catch_0
 
-    .line 774
+    .line 856
     :cond_9
     :goto_3
     return v0
 
-    .line 785
+    .line 867
     :catch_0
     move-exception p0
 
@@ -1996,7 +2011,7 @@
 .method public static home(Landroid/app/Activity;)V
     .locals 16
 
-    .line 146
+    .line 194
     move-object/from16 v0, p0
 
     const-string v1, "\u8bbe\u7f6e"
@@ -2012,7 +2027,7 @@
 
     check-cast v3, Landroid/widget/LinearLayout;
 
-    .line 147
+    .line 195
     invoke-virtual {v3, v2}, Landroid/widget/LinearLayout;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
 
     move-result-object v4
@@ -2021,9 +2036,9 @@
 
     return-void
 
-    .line 148
+    .line 196
     :cond_0
-    const v4, -0xf5efea
+    const v4, -0xeeeeef
 
     invoke-virtual {v3, v4}, Landroid/widget/LinearLayout;->setBackgroundColor(I)V
 
@@ -2049,7 +2064,7 @@
 
     invoke-virtual {v3, v6, v7, v8, v10}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 149
+    .line 197
     const-string v6, "homePresetName"
 
     invoke-static {v0, v6}, Lcom/drivedeck/rear/DriveDeckUi;->field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
@@ -2058,10 +2073,10 @@
 
     check-cast v6, Landroid/view/View;
 
-    .line 150
+    .line 198
     move-object v7, v6
 
-    .line 151
+    .line 199
     :goto_0
     invoke-virtual {v7}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
 
@@ -2085,7 +2100,7 @@
 
     goto :goto_0
 
-    .line 152
+    .line 200
     :cond_1
     invoke-virtual {v7}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
 
@@ -2095,7 +2110,7 @@
 
     return-void
 
-    .line 153
+    .line 201
     :cond_2
     const-string v8, "backgroundBox"
 
@@ -2105,15 +2120,15 @@
 
     check-cast v8, Landroid/widget/LinearLayout;
 
-    .line 154
+    .line 202
     invoke-static {v7}, Lcom/drivedeck/rear/DriveDeckUi;->detach(Landroid/view/View;)V
 
     invoke-static {v8}, Lcom/drivedeck/rear/DriveDeckUi;->detach(Landroid/view/View;)V
 
-    .line 155
+    .line 203
     invoke-virtual {v3}, Landroid/widget/LinearLayout;->removeAllViews()V
 
-    .line 156
+    .line 204
     invoke-virtual {v7, v2}, Landroid/view/View;->setTag(Ljava/lang/Object;)V
 
     invoke-static {v0, v9}, Lcom/drivedeck/rear/DriveDeckUi;->dp(Landroid/content/Context;F)I
@@ -2122,9 +2137,9 @@
 
     int-to-float v2, v2
 
-    const v10, -0xd3c3b7
+    const v10, -0xcbcbcc
 
-    const v11, -0xece2da
+    const v11, -0xe3e3e4
 
     invoke-static {v11, v10, v2}, Lcom/drivedeck/rear/DriveDeckUi;->shape(IIF)Landroid/graphics/drawable/GradientDrawable;
 
@@ -2132,7 +2147,7 @@
 
     invoke-virtual {v7, v2}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 157
+    .line 205
     new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v12, -0x2
@@ -2143,10 +2158,10 @@
 
     invoke-virtual {v3, v7, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 158
+    .line 206
     check-cast v6, Landroid/widget/TextView;
 
-    const v2, -0xe0909
+    const v2, -0xa0c11
 
     invoke-virtual {v6, v2}, Landroid/widget/TextView;->setTextColor(I)V
 
@@ -2154,7 +2169,7 @@
 
     invoke-virtual {v6, v7}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 159
+    .line 207
     const-string v6, "homeState"
 
     invoke-static {v0, v6}, Lcom/drivedeck/rear/DriveDeckUi;->field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
@@ -2163,11 +2178,11 @@
 
     check-cast v6, Landroid/widget/TextView;
 
-    const v7, -0x971e3b
+    const v7, -0x102e7c
 
     invoke-virtual {v6, v7}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 160
+    .line 208
     const-string v6, "homeDetail"
 
     invoke-static {v0, v6}, Lcom/drivedeck/rear/DriveDeckUi;->field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
@@ -2180,7 +2195,7 @@
 
     invoke-virtual {v6, v12}, Landroid/view/View;->setVisibility(I)V
 
-    .line 161
+    .line 209
     const-string v6, "mode3d"
 
     invoke-static {v0, v6}, Lcom/drivedeck/rear/DriveDeckUi;->field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
@@ -2189,7 +2204,7 @@
 
     check-cast v6, Landroid/view/View;
 
-    .line 162
+    .line 210
     invoke-virtual {v6}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
 
     move-result-object v14
@@ -2206,7 +2221,7 @@
 
     invoke-virtual {v6, v12}, Landroid/view/View;->setVisibility(I)V
 
-    .line 163
+    .line 211
     :cond_3
     const-string v6, "actionButton"
 
@@ -2216,7 +2231,7 @@
 
     check-cast v6, Landroid/widget/TextView;
 
-    .line 164
+    .line 212
     invoke-virtual {v6, v4}, Landroid/widget/TextView;->setTextColor(I)V
 
     const/high16 v14, 0x41600000    # 14.0f
@@ -2235,14 +2250,14 @@
 
     invoke-virtual {v6, v7}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 165
-    new-instance v7, Lcom/drivedeck/rear/DriveDeckUi$$ExternalSyntheticLambda5;
+    .line 213
+    new-instance v7, Lcom/drivedeck/rear/DriveDeckUi$$ExternalSyntheticLambda6;
 
-    invoke-direct {v7, v0}, Lcom/drivedeck/rear/DriveDeckUi$$ExternalSyntheticLambda5;-><init>(Landroid/app/Activity;)V
+    invoke-direct {v7, v0}, Lcom/drivedeck/rear/DriveDeckUi$$ExternalSyntheticLambda6;-><init>(Landroid/app/Activity;)V
 
     invoke-virtual {v6, v7}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 174
+    .line 222
     invoke-static {v0}, Lcom/drivedeck/rear/DriveDeckUi;->column(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v6
@@ -2251,12 +2266,12 @@
 
     invoke-virtual {v6, v7}, Landroid/widget/LinearLayout;->setTag(Ljava/lang/Object;)V
 
-    .line 175
+    .line 223
     invoke-static {v3, v6, v13}, Lcom/drivedeck/rear/DriveDeckUi;->add(Landroid/widget/LinearLayout;Landroid/view/View;I)V
 
     invoke-virtual {v6, v12}, Landroid/widget/LinearLayout;->setVisibility(I)V
 
-    .line 176
+    .line 224
     const/high16 v3, 0x41e00000    # 28.0f
 
     const/4 v7, 0x1
@@ -2267,12 +2282,12 @@
 
     invoke-static {v6, v3, v13}, Lcom/drivedeck/rear/DriveDeckUi;->add(Landroid/widget/LinearLayout;Landroid/view/View;I)V
 
-    .line 178
+    .line 226
     invoke-static {v0}, Lcom/drivedeck/rear/DriveDeckUi;->section(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v3
 
-    .line 179
+    .line 227
     const-string v12, "Shizuku"
 
     const/high16 v15, 0x41880000    # 17.0f
@@ -2283,10 +2298,10 @@
 
     invoke-static {v3, v2, v13}, Lcom/drivedeck/rear/DriveDeckUi;->add(Landroid/widget/LinearLayout;Landroid/view/View;I)V
 
-    .line 180
+    .line 228
     const-string v2, ""
 
-    const v12, -0x5a493f
+    const v12, -0x55565a
 
     invoke-static {v0, v2, v14, v12, v13}, Lcom/drivedeck/rear/DriveDeckUi;->text(Landroid/content/Context;Ljava/lang/String;FIZ)Landroid/widget/TextView;
 
@@ -2304,18 +2319,18 @@
 
     invoke-static {v3, v2, v4}, Lcom/drivedeck/rear/DriveDeckUi;->add(Landroid/widget/LinearLayout;Landroid/view/View;I)V
 
-    .line 181
+    .line 229
     const-string v2, "\u6388\u6743 Shizuku"
 
-    new-instance v4, Lcom/drivedeck/rear/DriveDeckUi$$ExternalSyntheticLambda6;
+    new-instance v4, Lcom/drivedeck/rear/DriveDeckUi$$ExternalSyntheticLambda7;
 
-    invoke-direct {v4, v0}, Lcom/drivedeck/rear/DriveDeckUi$$ExternalSyntheticLambda6;-><init>(Landroid/app/Activity;)V
+    invoke-direct {v4, v0}, Lcom/drivedeck/rear/DriveDeckUi$$ExternalSyntheticLambda7;-><init>(Landroid/app/Activity;)V
 
     invoke-static {v0, v2, v4}, Lcom/drivedeck/rear/DriveDeckUi;->button(Landroid/content/Context;Ljava/lang/String;Ljava/lang/Runnable;)Landroid/widget/TextView;
 
     move-result-object v2
 
-    .line 182
+    .line 230
     const-string v4, "deck-auth-button"
 
     invoke-virtual {v2, v4}, Landroid/widget/TextView;->setTag(Ljava/lang/Object;)V
@@ -2328,14 +2343,14 @@
 
     invoke-static {v3, v2, v10}, Lcom/drivedeck/rear/DriveDeckUi;->add(Landroid/widget/LinearLayout;Landroid/view/View;I)V
 
-    .line 183
+    .line 231
     invoke-static {v0, v5}, Lcom/drivedeck/rear/DriveDeckUi;->dp(Landroid/content/Context;F)I
 
     move-result v2
 
     invoke-static {v6, v3, v2}, Lcom/drivedeck/rear/DriveDeckUi;->add(Landroid/widget/LinearLayout;Landroid/view/View;I)V
 
-    .line 185
+    .line 233
     const-string v2, "\u8f66\u8f86\u8fde\u63a5"
 
     invoke-static {v0, v2, v14, v12, v7}, Lcom/drivedeck/rear/DriveDeckUi;->text(Landroid/content/Context;Ljava/lang/String;FIZ)Landroid/widget/TextView;
@@ -2348,26 +2363,13 @@
 
     invoke-static {v6, v2, v3}, Lcom/drivedeck/rear/DriveDeckUi;->add(Landroid/widget/LinearLayout;Landroid/view/View;I)V
 
-    .line 186
+    .line 234
     invoke-static {v0}, Lcom/drivedeck/rear/DriveDeckUi;->section(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v2
 
-    .line 187
+    .line 235
     const-string v3, "\u5207\u6362\u8f66\u8f86\u5e94\u7528"
-
-    new-instance v5, Lcom/drivedeck/rear/DriveDeckUi$$ExternalSyntheticLambda7;
-
-    invoke-direct {v5, v0}, Lcom/drivedeck/rear/DriveDeckUi$$ExternalSyntheticLambda7;-><init>(Landroid/app/Activity;)V
-
-    invoke-static {v0, v3, v5}, Lcom/drivedeck/rear/DriveDeckUi;->settingLink(Landroid/content/Context;Ljava/lang/String;Ljava/lang/Runnable;)Landroid/widget/TextView;
-
-    move-result-object v3
-
-    invoke-static {v2, v3, v13}, Lcom/drivedeck/rear/DriveDeckUi;->add(Landroid/widget/LinearLayout;Landroid/view/View;I)V
-
-    .line 188
-    const-string v3, "\u8fde\u63a5\u8f66\u63a7\u5361\u7247"
 
     new-instance v5, Lcom/drivedeck/rear/DriveDeckUi$$ExternalSyntheticLambda8;
 
@@ -2377,15 +2379,28 @@
 
     move-result-object v3
 
-    .line 191
+    invoke-static {v2, v3, v13}, Lcom/drivedeck/rear/DriveDeckUi;->add(Landroid/widget/LinearLayout;Landroid/view/View;I)V
+
+    .line 236
+    const-string v3, "\u8fde\u63a5\u8f66\u63a7\u5361\u7247"
+
+    new-instance v5, Lcom/drivedeck/rear/DriveDeckUi$$ExternalSyntheticLambda9;
+
+    invoke-direct {v5, v0}, Lcom/drivedeck/rear/DriveDeckUi$$ExternalSyntheticLambda9;-><init>(Landroid/app/Activity;)V
+
+    invoke-static {v0, v3, v5}, Lcom/drivedeck/rear/DriveDeckUi;->settingLink(Landroid/content/Context;Ljava/lang/String;Ljava/lang/Runnable;)Landroid/widget/TextView;
+
+    move-result-object v3
+
+    .line 239
     invoke-static {v0, v15}, Lcom/drivedeck/rear/DriveDeckUi;->dp(Landroid/content/Context;F)I
 
     move-result v5
 
-    .line 188
+    .line 236
     invoke-static {v2, v3, v5}, Lcom/drivedeck/rear/DriveDeckUi;->add(Landroid/widget/LinearLayout;Landroid/view/View;I)V
 
-    .line 192
+    .line 240
     const/high16 v3, 0x41200000    # 10.0f
 
     invoke-static {v0, v3}, Lcom/drivedeck/rear/DriveDeckUi;->dp(Landroid/content/Context;F)I
@@ -2394,7 +2409,7 @@
 
     invoke-static {v6, v2, v5}, Lcom/drivedeck/rear/DriveDeckUi;->add(Landroid/widget/LinearLayout;Landroid/view/View;I)V
 
-    .line 194
+    .line 242
     const-string v2, "\u80cc\u5c4f\u8bbe\u7f6e"
 
     invoke-static {v0, v2, v14, v12, v7}, Lcom/drivedeck/rear/DriveDeckUi;->text(Landroid/content/Context;Ljava/lang/String;FIZ)Landroid/widget/TextView;
@@ -2407,12 +2422,12 @@
 
     invoke-static {v6, v2, v5}, Lcom/drivedeck/rear/DriveDeckUi;->add(Landroid/widget/LinearLayout;Landroid/view/View;I)V
 
-    .line 195
+    .line 243
     const-string v2, "\u80cc\u5c4f\u6309\u94ae\u8bbe\u7f6e"
 
-    new-instance v5, Lcom/drivedeck/rear/DriveDeckUi$$ExternalSyntheticLambda9;
+    new-instance v5, Lcom/drivedeck/rear/DriveDeckUi$$ExternalSyntheticLambda10;
 
-    invoke-direct {v5, v0}, Lcom/drivedeck/rear/DriveDeckUi$$ExternalSyntheticLambda9;-><init>(Landroid/app/Activity;)V
+    invoke-direct {v5, v0}, Lcom/drivedeck/rear/DriveDeckUi$$ExternalSyntheticLambda10;-><init>(Landroid/app/Activity;)V
 
     invoke-static {v0, v2, v5}, Lcom/drivedeck/rear/DriveDeckUi;->settingLink(Landroid/content/Context;Ljava/lang/String;Ljava/lang/Runnable;)Landroid/widget/TextView;
 
@@ -2424,10 +2439,10 @@
 
     invoke-static {v6, v2, v5}, Lcom/drivedeck/rear/DriveDeckUi;->add(Landroid/widget/LinearLayout;Landroid/view/View;I)V
 
-    .line 196
+    .line 244
     if-eqz v8, :cond_4
 
-    .line 197
+    .line 245
     const/high16 v2, 0x41900000    # 18.0f
 
     invoke-static {v0, v2}, Lcom/drivedeck/rear/DriveDeckUi;->dp(Landroid/content/Context;F)I
@@ -2436,7 +2451,7 @@
 
     int-to-float v2, v2
 
-    const v5, -0xd3c3b7
+    const v5, -0xcbcbcc
 
     invoke-static {v11, v5, v2}, Lcom/drivedeck/rear/DriveDeckUi;->shape(IIF)Landroid/graphics/drawable/GradientDrawable;
 
@@ -2450,7 +2465,7 @@
 
     invoke-static {v6, v8, v2}, Lcom/drivedeck/rear/DriveDeckUi;->add(Landroid/widget/LinearLayout;Landroid/view/View;I)V
 
-    .line 200
+    .line 248
     :cond_4
     const-string v2, "homeScroll"
 
@@ -2460,22 +2475,22 @@
 
     check-cast v2, Landroid/widget/ScrollView;
 
-    .line 201
+    .line 249
     invoke-virtual {v2, v7}, Landroid/widget/ScrollView;->setFillViewport(Z)V
 
-    .line 202
+    .line 250
     invoke-virtual {v2}, Landroid/widget/ScrollView;->getParent()Landroid/view/ViewParent;
 
     move-result-object v4
 
     check-cast v4, Landroid/widget/FrameLayout;
 
-    .line 203
-    const v5, -0xf5efea
+    .line 251
+    const v5, -0xeeeeef
 
     invoke-virtual {v4, v5}, Landroid/widget/FrameLayout;->setBackgroundColor(I)V
 
-    .line 204
+    .line 252
     new-instance v5, Landroid/widget/LinearLayout;
 
     invoke-direct {v5, v0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
@@ -2484,7 +2499,7 @@
 
     invoke-virtual {v5, v6}, Landroid/widget/LinearLayout;->setTag(Ljava/lang/Object;)V
 
-    .line 205
+    .line 253
     const/16 v6, 0x11
 
     invoke-virtual {v5, v6}, Landroid/widget/LinearLayout;->setGravity(I)V
@@ -2497,7 +2512,7 @@
 
     int-to-float v6, v6
 
-    const v8, -0xd3c3b7
+    const v8, -0xcbcbcc
 
     invoke-static {v11, v8, v6}, Lcom/drivedeck/rear/DriveDeckUi;->shape(IIF)Landroid/graphics/drawable/GradientDrawable;
 
@@ -2505,7 +2520,7 @@
 
     invoke-virtual {v5, v6}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 206
+    .line 254
     invoke-static {v0, v15}, Lcom/drivedeck/rear/DriveDeckUi;->dp(Landroid/content/Context;F)I
 
     move-result v6
@@ -2526,7 +2541,7 @@
 
     invoke-virtual {v5, v6, v9, v10, v8}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 207
+    .line 255
     const-string v6, "\u8f66\u51b5"
 
     invoke-static {v0, v6, v13}, Lcom/drivedeck/rear/DriveDeckUi;->navItem(Landroid/app/Activity;Ljava/lang/String;Z)Landroid/view/View;
@@ -2543,7 +2558,7 @@
 
     invoke-virtual {v5, v6, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 208
+    .line 256
     invoke-static {v0, v1, v7}, Lcom/drivedeck/rear/DriveDeckUi;->navItem(Landroid/app/Activity;Ljava/lang/String;Z)Landroid/view/View;
 
     move-result-object v1
@@ -2556,7 +2571,7 @@
 
     invoke-virtual {v5, v1, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 209
+    .line 257
     new-instance v1, Landroid/widget/FrameLayout$LayoutParams;
 
     const/high16 v6, 0x42840000    # 66.0f
@@ -2571,7 +2586,7 @@
 
     invoke-direct {v1, v10, v6, v7}, Landroid/widget/FrameLayout$LayoutParams;-><init>(III)V
 
-    .line 210
+    .line 258
     const/high16 v6, 0x41800000    # 16.0f
 
     invoke-static {v0, v6}, Lcom/drivedeck/rear/DriveDeckUi;->dp(Landroid/content/Context;F)I
@@ -2590,14 +2605,14 @@
 
     invoke-virtual {v4, v5, v1}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 211
+    .line 259
     invoke-virtual {v2}, Landroid/widget/ScrollView;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
     move-result-object v1
 
     check-cast v1, Landroid/widget/FrameLayout$LayoutParams;
 
-    .line 212
+    .line 260
     const/high16 v3, 0x42ac0000    # 86.0f
 
     invoke-static {v0, v3}, Lcom/drivedeck/rear/DriveDeckUi;->dp(Landroid/content/Context;F)I
@@ -2608,14 +2623,14 @@
 
     invoke-virtual {v2, v1}, Landroid/widget/ScrollView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 213
+    .line 261
     invoke-static {v0, v13}, Lcom/drivedeck/rear/DriveDeckUi;->selectTab(Landroid/app/Activity;Z)V
 
     invoke-static {v0}, Lcom/drivedeck/rear/DriveDeckUi;->refreshAuthorization(Landroid/app/Activity;)V
     :try_end_0
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
 
-    .line 214
+    .line 262
     goto :goto_1
 
     :catch_0
@@ -2627,7 +2642,7 @@
 
     invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 215
+    .line 263
     :goto_1
     return-void
 .end method
@@ -2635,10 +2650,10 @@
 .method public static homeData(Landroid/app/Activity;)V
     .locals 8
 
-    .line 872
+    .line 966
     invoke-static {p0}, Lcom/drivedeck/rear/DriveDeckUi;->updateHomeStyle(Landroid/app/Activity;)V
 
-    .line 874
+    .line 968
     :try_start_0
     const-string v0, "staticView"
 
@@ -2652,7 +2667,7 @@
 
     return-void
 
-    .line 875
+    .line 969
     :cond_0
     invoke-static {v0}, Lcom/drivedeck/rear/VwLiveBridge;->data(Landroid/widget/FrameLayout;)Lorg/json/JSONObject;
 
@@ -2662,7 +2677,7 @@
 
     return-void
 
-    .line 876
+    .line 970
     :cond_1
     const-string v1, "carRange"
 
@@ -2688,7 +2703,7 @@
 
     check-cast p0, Landroid/widget/TextView;
 
-    .line 877
+    .line 971
     const-string v3, "range"
 
     invoke-virtual {v0, v3}, Lorg/json/JSONObject;->optString(Ljava/lang/String;)Ljava/lang/String;
@@ -2740,7 +2755,7 @@
 
     invoke-virtual {v1, v6}, Landroid/widget/TextView;->setVisibility(I)V
 
-    .line 878
+    .line 972
     :cond_2
     const-string v1, "readings"
 
@@ -2798,7 +2813,7 @@
 
     invoke-virtual {v2, v6}, Landroid/widget/TextView;->setVisibility(I)V
 
-    .line 879
+    .line 973
     :cond_3
     const-string v0, "\u8f66\u51b5\u5df2\u540c\u6b65"
 
@@ -2808,7 +2823,7 @@
     :try_end_1
     .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_1} :catch_0
 
-    .line 880
+    .line 974
     goto :goto_0
 
     :catch_0
@@ -2820,24 +2835,24 @@
 
     invoke-static {v0, v1, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 881
+    .line 975
     :goto_0
     return-void
 .end method
 
-.method static synthetic lambda$button$0(Ljava/lang/Runnable;Landroid/view/View;)V
+.method static synthetic lambda$button$1(Ljava/lang/Runnable;Landroid/view/View;)V
     .locals 0
 
-    .line 100
+    .line 148
     invoke-interface {p0}, Ljava/lang/Runnable;->run()V
 
     return-void
 .end method
 
-.method static synthetic lambda$home$1(Landroid/app/Activity;Landroid/view/View;)V
+.method static synthetic lambda$home$2(Landroid/app/Activity;Landroid/view/View;)V
     .locals 2
 
-    .line 166
+    .line 214
     invoke-static {p0}, Lcom/drivedeck/rear/DriveDeckUi;->shizukuGranted(Landroid/app/Activity;)Z
 
     move-result p1
@@ -2850,7 +2865,7 @@
 
     return-void
 
-    .line 168
+    .line 216
     :cond_0
     :try_start_0
     const-string p1, "prefs"
@@ -2861,7 +2876,7 @@
 
     check-cast p1, Landroid/content/SharedPreferences;
 
-    .line 169
+    .line 217
     invoke-interface {p1}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
 
     move-result-object p1
@@ -2874,14 +2889,14 @@
 
     invoke-interface {p1}, Landroid/content/SharedPreferences$Editor;->apply()V
 
-    .line 170
+    .line 218
     const-string p1, "onPrimaryAction"
 
     invoke-static {p0, p1}, Lcom/drivedeck/rear/DriveDeckUi;->run(Ljava/lang/Object;Ljava/lang/String;)V
     :try_end_0
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
 
-    .line 171
+    .line 219
     goto :goto_0
 
     :catch_0
@@ -2893,15 +2908,15 @@
 
     invoke-static {p1, v0, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 172
+    .line 220
     :goto_0
     return-void
 .end method
 
-.method static synthetic lambda$home$2(Landroid/app/Activity;)V
+.method static synthetic lambda$home$3(Landroid/app/Activity;)V
     .locals 1
 
-    .line 181
+    .line 229
     const-string v0, "setupShizuku"
 
     invoke-static {p0, v0}, Lcom/drivedeck/rear/DriveDeckUi;->run(Ljava/lang/Object;Ljava/lang/String;)V
@@ -2911,10 +2926,10 @@
     return-void
 .end method
 
-.method static synthetic lambda$home$3(Landroid/app/Activity;)V
+.method static synthetic lambda$home$4(Landroid/app/Activity;)V
     .locals 1
 
-    .line 187
+    .line 235
     const-string v0, "showPresetPicker"
 
     invoke-static {p0, v0}, Lcom/drivedeck/rear/DriveDeckUi;->run(Ljava/lang/Object;Ljava/lang/String;)V
@@ -2922,10 +2937,10 @@
     return-void
 .end method
 
-.method static synthetic lambda$home$4(Landroid/app/Activity;)V
+.method static synthetic lambda$home$5(Landroid/app/Activity;)V
     .locals 2
 
-    .line 189
+    .line 237
     invoke-static {p0}, Lcom/drivedeck/rear/DriveDeckUi;->shizukuGranted(Landroid/app/Activity;)Z
 
     move-result v0
@@ -2944,38 +2959,38 @@
 
     return-void
 
-    .line 190
+    .line 238
     :cond_0
     const-string v0, "pickCarWidget"
 
     invoke-static {p0, v0}, Lcom/drivedeck/rear/DriveDeckUi;->run(Ljava/lang/Object;Ljava/lang/String;)V
 
-    .line 191
+    .line 239
     return-void
 .end method
 
-.method static synthetic lambda$home$5(Landroid/app/Activity;)V
+.method static synthetic lambda$home$6(Landroid/app/Activity;)V
     .locals 0
 
-    .line 195
+    .line 243
     invoke-static {p0}, Lcom/drivedeck/rear/ControlPager;->configure(Landroid/app/Activity;)V
 
     return-void
 .end method
 
-.method static synthetic lambda$navItem$6(Landroid/app/Activity;ZLandroid/view/View;)V
+.method static synthetic lambda$navItem$7(Landroid/app/Activity;ZLandroid/view/View;)V
     .locals 0
 
-    .line 234
+    .line 282
     invoke-static {p0, p1}, Lcom/drivedeck/rear/DriveDeckUi;->selectTab(Landroid/app/Activity;Z)V
 
     return-void
 .end method
 
-.method static synthetic lambda$rear$11(Landroid/widget/FrameLayout;Landroid/view/View;)V
+.method static synthetic lambda$rear$12(Landroid/widget/FrameLayout;Landroid/view/View;)V
     .locals 1
 
-    .line 749
+    .line 831
     const/4 v0, 0x6
 
     invoke-virtual {p1, v0}, Landroid/view/View;->performHapticFeedback(I)Z
@@ -2985,10 +3000,10 @@
     return-void
 .end method
 
-.method static synthetic lambda$rear$12(Ljava/lang/Object;Landroid/view/View;)V
+.method static synthetic lambda$rear$13(Ljava/lang/Object;Landroid/view/View;)V
     .locals 0
 
-    .line 761
+    .line 843
     const-string p1, "clockHome"
 
     invoke-static {p0, p1}, Lcom/drivedeck/rear/DriveDeckUi;->run(Ljava/lang/Object;Ljava/lang/String;)V
@@ -2996,10 +3011,231 @@
     return-void
 .end method
 
-.method static synthetic lambda$showVehiclePicker$9(Lcom/drivedeck/rear/DriveDeckUi$PickerPage;Landroid/app/Activity;Lcom/drivedeck/rear/DriveDeckUi$VehicleApp;Landroid/view/View;)V
+.method static synthetic lambda$recoverRear$0(Landroid/app/Activity;)V
+    .locals 10
+
+    .line 81
+    const-string v0, "DriveDeck"
+
+    const-string v1, "running"
+
+    invoke-virtual {p0}, Landroid/app/Activity;->isDestroyed()Z
+
+    move-result v2
+
+    if-nez v2, :cond_6
+
+    invoke-virtual {p0}, Landroid/app/Activity;->isFinishing()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_0
+
+    goto/16 :goto_3
+
+    .line 83
+    :cond_0
+    :try_start_0
+    invoke-static {p0, v1}, Lcom/drivedeck/rear/DriveDeckUi;->field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Ljava/lang/Boolean;
+
+    invoke-virtual {v2}, Ljava/lang/Boolean;->booleanValue()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_5
+
+    const-string v2, "staging"
+
+    invoke-static {p0, v2}, Lcom/drivedeck/rear/DriveDeckUi;->field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Ljava/lang/Boolean;
+
+    invoke-virtual {v2}, Ljava/lang/Boolean;->booleanValue()Z
+
+    move-result v2
+
+    if-nez v2, :cond_5
+
+    const-string v2, "rearHomeRequested"
+
+    .line 84
+    invoke-static {p0, v2}, Lcom/drivedeck/rear/DriveDeckUi;->field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Ljava/lang/Boolean;
+
+    invoke-virtual {v2}, Ljava/lang/Boolean;->booleanValue()Z
+
+    move-result v2
+
+    if-nez v2, :cond_5
+
+    const-string v2, "rear"
+
+    invoke-static {p0, v2}, Lcom/drivedeck/rear/DriveDeckUi;->field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object v2
+
+    if-eqz v2, :cond_1
+
+    goto :goto_1
+
+    .line 85
+    :cond_1
+    const-class v2, Landroid/hardware/display/DisplayManager;
+
+    invoke-virtual {p0, v2}, Landroid/app/Activity;->getSystemService(Ljava/lang/Class;)Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Landroid/hardware/display/DisplayManager;
+
+    .line 86
+    const/4 v3, 0x1
+
+    invoke-virtual {v2, v3}, Landroid/hardware/display/DisplayManager;->getDisplay(I)Landroid/view/Display;
+
+    move-result-object v2
+
+    .line 87
+    invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
+
+    move-result-wide v4
+
+    .line 88
+    if-eqz v2, :cond_4
+
+    invoke-virtual {v2}, Landroid/view/Display;->getState()I
+
+    move-result v2
+
+    const/4 v6, 0x2
+
+    if-ne v2, v6, :cond_4
+
+    sget-wide v6, Lcom/drivedeck/rear/DriveDeckUi;->lastRearRecovery:J
+
+    sub-long v6, v4, v6
+
+    const-wide/16 v8, 0x3a98
+
+    cmp-long v2, v6, v8
+
+    if-gez v2, :cond_2
+
+    goto :goto_0
+
+    .line 89
+    :cond_2
+    const-string v2, "com.drivedeck.rear.Shizuku"
+
+    invoke-static {v2}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
+
+    move-result-object v2
+
+    .line 90
+    const-string v6, "granted"
+
+    const/4 v7, 0x0
+
+    new-array v8, v7, [Ljava/lang/Class;
+
+    invoke-virtual {v2, v6, v8}, Ljava/lang/Class;->getDeclaredMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+
+    move-result-object v2
+
+    .line 91
+    invoke-virtual {v2, v3}, Ljava/lang/reflect/Method;->setAccessible(Z)V
+
+    .line 92
+    new-array v3, v7, [Ljava/lang/Object;
+
+    const/4 v6, 0x0
+
+    invoke-virtual {v2, v6, v3}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Ljava/lang/Boolean;
+
+    invoke-virtual {v2}, Ljava/lang/Boolean;->booleanValue()Z
+
+    move-result v2
+
+    if-nez v2, :cond_3
+
+    return-void
+
+    .line 93
+    :cond_3
+    sput-wide v4, Lcom/drivedeck/rear/DriveDeckUi;->lastRearRecovery:J
+
+    .line 94
+    invoke-static {v7}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+
+    move-result-object v2
+
+    invoke-static {p0, v1, v2}, Lcom/drivedeck/rear/DriveDeckUi;->setField(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Object;)V
+
+    .line 95
+    const-string v1, "start"
+
+    new-array v2, v7, [Ljava/lang/Class;
+
+    new-array v3, v7, [Ljava/lang/Object;
+
+    invoke-static {p0, v1, v2, v3}, Lcom/drivedeck/rear/DriveDeckUi;->call(Ljava/lang/Object;Ljava/lang/String;[Ljava/lang/Class;[Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 96
+    const-string p0, "restarting lost rear surface"
+
+    invoke-static {v0, p0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+    :try_end_0
+    .catch Ljava/lang/ReflectiveOperationException; {:try_start_0 .. :try_end_0} :catch_0
+    .catch Ljava/lang/RuntimeException; {:try_start_0 .. :try_end_0} :catch_0
+
+    .line 97
+    goto :goto_2
+
+    .line 88
+    :cond_4
+    :goto_0
+    return-void
+
+    .line 84
+    :cond_5
+    :goto_1
+    return-void
+
+    .line 97
+    :catch_0
+    move-exception p0
+
+    const-string v1, "recover rear surface"
+
+    invoke-static {v0, v1, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+
+    .line 98
+    :goto_2
+    return-void
+
+    .line 81
+    :cond_6
+    :goto_3
+    return-void
+.end method
+
+.method static synthetic lambda$showVehiclePicker$10(Lcom/drivedeck/rear/DriveDeckUi$PickerPage;Landroid/app/Activity;Lcom/drivedeck/rear/DriveDeckUi$VehicleApp;Landroid/view/View;)V
     .locals 0
 
-    .line 468
+    .line 516
     :try_start_0
     invoke-virtual {p0}, Lcom/drivedeck/rear/DriveDeckUi$PickerPage;->close()V
 
@@ -3025,7 +3261,7 @@
     :try_end_0
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
 
-    .line 469
+    .line 517
     goto :goto_0
 
     :catch_0
@@ -3037,15 +3273,15 @@
 
     invoke-static {p1, p2, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 470
+    .line 518
     :goto_0
     return-void
 .end method
 
-.method static synthetic lambda$showWidgetPicker$10(Landroid/app/Activity;Landroid/appwidget/AppWidgetProviderInfo;Lcom/drivedeck/rear/DriveDeckUi$PickerPage;Landroid/view/View;)V
+.method static synthetic lambda$showWidgetPicker$11(Landroid/app/Activity;Landroid/appwidget/AppWidgetProviderInfo;Lcom/drivedeck/rear/DriveDeckUi$PickerPage;Landroid/view/View;)V
     .locals 2
 
-    .line 553
+    .line 601
     :try_start_0
     const-string p3, "dropPendingBind"
 
@@ -3067,7 +3303,7 @@
 
     invoke-static {p0, p3, v0}, Lcom/drivedeck/rear/DriveDeckUi;->setField(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Object;)V
 
-    .line 554
+    .line 602
     const-string p3, "bindRearWidget"
 
     const-class v0, Landroid/appwidget/AppWidgetProviderInfo;
@@ -3082,12 +3318,12 @@
 
     invoke-static {p0, p3, v0, p1}, Lcom/drivedeck/rear/DriveDeckUi;->call(Ljava/lang/Object;Ljava/lang/String;[Ljava/lang/Class;[Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 555
+    .line 603
     invoke-virtual {p2}, Lcom/drivedeck/rear/DriveDeckUi$PickerPage;->close()V
     :try_end_0
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
 
-    .line 556
+    .line 604
     goto :goto_0
 
     :catch_0
@@ -3099,24 +3335,24 @@
 
     invoke-static {p1, p2, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 557
+    .line 605
     :goto_0
     return-void
-.end method
-
-.method static synthetic lambda$vehicleApps$7(Lcom/drivedeck/rear/DriveDeckUi$VehicleApp;)Ljava/lang/String;
-    .locals 0
-
-    .line 415
-    iget-object p0, p0, Lcom/drivedeck/rear/DriveDeckUi$VehicleApp;->sort:Ljava/lang/String;
-
-    return-object p0
 .end method
 
 .method static synthetic lambda$vehicleApps$8(Lcom/drivedeck/rear/DriveDeckUi$VehicleApp;)Ljava/lang/String;
     .locals 0
 
-    .line 415
+    .line 463
+    iget-object p0, p0, Lcom/drivedeck/rear/DriveDeckUi$VehicleApp;->sort:Ljava/lang/String;
+
+    return-object p0
+.end method
+
+.method static synthetic lambda$vehicleApps$9(Lcom/drivedeck/rear/DriveDeckUi$VehicleApp;)Ljava/lang/String;
+    .locals 0
+
+    .line 463
     iget-object p0, p0, Lcom/drivedeck/rear/DriveDeckUi$VehicleApp;->name:Ljava/lang/String;
 
     return-object p0
@@ -3125,7 +3361,7 @@
 .method private static navItem(Landroid/app/Activity;Ljava/lang/String;Z)Landroid/view/View;
     .locals 6
 
-    .line 231
+    .line 279
     invoke-static {p0}, Lcom/drivedeck/rear/DriveDeckUi;->column(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v0
@@ -3146,7 +3382,7 @@
     :goto_0
     invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->setTag(Ljava/lang/Object;)V
 
-    .line 232
+    .line 280
     new-instance v2, Lcom/drivedeck/rear/DriveDeckUi$NavGlyph;
 
     invoke-direct {v2, p0, p2}, Lcom/drivedeck/rear/DriveDeckUi$NavGlyph;-><init>(Landroid/content/Context;Z)V
@@ -3167,8 +3403,8 @@
 
     invoke-virtual {v0, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 233
-    const v2, -0x5a493f
+    .line 281
+    const v2, -0x55565a
 
     const/4 v3, 0x1
 
@@ -3182,12 +3418,12 @@
 
     invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 234
+    .line 282
     invoke-virtual {v0, p1}, Landroid/widget/LinearLayout;->setContentDescription(Ljava/lang/CharSequence;)V
 
-    new-instance p1, Lcom/drivedeck/rear/DriveDeckUi$$ExternalSyntheticLambda4;
+    new-instance p1, Lcom/drivedeck/rear/DriveDeckUi$$ExternalSyntheticLambda5;
 
-    invoke-direct {p1, p0, p2}, Lcom/drivedeck/rear/DriveDeckUi$$ExternalSyntheticLambda4;-><init>(Landroid/app/Activity;Z)V
+    invoke-direct {p1, p0, p2}, Lcom/drivedeck/rear/DriveDeckUi$$ExternalSyntheticLambda5;-><init>(Landroid/app/Activity;Z)V
 
     invoke-virtual {v0, p1}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
@@ -3197,7 +3433,7 @@
 .method private static officialSide(Landroid/content/Context;)Landroid/graphics/Bitmap;
     .locals 2
 
-    .line 812
+    .line 906
     sget-object v0, Lcom/drivedeck/rear/DriveDeckUi;->unyx07Side:Landroid/graphics/Bitmap;
 
     if-nez v0, :cond_1
@@ -3216,7 +3452,17 @@
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
 
     :try_start_1
-    invoke-static {p0}, Landroid/graphics/BitmapFactory;->decodeStream(Ljava/io/InputStream;)Landroid/graphics/Bitmap;
+    new-instance v0, Landroid/graphics/BitmapFactory$Options;
+
+    invoke-direct {v0}, Landroid/graphics/BitmapFactory$Options;-><init>()V
+
+    const/4 v1, 0x2
+
+    iput v1, v0, Landroid/graphics/BitmapFactory$Options;->inSampleSize:I
+
+    const/4 v1, 0x0
+
+    invoke-static {p0, v1, v0}, Landroid/graphics/BitmapFactory;->decodeStream(Ljava/io/InputStream;Landroid/graphics/Rect;Landroid/graphics/BitmapFactory$Options;)Landroid/graphics/Bitmap;
 
     move-result-object v0
 
@@ -3266,7 +3512,7 @@
 
     invoke-static {v0, v1, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 813
+    .line 907
     :cond_1
     :goto_1
     sget-object p0, Lcom/drivedeck/rear/DriveDeckUi;->unyx07Side:Landroid/graphics/Bitmap;
@@ -3277,7 +3523,7 @@
 .method private static openOfficial(Landroid/app/Activity;Ljava/lang/Object;)V
     .locals 4
 
-    .line 114
+    .line 162
     const/4 v0, 0x0
 
     :try_start_0
@@ -3293,7 +3539,7 @@
 
     check-cast p1, Ljava/lang/String;
 
-    .line 115
+    .line 163
     invoke-virtual {p0}, Landroid/app/Activity;->getPackageManager()Landroid/content/pm/PackageManager;
 
     move-result-object v1
@@ -3304,14 +3550,14 @@
 
     if-eqz v1, :cond_0
 
-    .line 116
+    .line 164
     new-instance v1, Landroid/content/Intent;
 
     const-string v2, "android.intent.action.MAIN"
 
     invoke-direct {v1, v2}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
 
-    .line 117
+    .line 165
     invoke-virtual {p0}, Landroid/app/Activity;->getPackageName()Ljava/lang/String;
 
     move-result-object v2
@@ -3324,37 +3570,37 @@
 
     const-string v2, "app"
 
-    .line 118
+    .line 166
     invoke-virtual {v1, v2, p1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
 
     move-result-object p1
 
-    .line 119
+    .line 167
     const/high16 v1, 0x10000000
 
     invoke-virtual {p1, v1}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
 
     move-result-object p1
 
-    .line 120
+    .line 168
     invoke-static {}, Landroid/app/ActivityOptions;->makeBasic()Landroid/app/ActivityOptions;
 
     move-result-object v1
 
-    .line 121
+    .line 169
     invoke-virtual {v1, v0}, Landroid/app/ActivityOptions;->setLaunchDisplayId(I)Landroid/app/ActivityOptions;
 
-    .line 122
+    .line 170
     invoke-virtual {v1}, Landroid/app/ActivityOptions;->toBundle()Landroid/os/Bundle;
 
     move-result-object v1
 
     invoke-virtual {p0, p1, v1}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;Landroid/os/Bundle;)V
 
-    .line 125
+    .line 173
     goto :goto_0
 
-    .line 115
+    .line 163
     :cond_0
     new-instance p1, Ljava/lang/IllegalStateException;
 
@@ -3366,11 +3612,11 @@
     :try_end_0
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
 
-    .line 123
+    .line 171
     :catch_0
     move-exception p1
 
-    .line 124
+    .line 172
     const-string p1, "\u65e0\u6cd5\u6253\u5f00\u539f\u8f66 App\uff0c\u8bf7\u5728\u4e3b\u5c4f\u68c0\u67e5\u5b89\u88c5\u72b6\u6001"
 
     invoke-static {p0, p1, v0}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
@@ -3379,7 +3625,7 @@
 
     invoke-virtual {p0}, Landroid/widget/Toast;->show()V
 
-    .line 126
+    .line 174
     :goto_0
     return-void
 .end method
@@ -3392,7 +3638,7 @@
         }
     .end annotation
 
-    .line 352
+    .line 400
     const-string v0, "homeBody"
 
     invoke-static {p0, v0}, Lcom/drivedeck/rear/DriveDeckUi;->field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
@@ -3401,7 +3647,7 @@
 
     check-cast v0, Landroid/widget/LinearLayout;
 
-    .line 353
+    .line 401
     const-string v1, "deck-vehicle"
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
@@ -3414,7 +3660,7 @@
 
     move-result-object v2
 
-    .line 354
+    .line 402
     const-string v3, "deck-picker"
 
     invoke-virtual {v0, v3}, Landroid/widget/LinearLayout;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
@@ -3423,7 +3669,7 @@
 
     check-cast v3, Lcom/drivedeck/rear/DriveDeckUi$PickerPage;
 
-    .line 355
+    .line 403
     const/4 v4, 0x0
 
     if-eqz v3, :cond_0
@@ -3446,13 +3692,13 @@
     :cond_1
     move v5, v4
 
-    .line 356
+    .line 404
     :goto_0
     if-eqz v3, :cond_2
 
     invoke-virtual {v0, v3}, Landroid/widget/LinearLayout;->removeView(Landroid/view/View;)V
 
-    .line 357
+    .line 405
     :cond_2
     const/16 v3, 0x8
 
@@ -3460,7 +3706,7 @@
 
     invoke-virtual {v2, v3}, Landroid/view/View;->setVisibility(I)V
 
-    .line 358
+    .line 406
     const-string v1, "homeScroll"
 
     invoke-static {p0, v1}, Lcom/drivedeck/rear/DriveDeckUi;->field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
@@ -3469,14 +3715,14 @@
 
     check-cast v1, Landroid/widget/ScrollView;
 
-    .line 359
+    .line 407
     invoke-virtual {v1}, Landroid/widget/ScrollView;->getParent()Landroid/view/ViewParent;
 
     move-result-object v2
 
     check-cast v2, Landroid/widget/FrameLayout;
 
-    .line 360
+    .line 408
     const-string v6, "deck-navigation"
 
     invoke-virtual {v2, v6}, Landroid/widget/FrameLayout;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
@@ -3485,7 +3731,7 @@
 
     invoke-virtual {v6, v3}, Landroid/view/View;->setVisibility(I)V
 
-    .line 361
+    .line 409
     const-string v3, "deck-picker-header"
 
     invoke-virtual {v2, v3}, Landroid/widget/FrameLayout;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
@@ -3496,7 +3742,7 @@
 
     invoke-virtual {v2, v3}, Landroid/widget/FrameLayout;->removeView(Landroid/view/View;)V
 
-    .line 362
+    .line 410
     :cond_3
     invoke-virtual {v1}, Landroid/widget/ScrollView;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
@@ -3516,14 +3762,14 @@
 
     invoke-virtual {v1, v3}, Landroid/widget/ScrollView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 363
+    .line 411
     new-instance v3, Lcom/drivedeck/rear/DriveDeckUi$PickerPage;
 
     invoke-direct {v3, p0, p1, v5}, Lcom/drivedeck/rear/DriveDeckUi$PickerPage;-><init>(Landroid/app/Activity;Ljava/lang/String;Z)V
 
     invoke-static {v0, v3, v4}, Lcom/drivedeck/rear/DriveDeckUi;->add(Landroid/widget/LinearLayout;Landroid/view/View;I)V
 
-    .line 364
+    .line 412
     iget-object p1, v3, Lcom/drivedeck/rear/DriveDeckUi$PickerPage;->header:Landroid/widget/LinearLayout;
 
     new-instance v0, Landroid/widget/FrameLayout$LayoutParams;
@@ -3540,7 +3786,7 @@
 
     invoke-virtual {v2, p1, v0}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 365
+    .line 413
     invoke-virtual {v1, v4, v4}, Landroid/widget/ScrollView;->scrollTo(II)V
 
     return-object v3
@@ -3549,7 +3795,7 @@
 .method public static ownTouch(Landroid/widget/FrameLayout;FF)Z
     .locals 0
 
-    .line 771
+    .line 853
     const/4 p0, 0x1
 
     return p0
@@ -3558,7 +3804,7 @@
 .method public static panelFeedback(Landroid/app/Activity;Ljava/lang/String;)Z
     .locals 2
 
-    .line 859
+    .line 953
     const/4 v0, 0x0
 
     :try_start_0
@@ -3570,7 +3816,7 @@
 
     check-cast p0, Landroid/widget/FrameLayout;
 
-    .line 860
+    .line 954
     if-eqz p0, :cond_0
 
     invoke-virtual {p0}, Landroid/widget/FrameLayout;->isAttachedToWindow()Z
@@ -3592,7 +3838,7 @@
     :cond_0
     return v0
 
-    .line 861
+    .line 955
     :catch_0
     move-exception p0
 
@@ -3602,14 +3848,14 @@
 .method private static position(Landroid/view/View;IIII)V
     .locals 3
 
-    .line 698
+    .line 780
     invoke-virtual {p0}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
     move-result-object v0
 
     check-cast v0, Landroid/widget/FrameLayout$LayoutParams;
 
-    .line 699
+    .line 781
     const/16 v1, 0x33
 
     if-eqz v0, :cond_0
@@ -3636,22 +3882,22 @@
 
     return-void
 
-    .line 700
+    .line 782
     :cond_0
     new-instance v0, Landroid/widget/FrameLayout$LayoutParams;
 
     invoke-direct {v0, p1, p2, v1}, Landroid/widget/FrameLayout$LayoutParams;-><init>(III)V
 
-    .line 701
+    .line 783
     iput p3, v0, Landroid/widget/FrameLayout$LayoutParams;->leftMargin:I
 
-    .line 702
+    .line 784
     iput p4, v0, Landroid/widget/FrameLayout$LayoutParams;->topMargin:I
 
-    .line 703
+    .line 785
     invoke-virtual {p0, v0}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 704
+    .line 786
     return-void
 .end method
 
@@ -3663,14 +3909,14 @@
         }
     .end annotation
 
-    .line 481
+    .line 529
     const-string v0, "com.drivedeck.rear.CarWidgetProfile"
 
     invoke-static {v0}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
 
     move-result-object v0
 
-    .line 482
+    .line 530
     const-class v1, Landroid/appwidget/AppWidgetProviderInfo;
 
     filled-new-array {v1}, [Ljava/lang/Class;
@@ -3703,7 +3949,7 @@
 .method public static rear(Landroid/widget/FrameLayout;)V
     .locals 19
 
-    .line 733
+    .line 815
     move-object/from16 v0, p0
 
     const-string v1, "deck-weekday"
@@ -3722,7 +3968,7 @@
 
     goto/16 :goto_1
 
-    .line 735
+    .line 817
     :cond_0
     :try_start_0
     invoke-virtual {v0}, Landroid/widget/FrameLayout;->getContext()Landroid/content/Context;
@@ -3737,7 +3983,7 @@
 
     move-result-object v3
 
-    .line 736
+    .line 818
     invoke-virtual {v0}, Landroid/widget/FrameLayout;->getWidth()I
 
     move-result v4
@@ -3746,7 +3992,7 @@
 
     move-result v5
 
-    .line 737
+    .line 819
     const-string v6, "safeLeft"
 
     invoke-static {v0, v6}, Lcom/drivedeck/rear/DriveDeckUi;->f(Ljava/lang/Object;Ljava/lang/String;)I
@@ -3767,7 +4013,7 @@
 
     move-result v6
 
-    .line 738
+    .line 820
     const-string v8, "safeRight"
 
     invoke-static {v0, v8}, Lcom/drivedeck/rear/DriveDeckUi;->f(Ljava/lang/Object;Ljava/lang/String;)I
@@ -3786,7 +4032,7 @@
 
     move-result v7
 
-    .line 739
+    .line 821
     const-string v8, "safeTop"
 
     invoke-static {v0, v8}, Lcom/drivedeck/rear/DriveDeckUi;->f(Ljava/lang/Object;Ljava/lang/String;)I
@@ -3811,14 +4057,14 @@
 
     sub-int/2addr v10, v7
 
-    .line 740
+    .line 822
     div-int/lit8 v11, v4, 0x3
 
     if-ge v10, v11, :cond_1
 
     return-void
 
-    .line 741
+    .line 823
     :cond_1
     const-string v11, "hero"
 
@@ -3828,7 +4074,7 @@
 
     check-cast v11, Landroid/widget/LinearLayout;
 
-    .line 742
+    .line 824
     const-string v12, "dock"
 
     invoke-static {v0, v12}, Lcom/drivedeck/rear/DriveDeckUi;->field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
@@ -3837,7 +4083,7 @@
 
     check-cast v12, Landroid/widget/LinearLayout;
 
-    .line 743
+    .line 825
     const-string v13, "range"
 
     invoke-static {v0, v13}, Lcom/drivedeck/rear/DriveDeckUi;->field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
@@ -3872,7 +4118,7 @@
 
     check-cast v4, Landroid/widget/TextView;
 
-    .line 744
+    .line 826
     move/from16 v17, v5
 
     const-string v5, "sans-serif-medium"
@@ -3893,13 +4139,13 @@
 
     invoke-virtual {v13, v7, v5}, Landroid/widget/TextView;->setTextSize(IF)V
 
-    const v5, -0xe0909
+    const v5, -0xa0c11
 
     invoke-virtual {v13, v5}, Landroid/widget/TextView;->setTextColor(I)V
 
     invoke-virtual {v13, v7}, Landroid/widget/TextView;->setIncludeFontPadding(Z)V
 
-    .line 745
+    .line 827
     const v13, 0x3d48b439    # 0.049f
 
     mul-float/2addr v13, v9
@@ -3908,7 +4154,7 @@
 
     invoke-virtual {v14, v5}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 746
+    .line 828
     const v13, 0x3d1ba5e3    # 0.038f
 
     mul-float/2addr v13, v9
@@ -3921,20 +4167,20 @@
 
     invoke-virtual {v4, v7}, Landroid/widget/TextView;->setIncludeFontPadding(Z)V
 
-    .line 747
+    .line 829
     const v4, 0x3d1374bc    # 0.036f
 
     mul-float/2addr v4, v9
 
     invoke-virtual {v15, v7, v4}, Landroid/widget/TextView;->setTextSize(IF)V
 
-    const v4, -0x5a493f
+    const v4, -0x55565a
 
     invoke-virtual {v15, v4}, Landroid/widget/TextView;->setTextColor(I)V
 
     invoke-virtual {v15, v7}, Landroid/widget/TextView;->setIncludeFontPadding(Z)V
 
-    .line 748
+    .line 830
     const-string v4, "facts"
 
     invoke-static {v0, v4}, Lcom/drivedeck/rear/DriveDeckUi;->field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
@@ -3947,7 +4193,7 @@
 
     invoke-virtual {v4, v13}, Landroid/view/View;->setVisibility(I)V
 
-    .line 749
+    .line 831
     const/high16 v4, 0x3f800000    # 1.0f
 
     invoke-virtual {v11, v4}, Landroid/widget/LinearLayout;->setScaleX(F)V
@@ -3968,9 +4214,9 @@
 
     invoke-static {v11, v14, v5, v6, v8}, Lcom/drivedeck/rear/DriveDeckUi;->position(Landroid/view/View;IIII)V
 
-    new-instance v14, Lcom/drivedeck/rear/DriveDeckUi$$ExternalSyntheticLambda2;
+    new-instance v14, Lcom/drivedeck/rear/DriveDeckUi$$ExternalSyntheticLambda3;
 
-    invoke-direct {v14, v0}, Lcom/drivedeck/rear/DriveDeckUi$$ExternalSyntheticLambda2;-><init>(Landroid/widget/FrameLayout;)V
+    invoke-direct {v14, v0}, Lcom/drivedeck/rear/DriveDeckUi$$ExternalSyntheticLambda3;-><init>(Landroid/widget/FrameLayout;)V
 
     invoke-virtual {v11, v14}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
@@ -3980,7 +4226,7 @@
 
     invoke-virtual {v15, v13}, Landroid/widget/TextView;->setVisibility(I)V
 
-    .line 750
+    .line 832
     const-string v11, "energy"
 
     invoke-static {v0, v11}, Lcom/drivedeck/rear/DriveDeckUi;->field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
@@ -4042,7 +4288,7 @@
 
     invoke-virtual {v11, v13}, Landroid/widget/ImageView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 751
+    .line 833
     :cond_3
     const v5, 0x3e3851ec    # 0.18f
 
@@ -4074,7 +4320,7 @@
 
     sub-int/2addr v11, v13
 
-    .line 752
+    .line 834
     invoke-static {v12, v10, v5, v6, v11}, Lcom/drivedeck/rear/DriveDeckUi;->position(Landroid/view/View;IIII)V
 
     const/4 v5, 0x0
@@ -4083,7 +4329,7 @@
 
     invoke-virtual {v12, v7, v7, v7, v7}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 753
+    .line 835
     const-string v11, "deck-controls"
 
     invoke-virtual {v0, v11}, Landroid/widget/FrameLayout;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
@@ -4092,7 +4338,7 @@
 
     check-cast v11, Lcom/drivedeck/rear/ControlPager;
 
-    .line 754
+    .line 836
     if-nez v11, :cond_4
 
     new-instance v11, Lcom/drivedeck/rear/ControlPager;
@@ -4107,7 +4353,7 @@
 
     invoke-virtual {v0, v11, v13}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 755
+    .line 837
     :cond_4
     const v13, 0x3e1eb852    # 0.155f
 
@@ -4125,19 +4371,19 @@
 
     move-result v14
 
-    .line 756
+    .line 838
     invoke-static {v11, v10, v13, v6, v14}, Lcom/drivedeck/rear/DriveDeckUi;->position(Landroid/view/View;IIII)V
 
     invoke-virtual {v11}, Lcom/drivedeck/rear/ControlPager;->update()V
 
-    .line 757
+    .line 839
     invoke-virtual {v12, v7}, Landroid/widget/LinearLayout;->setVisibility(I)V
 
     const/4 v6, 0x0
 
     invoke-virtual {v12, v6}, Landroid/widget/LinearLayout;->setAlpha(F)V
 
-    .line 758
+    .line 840
     const-string v6, "clock"
 
     invoke-static {v0, v6}, Lcom/drivedeck/rear/DriveDeckUi;->field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
@@ -4150,7 +4396,7 @@
 
     invoke-virtual {v6, v5}, Landroid/widget/TextView;->setOnApplyWindowInsetsListener(Landroid/view/View$OnApplyWindowInsetsListener;)V
 
-    const v10, -0xe0909
+    const v10, -0xa0c11
 
     invoke-virtual {v6, v10}, Landroid/widget/TextView;->setTextColor(I)V
 
@@ -4172,7 +4418,7 @@
 
     invoke-virtual {v6, v7}, Landroid/widget/TextView;->setIncludeFontPadding(Z)V
 
-    .line 759
+    .line 841
     const v11, 0x3eae147b    # 0.34f
 
     mul-float/2addr v4, v11
@@ -4195,14 +4441,14 @@
 
     invoke-static {v6, v4, v13, v11, v8}, Lcom/drivedeck/rear/DriveDeckUi;->position(Landroid/view/View;IIII)V
 
-    .line 760
+    .line 842
     invoke-virtual {v0, v1}, Landroid/widget/FrameLayout;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
 
     move-result-object v13
 
     check-cast v13, Landroid/widget/TextView;
 
-    .line 761
+    .line 843
     const v14, -0x50383f
 
     if-nez v13, :cond_5
@@ -4219,9 +4465,9 @@
 
     invoke-virtual {v13, v10}, Landroid/widget/TextView;->setGravity(I)V
 
-    new-instance v1, Lcom/drivedeck/rear/DriveDeckUi$$ExternalSyntheticLambda3;
+    new-instance v1, Lcom/drivedeck/rear/DriveDeckUi$$ExternalSyntheticLambda4;
 
-    invoke-direct {v1, v3}, Lcom/drivedeck/rear/DriveDeckUi$$ExternalSyntheticLambda3;-><init>(Ljava/lang/Object;)V
+    invoke-direct {v1, v3}, Lcom/drivedeck/rear/DriveDeckUi$$ExternalSyntheticLambda4;-><init>(Ljava/lang/Object;)V
 
     invoke-virtual {v13, v1}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
@@ -4239,7 +4485,7 @@
 
     invoke-virtual {v6, v1}, Landroid/widget/TextView;->addTextChangedListener(Landroid/text/TextWatcher;)V
 
-    .line 762
+    .line 844
     :cond_5
     invoke-static {}, Lcom/drivedeck/rear/DriveDeckUi;->englishDay()Ljava/lang/String;
 
@@ -4271,7 +4517,7 @@
 
     invoke-static {v13, v4, v1, v11, v8}, Lcom/drivedeck/rear/DriveDeckUi;->position(Landroid/view/View;IIII)V
 
-    .line 763
+    .line 845
     const-string v1, "backdrop"
 
     invoke-static {v0, v1}, Lcom/drivedeck/rear/DriveDeckUi;->field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
@@ -4302,18 +4548,18 @@
 
     invoke-virtual {v1, v2}, Landroid/view/View;->setForeground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 764
+    .line 846
     :cond_6
     const v1, -0xf8efea
 
     invoke-virtual {v0, v1}, Landroid/widget/FrameLayout;->setBackgroundColor(I)V
 
-    .line 765
+    .line 847
     invoke-static {v0}, Lcom/drivedeck/rear/DriveDeckUi;->rearPicture(Landroid/widget/FrameLayout;)V
 
     invoke-static {v0}, Lcom/drivedeck/rear/DriveDeckUi;->rearControls(Landroid/widget/FrameLayout;)V
 
-    .line 766
+    .line 848
     const-string v1, "popup"
 
     invoke-static {v0, v1}, Lcom/drivedeck/rear/DriveDeckUi;->field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
@@ -4347,7 +4593,7 @@
     .catch Ljava/lang/ReflectiveOperationException; {:try_start_0 .. :try_end_0} :catch_0
     .catch Ljava/lang/RuntimeException; {:try_start_0 .. :try_end_0} :catch_0
 
-    .line 767
+    .line 849
     goto :goto_0
 
     :catch_0
@@ -4359,11 +4605,11 @@
 
     invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 768
+    .line 850
     :goto_0
     return-void
 
-    .line 733
+    .line 815
     :cond_7
     :goto_1
     return-void
@@ -4372,7 +4618,7 @@
 .method public static rearControls(Landroid/widget/FrameLayout;)V
     .locals 2
 
-    .line 866
+    .line 960
     :try_start_0
     const-string v0, "dock"
 
@@ -4390,7 +4636,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setAlpha(F)V
 
-    .line 867
+    .line 961
     const-string v0, "deck-controls"
 
     invoke-virtual {p0, v0}, Landroid/widget/FrameLayout;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
@@ -4405,7 +4651,7 @@
     :try_end_0
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
 
-    .line 868
+    .line 962
     :cond_0
     goto :goto_0
 
@@ -4418,7 +4664,58 @@
 
     invoke-static {v0, v1, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 869
+    .line 963
+    :goto_0
+    return-void
+.end method
+
+.method public static rearDestroyed(Landroid/app/Activity;Landroid/app/Activity;)V
+    .locals 2
+
+    .line 58
+    const-string v0, "rear"
+
+    if-nez p1, :cond_0
+
+    return-void
+
+    .line 60
+    :cond_0
+    :try_start_0
+    invoke-static {p1, v0}, Lcom/drivedeck/rear/DriveDeckUi;->field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object v1
+
+    if-eq v1, p0, :cond_1
+
+    return-void
+
+    .line 61
+    :cond_1
+    const/4 p0, 0x0
+
+    invoke-static {p1, v0, p0}, Lcom/drivedeck/rear/DriveDeckUi;->setField(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Object;)V
+
+    .line 62
+    const-wide/16 v0, 0x708
+
+    invoke-static {p1, v0, v1}, Lcom/drivedeck/rear/DriveDeckUi;->recoverRear(Landroid/app/Activity;J)V
+    :try_end_0
+    .catch Ljava/lang/ReflectiveOperationException; {:try_start_0 .. :try_end_0} :catch_0
+
+    .line 63
+    goto :goto_0
+
+    :catch_0
+    move-exception p0
+
+    const-string p1, "DriveDeck"
+
+    const-string v0, "disconnect rear surface"
+
+    invoke-static {p1, v0, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+
+    .line 64
     :goto_0
     return-void
 .end method
@@ -4426,17 +4723,17 @@
 .method public static rearFeedback(Landroid/widget/FrameLayout;Ljava/lang/String;)V
     .locals 0
 
-    .line 855
+    .line 949
     invoke-static {p0, p1}, Lcom/drivedeck/rear/ControlPager;->legacyFeedback(Landroid/widget/FrameLayout;Ljava/lang/String;)Z
 
-    .line 856
+    .line 950
     return-void
 .end method
 
 .method public static rearPicture(Landroid/widget/FrameLayout;)V
     .locals 10
 
-    .line 817
+    .line 911
     invoke-virtual {p0}, Landroid/widget/FrameLayout;->getWidth()I
 
     move-result v0
@@ -4451,7 +4748,7 @@
 
     goto/16 :goto_1
 
-    .line 819
+    .line 913
     :cond_0
     :try_start_0
     invoke-virtual {p0}, Landroid/widget/FrameLayout;->getWidth()I
@@ -4500,7 +4797,7 @@
 
     move-result v3
 
-    .line 820
+    .line 914
     const-string v4, "picture"
 
     invoke-static {p0, v4}, Lcom/drivedeck/rear/DriveDeckUi;->field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
@@ -4515,7 +4812,7 @@
 
     move-result-object v5
 
-    .line 821
+    .line 915
     const-string v6, "com.dssomobile.oneApp"
 
     const-string v7, "castPackage"
@@ -4537,7 +4834,7 @@
     .catch Ljava/lang/ReflectiveOperationException; {:try_start_0 .. :try_end_0} :catch_0
     .catch Ljava/lang/RuntimeException; {:try_start_0 .. :try_end_0} :catch_0
 
-    .line 822
+    .line 916
     const-string v6, "backdrop"
 
     if-eqz v5, :cond_2
@@ -4580,7 +4877,7 @@
 
     return-void
 
-    .line 823
+    .line 917
     :cond_2
     invoke-static {p0, v6}, Lcom/drivedeck/rear/DriveDeckUi;->field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
 
@@ -4604,7 +4901,7 @@
 
     invoke-virtual {p0, v5}, Landroid/view/View;->setForeground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 824
+    .line 918
     :cond_3
     const p0, 0x3c9374bc    # 0.018f
 
@@ -4642,7 +4939,7 @@
 
     invoke-virtual {v4, v2, v1, v3, p0}, Landroid/widget/ImageView;->setPadding(IIII)V
 
-    .line 825
+    .line 919
     new-instance p0, Landroid/graphics/ColorMatrix;
 
     const/16 v0, 0xf
@@ -4653,7 +4950,7 @@
 
     invoke-direct {p0, v0}, Landroid/graphics/ColorMatrix;-><init>([F)V
 
-    .line 826
+    .line 920
     new-instance v0, Landroid/graphics/ColorMatrixColorFilter;
 
     invoke-direct {v0, p0}, Landroid/graphics/ColorMatrixColorFilter;-><init>(Landroid/graphics/ColorMatrix;)V
@@ -4663,7 +4960,7 @@
     .catch Ljava/lang/ReflectiveOperationException; {:try_start_1 .. :try_end_1} :catch_0
     .catch Ljava/lang/RuntimeException; {:try_start_1 .. :try_end_1} :catch_0
 
-    .line 827
+    .line 921
     goto :goto_0
 
     :catch_0
@@ -4675,11 +4972,11 @@
 
     invoke-static {v0, v1, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 828
+    .line 922
     :goto_0
     return-void
 
-    .line 817
+    .line 911
     :cond_4
     :goto_1
     return-void
@@ -4704,10 +5001,93 @@
     .end array-data
 .end method
 
+.method public static rearStaged(Landroid/app/Activity;)V
+    .locals 2
+
+    .line 66
+    const-wide/16 v0, 0x1770
+
+    invoke-static {p0, v0, v1}, Lcom/drivedeck/rear/DriveDeckUi;->recoverRear(Landroid/app/Activity;J)V
+
+    return-void
+.end method
+
+.method public static rearWoke(Landroid/app/Activity;)V
+    .locals 2
+
+    .line 70
+    :try_start_0
+    const-string v0, "rear"
+
+    invoke-static {p0, v0}, Lcom/drivedeck/rear/DriveDeckUi;->field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    if-nez v0, :cond_0
+
+    .line 71
+    const-wide/16 v0, 0x708
+
+    invoke-static {p0, v0, v1}, Lcom/drivedeck/rear/DriveDeckUi;->recoverRear(Landroid/app/Activity;J)V
+
+    goto :goto_0
+
+    .line 73
+    :cond_0
+    const-string v0, "staticView"
+
+    invoke-static {p0, v0}, Lcom/drivedeck/rear/DriveDeckUi;->field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object p0
+
+    check-cast p0, Landroid/widget/FrameLayout;
+
+    .line 74
+    if-eqz p0, :cond_1
+
+    invoke-static {p0}, Lcom/drivedeck/rear/VwLiveBridge;->poll(Landroid/widget/FrameLayout;)V
+    :try_end_0
+    .catch Ljava/lang/ReflectiveOperationException; {:try_start_0 .. :try_end_0} :catch_0
+
+    .line 76
+    :cond_1
+    :goto_0
+    goto :goto_1
+
+    :catch_0
+    move-exception p0
+
+    const-string v0, "DriveDeck"
+
+    const-string v1, "handle rear display wake"
+
+    invoke-static {v0, v1, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+
+    .line 77
+    :goto_1
+    return-void
+.end method
+
+.method private static recoverRear(Landroid/app/Activity;J)V
+    .locals 2
+
+    .line 80
+    sget-object v0, Lcom/drivedeck/rear/DriveDeckUi;->MAIN:Landroid/os/Handler;
+
+    new-instance v1, Lcom/drivedeck/rear/DriveDeckUi$$ExternalSyntheticLambda2;
+
+    invoke-direct {v1, p0}, Lcom/drivedeck/rear/DriveDeckUi$$ExternalSyntheticLambda2;-><init>(Landroid/app/Activity;)V
+
+    invoke-virtual {v0, v1, p1, p2}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
+
+    .line 99
+    return-void
+.end method
+
 .method static refresh(Ljava/lang/Object;)V
     .locals 5
 
-    .line 725
+    .line 807
     :try_start_0
     const-string v0, "refreshWidget"
 
@@ -4727,7 +5107,7 @@
 
     move-result v0
 
-    .line 726
+    .line 808
     if-nez v0, :cond_0
 
     const-string v0, "staticWidget"
@@ -4742,7 +5122,7 @@
 
     move-result v0
 
-    .line 727
+    .line 809
     :cond_0
     if-eqz v0, :cond_1
 
@@ -4754,7 +5134,7 @@
 
     invoke-static {p0, v2, v3, v4}, Lcom/drivedeck/rear/DriveDeckUi;->call(Ljava/lang/Object;Ljava/lang/String;[Ljava/lang/Class;[Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 728
+    .line 810
     :cond_1
     check-cast p0, Landroid/content/Context;
 
@@ -4776,7 +5156,7 @@
     :try_end_0
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
 
-    .line 729
+    .line 811
     goto :goto_1
 
     :catch_0
@@ -4788,7 +5168,7 @@
 
     invoke-static {v0, v1, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 730
+    .line 812
     :goto_1
     return-void
 .end method
@@ -4796,7 +5176,7 @@
 .method private static refreshAuthorization(Landroid/app/Activity;)V
     .locals 7
 
-    .line 263
+    .line 311
     :try_start_0
     const-string v0, "homeBody"
 
@@ -4806,7 +5186,7 @@
 
     check-cast v0, Landroid/widget/LinearLayout;
 
-    .line 264
+    .line 312
     const-string v1, "deck-auth-state"
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
@@ -4823,14 +5203,14 @@
 
     check-cast v0, Landroid/widget/TextView;
 
-    .line 265
+    .line 313
     if-eqz v1, :cond_a
 
     if-nez v0, :cond_0
 
     goto/16 :goto_4
 
-    .line 266
+    .line 314
     :cond_0
     const-string v2, "installed"
 
@@ -4848,7 +5228,7 @@
 
     move-result v2
 
-    .line 267
+    .line 315
     invoke-static {p0}, Lcom/drivedeck/rear/DriveDeckUi;->shizukuGranted(Landroid/app/Activity;)Z
 
     move-result p0
@@ -4865,7 +5245,7 @@
 
     move-result v3
 
-    .line 268
+    .line 316
     if-eqz p0, :cond_1
 
     const-string v5, "\u5df2\u6388\u6743"
@@ -4894,17 +5274,17 @@
 
     if-eqz p0, :cond_4
 
-    const v5, -0x971e3b
+    const v5, -0x102e7c
 
     goto :goto_1
 
     :cond_4
-    const v5, -0x5a493f
+    const v5, -0x55565a
 
     :goto_1
     invoke-virtual {v1, v5}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 269
+    .line 317
     if-eqz p0, :cond_5
 
     const-string v1, "\u5df2\u8fde\u63a5"
@@ -4931,7 +5311,7 @@
     :goto_2
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 270
+    .line 318
     if-nez p0, :cond_8
 
     const/4 v4, 0x1
@@ -4953,15 +5333,15 @@
     :try_end_0
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
 
-    .line 271
+    .line 319
     goto :goto_5
 
-    .line 265
+    .line 313
     :cond_a
     :goto_4
     return-void
 
-    .line 271
+    .line 319
     :catch_0
     move-exception p0
 
@@ -4971,7 +5351,7 @@
 
     invoke-static {v0, v1, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 272
+    .line 320
     :goto_5
     return-void
 .end method
@@ -4979,7 +5359,7 @@
 .method private static refreshPanel(Landroid/widget/FrameLayout;)V
     .locals 5
 
-    .line 852
+    .line 946
     :try_start_0
     const-string v0, "panel"
 
@@ -5044,7 +5424,7 @@
 .method private static run(Ljava/lang/Object;Ljava/lang/String;)V
     .locals 3
 
-    .line 105
+    .line 153
     const/4 v0, 0x0
 
     :try_start_0
@@ -5057,19 +5437,19 @@
     .catch Ljava/lang/ReflectiveOperationException; {:try_start_0 .. :try_end_0} :catch_0
     .catch Ljava/lang/RuntimeException; {:try_start_0 .. :try_end_0} :catch_0
 
-    .line 109
+    .line 157
     goto :goto_0
 
-    .line 106
+    .line 154
     :catch_0
     move-exception v1
 
-    .line 107
+    .line 155
     const-string v2, "DriveDeck"
 
     invoke-static {v2, p1, v1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 108
+    .line 156
     check-cast p0, Landroid/content/Context;
 
     const-string p1, "\u8bf7\u68c0\u67e5\u8f66\u63a7\u5e94\u7528\u53ca\u6388\u6743\u72b6\u6001"
@@ -5080,7 +5460,7 @@
 
     invoke-virtual {p0}, Landroid/widget/Toast;->show()V
 
-    .line 110
+    .line 158
     :goto_0
     return-void
 .end method
@@ -5088,12 +5468,12 @@
 .method private static section(Landroid/content/Context;)Landroid/widget/LinearLayout;
     .locals 4
 
-    .line 218
+    .line 266
     invoke-static {p0}, Lcom/drivedeck/rear/DriveDeckUi;->column(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v0
 
-    .line 219
+    .line 267
     const/high16 v1, 0x41900000    # 18.0f
 
     invoke-static {p0, v1}, Lcom/drivedeck/rear/DriveDeckUi;->dp(Landroid/content/Context;F)I
@@ -5102,9 +5482,9 @@
 
     int-to-float v1, v1
 
-    const v2, -0xece2da
+    const v2, -0xe3e3e4
 
-    const v3, -0xd3c3b7
+    const v3, -0xcbcbcc
 
     invoke-static {v2, v3, v1}, Lcom/drivedeck/rear/DriveDeckUi;->shape(IIF)Landroid/graphics/drawable/GradientDrawable;
 
@@ -5112,7 +5492,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 220
+    .line 268
     const/high16 v1, 0x41800000    # 16.0f
 
     invoke-static {p0, v1}, Lcom/drivedeck/rear/DriveDeckUi;->dp(Landroid/content/Context;F)I
@@ -5121,14 +5501,14 @@
 
     invoke-virtual {v0, p0, p0, p0, p0}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 221
+    .line 269
     return-object v0
 .end method
 
 .method private static selectTab(Landroid/app/Activity;Z)V
     .locals 9
 
-    .line 276
+    .line 324
     :try_start_0
     const-string v0, "homeBody"
 
@@ -5138,19 +5518,19 @@
 
     check-cast v0, Landroid/widget/LinearLayout;
 
-    .line 277
+    .line 325
     const-string v1, "deck-button-editor"
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
 
     move-result-object v1
 
-    .line 278
+    .line 326
     if-eqz v1, :cond_0
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->removeView(Landroid/view/View;)V
 
-    .line 279
+    .line 327
     :cond_0
     const-string v1, "deck-picker"
 
@@ -5158,12 +5538,12 @@
 
     move-result-object v1
 
-    .line 280
+    .line 328
     if-eqz v1, :cond_1
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->removeView(Landroid/view/View;)V
 
-    .line 281
+    .line 329
     :cond_1
     const-string v1, "deck-vehicle"
 
@@ -5177,14 +5557,14 @@
 
     move-result-object v0
 
-    .line 282
+    .line 330
     if-eqz v1, :cond_b
 
     if-nez v0, :cond_2
 
     goto/16 :goto_6
 
-    .line 283
+    .line 331
     :cond_2
     const/16 v2, 0x8
 
@@ -5209,7 +5589,7 @@
     :cond_4
     invoke-virtual {v0, v2}, Landroid/view/View;->setVisibility(I)V
 
-    .line 284
+    .line 332
     const-string v0, "homeScroll"
 
     invoke-static {p0, v0}, Lcom/drivedeck/rear/DriveDeckUi;->field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
@@ -5218,7 +5598,7 @@
 
     check-cast v0, Landroid/widget/ScrollView;
 
-    .line 285
+    .line 333
     invoke-virtual {v0}, Landroid/widget/ScrollView;->getParent()Landroid/view/ViewParent;
 
     move-result-object v1
@@ -5233,7 +5613,7 @@
 
     check-cast v2, Landroid/widget/LinearLayout;
 
-    .line 286
+    .line 334
     const-string v4, "deck-picker-header"
 
     invoke-virtual {v1, v4}, Landroid/widget/FrameLayout;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
@@ -5244,14 +5624,14 @@
 
     invoke-virtual {v1, v4}, Landroid/widget/FrameLayout;->removeView(Landroid/view/View;)V
 
-    .line 287
+    .line 335
     :cond_5
     if-eqz v2, :cond_a
 
-    .line 288
+    .line 336
     invoke-virtual {v2, v3}, Landroid/widget/LinearLayout;->setVisibility(I)V
 
-    .line 289
+    .line 337
     move v1, v3
 
     :goto_1
@@ -5259,14 +5639,14 @@
 
     if-ge v1, v4, :cond_a
 
-    .line 290
+    .line 338
     invoke-virtual {v2, v1}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
 
     move-result-object v4
 
     check-cast v4, Landroid/widget/LinearLayout;
 
-    .line 291
+    .line 339
     const/4 v5, 0x1
 
     if-ne v1, v5, :cond_6
@@ -5291,12 +5671,12 @@
     :goto_3
     if-eqz v6, :cond_8
 
-    const v7, -0xdfc4c3
+    const v7, -0xccd2e0
 
     goto :goto_4
 
     :cond_8
-    const v7, -0xece2da
+    const v7, -0xe3e3e4
 
     :goto_4
     const/high16 v8, 0x41400000    # 12.0f
@@ -5313,7 +5693,7 @@
 
     invoke-virtual {v4, v7}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 292
+    .line 340
     invoke-virtual {v4, v3}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
 
     move-result-object v7
@@ -5330,22 +5710,22 @@
 
     if-eqz v6, :cond_9
 
-    const v5, -0x971e3b
+    const v5, -0x102e7c
 
     goto :goto_5
 
     :cond_9
-    const v5, -0x5a493f
+    const v5, -0x55565a
 
     :goto_5
     invoke-virtual {v4, v5}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 289
+    .line 337
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_1
 
-    .line 295
+    .line 343
     :cond_a
     invoke-virtual {v0}, Landroid/widget/ScrollView;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
@@ -5365,22 +5745,22 @@
 
     invoke-virtual {v0, p1}, Landroid/widget/ScrollView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 296
+    .line 344
     invoke-virtual {v0, v3, v3}, Landroid/widget/ScrollView;->scrollTo(II)V
 
     invoke-static {p0}, Lcom/drivedeck/rear/DriveDeckUi;->refreshAuthorization(Landroid/app/Activity;)V
     :try_end_0
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
 
-    .line 297
+    .line 345
     goto :goto_7
 
-    .line 282
+    .line 330
     :cond_b
     :goto_6
     return-void
 
-    .line 297
+    .line 345
     :catch_0
     move-exception p0
 
@@ -5390,7 +5770,7 @@
 
     invoke-static {p1, v0, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 298
+    .line 346
     :goto_7
     return-void
 .end method
@@ -5403,7 +5783,7 @@
         }
     .end annotation
 
-    .line 62
+    .line 110
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v0
@@ -5412,22 +5792,22 @@
 
     move-result-object p1
 
-    .line 63
+    .line 111
     const/4 v0, 0x1
 
     invoke-virtual {p1, v0}, Ljava/lang/reflect/Field;->setAccessible(Z)V
 
-    .line 64
+    .line 112
     invoke-virtual {p1, p0, p2}, Ljava/lang/reflect/Field;->set(Ljava/lang/Object;Ljava/lang/Object;)V
 
-    .line 65
+    .line 113
     return-void
 .end method
 
 .method private static settingLink(Landroid/content/Context;Ljava/lang/String;Ljava/lang/Runnable;)Landroid/widget/TextView;
     .locals 1
 
-    .line 225
+    .line 273
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -5450,12 +5830,12 @@
 
     move-result-object p1
 
-    .line 226
+    .line 274
     const/16 p2, 0x13
 
     invoke-virtual {p1, p2}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 227
+    .line 275
     const/high16 p2, 0x42580000    # 54.0f
 
     invoke-static {p0, p2}, Lcom/drivedeck/rear/DriveDeckUi;->dp(Landroid/content/Context;F)I
@@ -5468,9 +5848,9 @@
 .end method
 
 .method public static setup(Landroid/app/Activity;)V
-    .locals 19
+    .locals 20
 
-    .line 637
+    .line 719
     move-object/from16 v0, p0
 
     const-string v1, "deck-setup-header"
@@ -5484,7 +5864,7 @@
 
     check-cast v2, Landroid/widget/LinearLayout;
 
-    .line 638
+    .line 720
     if-eqz v2, :cond_1e
 
     invoke-virtual {v2}, Landroid/widget/LinearLayout;->getChildCount()I
@@ -5499,15 +5879,15 @@
 
     if-eqz v3, :cond_0
 
-    goto/16 :goto_14
+    goto/16 :goto_13
 
-    .line 639
+    .line 721
     :cond_0
-    const v3, -0xf6ece7
+    const v3, -0xeeeeef
 
     invoke-virtual {v2, v3}, Landroid/widget/LinearLayout;->setBackgroundColor(I)V
 
-    .line 640
+    .line 722
     const/high16 v3, 0x41b00000    # 22.0f
 
     invoke-static {v0, v3}, Lcom/drivedeck/rear/DriveDeckUi;->dp(Landroid/content/Context;F)I
@@ -5532,7 +5912,7 @@
 
     invoke-virtual {v2, v4, v5, v6, v7}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 641
+    .line 723
     const/4 v4, 0x0
 
     invoke-virtual {v2, v4}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
@@ -5545,7 +5925,7 @@
 
     invoke-virtual {v2, v4}, Landroid/widget/LinearLayout;->removeViewAt(I)V
 
-    .line 642
+    .line 724
     :cond_1
     invoke-static {v0}, Lcom/drivedeck/rear/DriveDeckUi;->column(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
@@ -5553,12 +5933,12 @@
 
     invoke-virtual {v5, v1}, Landroid/widget/LinearLayout;->setTag(Ljava/lang/Object;)V
 
-    .line 643
+    .line 725
     const-string v1, "\u9a6d\u5c4f"
 
     const/high16 v6, 0x42080000    # 34.0f
 
-    const v7, -0xe0909
+    const v7, -0xa0c11
 
     const/4 v8, 0x1
 
@@ -5566,14 +5946,14 @@
 
     move-result-object v1
 
-    .line 644
+    .line 726
     const v6, 0x3d8f5c29    # 0.07f
 
     invoke-virtual {v1, v6}, Landroid/widget/TextView;->setLetterSpacing(F)V
 
     invoke-static {v5, v1, v4}, Lcom/drivedeck/rear/DriveDeckUi;->add(Landroid/widget/LinearLayout;Landroid/view/View;I)V
 
-    .line 645
+    .line 727
     const-string v1, "\u8fde\u63a5\u8f66\u8f86"
 
     const/high16 v6, 0x41a80000    # 21.0f
@@ -5590,18 +5970,18 @@
 
     invoke-static {v5, v1, v6}, Lcom/drivedeck/rear/DriveDeckUi;->add(Landroid/widget/LinearLayout;Landroid/view/View;I)V
 
-    .line 646
+    .line 728
     const-string v1, "\u5b8c\u6210\u6388\u6743\u4e0e\u8f66\u8f86\u8fde\u63a5\uff0c\u5373\u53ef\u5728\u80cc\u5c4f\u67e5\u770b\u8f66\u51b5\u3001\u64cd\u4f5c\u8f66\u8f86\u3002"
 
     const/high16 v6, 0x41600000    # 14.0f
 
-    const v9, -0x5a493f
+    const v9, -0x55565a
 
     invoke-static {v0, v1, v6, v9, v4}, Lcom/drivedeck/rear/DriveDeckUi;->text(Landroid/content/Context;Ljava/lang/String;FIZ)Landroid/widget/TextView;
 
     move-result-object v1
 
-    .line 647
+    .line 729
     const/high16 v6, 0x40400000    # 3.0f
 
     invoke-static {v0, v6}, Lcom/drivedeck/rear/DriveDeckUi;->dp(Landroid/content/Context;F)I
@@ -5622,7 +6002,7 @@
 
     invoke-static {v5, v1, v12}, Lcom/drivedeck/rear/DriveDeckUi;->add(Landroid/widget/LinearLayout;Landroid/view/View;I)V
 
-    .line 648
+    .line 730
     new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v12, -0x1
@@ -5633,25 +6013,25 @@
 
     invoke-virtual {v2, v5, v4, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;ILandroid/view/ViewGroup$LayoutParams;)V
 
-    .line 649
+    .line 731
     invoke-virtual {v2}, Landroid/widget/LinearLayout;->getChildCount()I
 
     move-result v1
 
-    .line 650
+    .line 732
     new-instance v12, Landroid/widget/LinearLayout;
 
     invoke-direct {v12, v0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
     invoke-virtual {v12, v4}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 651
+    .line 733
     move v13, v8
 
     :goto_0
     if-ge v13, v1, :cond_1d
 
-    .line 652
+    .line 734
     invoke-virtual {v2, v13}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
 
     move-result-object v14
@@ -5666,13 +6046,13 @@
 
     move v10, v11
 
-    goto/16 :goto_13
+    goto/16 :goto_12
 
-    .line 653
+    .line 735
     :cond_2
     check-cast v14, Landroid/widget/LinearLayout;
 
-    .line 654
+    .line 736
     invoke-virtual {v14}, Landroid/widget/LinearLayout;->getAlpha()F
 
     move-result v15
@@ -5690,11 +6070,11 @@
     :cond_3
     move v15, v4
 
-    .line 655
+    .line 737
     :goto_1
     nop
 
-    .line 656
+    .line 738
     invoke-virtual {v14}, Landroid/widget/LinearLayout;->getChildCount()I
 
     move-result v16
@@ -5703,7 +6083,7 @@
 
     const/high16 v9, 0x41500000    # 13.0f
 
-    const v17, -0x971e3b
+    const v17, -0x102e7c
 
     if-lez v16, :cond_c
 
@@ -5715,17 +6095,19 @@
 
     if-eqz v10, :cond_c
 
-    .line 657
+    .line 739
     invoke-virtual {v14, v4}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
 
     move-result-object v10
 
     check-cast v10, Landroid/widget/LinearLayout;
 
-    .line 658
+    .line 740
     invoke-virtual {v10}, Landroid/widget/LinearLayout;->getChildCount()I
 
     move-result v18
+
+    const v19, -0xd8d8d9
 
     if-lez v18, :cond_6
 
@@ -5737,7 +6119,7 @@
 
     if-eqz v6, :cond_6
 
-    .line 659
+    .line 741
     invoke-virtual {v10, v4}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
 
     move-result-object v6
@@ -5751,7 +6133,7 @@
     goto :goto_2
 
     :cond_4
-    const v11, -0x5a493f
+    const v11, -0x55565a
 
     :goto_2
     invoke-virtual {v6, v11}, Landroid/widget/TextView;->setTextColor(I)V
@@ -5762,15 +6144,15 @@
 
     invoke-virtual {v6, v11}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 660
+    .line 742
     if-eqz v15, :cond_5
 
-    const v11, -0xe8c2c4
+    const v11, -0xb6c3db
 
     goto :goto_3
 
     :cond_5
-    const v11, -0xe7dad4
+    move/from16 v11, v19
 
     :goto_3
     invoke-static {v0, v3}, Lcom/drivedeck/rear/DriveDeckUi;->dp(Landroid/content/Context;F)I
@@ -5805,7 +6187,7 @@
 
     invoke-virtual {v6, v9}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 662
+    .line 744
     :cond_6
     invoke-virtual {v10}, Landroid/widget/LinearLayout;->getChildCount()I
 
@@ -5821,7 +6203,7 @@
 
     if-eqz v3, :cond_9
 
-    .line 663
+    .line 745
     invoke-virtual {v10, v8}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
 
     move-result-object v3
@@ -5836,7 +6218,7 @@
 
     move-result-object v6
 
-    .line 664
+    .line 746
     const-string v9, "\u9009\u62e9\u5e94\u7528"
 
     invoke-virtual {v6, v9}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
@@ -5851,7 +6233,7 @@
 
     goto :goto_4
 
-    .line 665
+    .line 747
     :cond_7
     const-string v9, "\u6295\u5230\u80cc\u5c4f"
 
@@ -5865,7 +6247,7 @@
 
     invoke-virtual {v3, v6}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 666
+    .line 748
     :cond_8
     :goto_4
     invoke-virtual {v3, v7}, Landroid/widget/TextView;->setTextColor(I)V
@@ -5882,7 +6264,7 @@
 
     invoke-virtual {v3, v9, v4, v4, v4}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 668
+    .line 750
     :cond_9
     invoke-virtual {v10}, Landroid/widget/LinearLayout;->getChildCount()I
 
@@ -5900,7 +6282,7 @@
 
     if-eqz v3, :cond_c
 
-    .line 669
+    .line 751
     invoke-virtual {v10, v6}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
 
     move-result-object v3
@@ -5921,7 +6303,7 @@
 
     move-result v6
 
-    .line 670
+    .line 752
     if-eqz v6, :cond_a
 
     move/from16 v9, v17
@@ -5929,7 +6311,7 @@
     goto :goto_5
 
     :cond_a
-    const v9, -0x5a493f
+    const v9, -0x55565a
 
     :goto_5
     invoke-virtual {v3, v9}, Landroid/widget/TextView;->setTextColor(I)V
@@ -5962,14 +6344,11 @@
 
     if-eqz v6, :cond_b
 
-    const v7, -0xe8bdc5
-
-    goto :goto_6
+    const v19, -0xc4cfe0
 
     :cond_b
-    const v7, -0xdccec6
+    move/from16 v7, v19
 
-    :goto_6
     const/high16 v9, 0x41400000    # 12.0f
 
     invoke-static {v0, v9}, Lcom/drivedeck/rear/DriveDeckUi;->dp(Landroid/content/Context;F)I
@@ -5984,13 +6363,13 @@
 
     invoke-virtual {v3, v7}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    goto :goto_7
+    goto :goto_6
 
-    .line 673
+    .line 755
     :cond_c
     move v6, v4
 
-    :goto_7
+    :goto_6
     new-instance v3, Landroid/view/View;
 
     invoke-direct {v3, v0}, Landroid/view/View;-><init>(Landroid/content/Context;)V
@@ -5999,19 +6378,19 @@
 
     move/from16 v6, v17
 
-    goto :goto_8
+    goto :goto_7
 
     :cond_d
     if-eqz v15, :cond_e
 
-    const v6, -0xca838f
+    const v6, -0x6b88bf
 
-    goto :goto_8
+    goto :goto_7
 
     :cond_e
-    const v6, -0xdaccc6
+    const v6, -0xc7c7c8
 
-    :goto_8
+    :goto_7
     const/high16 v7, 0x40400000    # 3.0f
 
     invoke-static {v0, v7}, Lcom/drivedeck/rear/DriveDeckUi;->dp(Landroid/content/Context;F)I
@@ -6026,7 +6405,7 @@
 
     invoke-virtual {v3, v6}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 674
+    .line 756
     new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
 
     const/high16 v7, 0x40800000    # 4.0f
@@ -6049,27 +6428,27 @@
 
     invoke-virtual {v12, v3, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 675
+    .line 757
     if-eqz v15, :cond_f
 
-    const v3, -0xeddcd7
+    const v3, -0xdbdee5
+
+    goto :goto_8
+
+    :cond_f
+    const v3, -0xe3e3e4
+
+    :goto_8
+    if-eqz v15, :cond_10
+
+    const v6, -0x9dafcd
 
     goto :goto_9
 
-    :cond_f
-    const v3, -0xeee2dd
+    :cond_10
+    const v6, -0xcbcbcc
 
     :goto_9
-    if-eqz v15, :cond_10
-
-    const v6, -0xcea3a8
-
-    goto :goto_a
-
-    :cond_10
-    const v6, -0xdfcfc7
-
-    :goto_a
     const/high16 v7, 0x41980000    # 19.0f
 
     invoke-static {v0, v7}, Lcom/drivedeck/rear/DriveDeckUi;->dp(Landroid/content/Context;F)I
@@ -6084,7 +6463,7 @@
 
     invoke-virtual {v14, v3}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 676
+    .line 758
     const/high16 v3, 0x41880000    # 17.0f
 
     invoke-static {v0, v3}, Lcom/drivedeck/rear/DriveDeckUi;->dp(Landroid/content/Context;F)I
@@ -6105,20 +6484,20 @@
 
     invoke-virtual {v14, v6, v7, v8, v3}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 677
+    .line 759
     if-eqz v15, :cond_11
 
     const/high16 v8, 0x3f800000    # 1.0f
 
-    goto :goto_b
+    goto :goto_a
 
     :cond_11
     const v8, 0x3f3851ec    # 0.72f
 
-    :goto_b
+    :goto_a
     invoke-virtual {v14, v8}, Landroid/widget/LinearLayout;->setAlpha(F)V
 
-    .line 678
+    .line 760
     invoke-virtual {v14}, Landroid/widget/LinearLayout;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
     move-result-object v3
@@ -6143,37 +6522,37 @@
 
     invoke-virtual {v14, v3}, Landroid/widget/LinearLayout;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 679
+    .line 761
     :cond_12
     const/4 v3, 0x1
 
-    :goto_c
+    :goto_b
     invoke-virtual {v14}, Landroid/widget/LinearLayout;->getChildCount()I
 
     move-result v6
 
     if-ge v3, v6, :cond_1b
 
-    .line 680
+    .line 762
     invoke-virtual {v14, v3}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
 
     move-result-object v6
 
-    .line 681
+    .line 763
     instance-of v7, v6, Landroid/widget/TextView;
 
     if-eqz v7, :cond_1a
 
     check-cast v6, Landroid/widget/TextView;
 
-    .line 682
+    .line 764
     invoke-virtual {v6}, Landroid/widget/TextView;->isClickable()Z
 
     move-result v7
 
     if-eqz v7, :cond_19
 
-    .line 683
+    .line 765
     if-eqz v15, :cond_18
 
     invoke-virtual {v6}, Landroid/widget/TextView;->isEnabled()Z
@@ -6182,9 +6561,9 @@
 
     if-nez v7, :cond_13
 
-    goto :goto_11
+    goto :goto_10
 
-    .line 684
+    .line 766
     :cond_13
     invoke-virtual {v6}, Landroid/widget/TextView;->getText()Ljava/lang/CharSequence;
 
@@ -6218,29 +6597,29 @@
 
     if-eqz v7, :cond_14
 
-    goto :goto_d
+    goto :goto_c
 
     :cond_14
     move v7, v4
 
-    goto :goto_e
+    goto :goto_d
 
     :cond_15
-    :goto_d
+    :goto_c
     const/4 v7, 0x1
 
-    .line 685
-    :goto_e
+    .line 767
+    :goto_d
     if-eqz v7, :cond_16
 
-    const v8, -0xdfc9c4
+    const v8, -0xdadadb
 
-    goto :goto_f
+    goto :goto_e
 
     :cond_16
     move/from16 v8, v17
 
-    :goto_f
+    :goto_e
     const/high16 v9, 0x41400000    # 12.0f
 
     invoke-static {v0, v9}, Lcom/drivedeck/rear/DriveDeckUi;->dp(Landroid/content/Context;F)I
@@ -6257,14 +6636,14 @@
 
     if-eqz v7, :cond_17
 
-    const v7, -0xe0909
+    const v7, -0xa0c11
 
-    goto :goto_10
+    goto :goto_f
 
     :cond_17
-    const v7, -0xf7d6de
+    const v7, -0xe8ebf0
 
-    :goto_10
+    :goto_f
     invoke-virtual {v6, v7}, Landroid/widget/TextView;->setTextColor(I)V
 
     const/high16 v7, 0x41700000    # 15.0f
@@ -6279,18 +6658,18 @@
 
     invoke-virtual {v6, v7}, Landroid/widget/TextView;->setMinHeight(I)V
 
-    .line 686
+    .line 768
     const/high16 v7, 0x41500000    # 13.0f
 
     const/high16 v8, 0x40400000    # 3.0f
 
     const/high16 v10, 0x3f800000    # 1.0f
 
-    goto :goto_12
+    goto :goto_11
 
-    .line 683
+    .line 765
     :cond_18
-    :goto_11
+    :goto_10
     const/16 v7, 0x8
 
     invoke-virtual {v6, v7}, Landroid/widget/TextView;->setVisibility(I)V
@@ -6301,11 +6680,11 @@
 
     const/high16 v10, 0x3f800000    # 1.0f
 
-    goto :goto_12
+    goto :goto_11
 
-    .line 686
+    .line 768
     :cond_19
-    const v7, -0x5a493f
+    const v7, -0x55565a
 
     invoke-virtual {v6, v7}, Landroid/widget/TextView;->setTextColor(I)V
 
@@ -6325,9 +6704,9 @@
 
     invoke-virtual {v6, v9, v10}, Landroid/widget/TextView;->setLineSpacing(FF)V
 
-    goto :goto_12
+    goto :goto_11
 
-    .line 681
+    .line 763
     :cond_1a
     const/high16 v7, 0x41500000    # 13.0f
 
@@ -6335,13 +6714,13 @@
 
     const/high16 v10, 0x3f800000    # 1.0f
 
-    .line 679
-    :goto_12
+    .line 761
+    :goto_11
     add-int/lit8 v3, v3, 0x1
 
-    goto/16 :goto_c
+    goto/16 :goto_b
 
-    .line 689
+    .line 771
     :cond_1b
     const/high16 v8, 0x40400000    # 3.0f
 
@@ -6359,7 +6738,7 @@
 
     const-string v3, "\u5b8c\u6210\u4e0a\u4e00\u6b65\u540e\u7ee7\u7eed"
 
-    const v7, -0x5a493f
+    const v7, -0x55565a
 
     const/high16 v9, 0x41400000    # 12.0f
 
@@ -6375,13 +6754,13 @@
 
     invoke-static {v14, v3, v6}, Lcom/drivedeck/rear/DriveDeckUi;->add(Landroid/widget/LinearLayout;Landroid/view/View;I)V
 
-    goto :goto_13
+    goto :goto_12
 
     :cond_1c
-    const v7, -0x5a493f
+    const v7, -0x55565a
 
-    .line 651
-    :goto_13
+    .line 733
+    :goto_12
     add-int/lit8 v13, v13, 0x1
 
     move v9, v7
@@ -6392,7 +6771,7 @@
 
     const/high16 v3, 0x41b00000    # 22.0f
 
-    const v7, -0xe0909
+    const v7, -0xa0c11
 
     const/4 v8, 0x1
 
@@ -6400,7 +6779,7 @@
 
     goto/16 :goto_0
 
-    .line 691
+    .line 773
     :cond_1d
     const/high16 v1, 0x41b00000    # 22.0f
 
@@ -6413,15 +6792,15 @@
     .catch Ljava/lang/ReflectiveOperationException; {:try_start_0 .. :try_end_0} :catch_0
     .catch Ljava/lang/RuntimeException; {:try_start_0 .. :try_end_0} :catch_0
 
-    .line 692
-    goto :goto_15
+    .line 774
+    goto :goto_14
 
-    .line 638
+    .line 720
     :cond_1e
-    :goto_14
+    :goto_13
     return-void
 
-    .line 692
+    .line 774
     :catch_0
     move-exception v0
 
@@ -6431,33 +6810,33 @@
 
     invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 693
-    :goto_15
+    .line 775
+    :goto_14
     return-void
 .end method
 
 .method private static shape(IIF)Landroid/graphics/drawable/GradientDrawable;
     .locals 1
 
-    .line 78
+    .line 126
     new-instance v0, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {v0}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
-    .line 79
+    .line 127
     invoke-virtual {v0, p0}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    .line 80
+    .line 128
     invoke-virtual {v0, p2}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
 
-    .line 81
+    .line 129
     if-eqz p1, :cond_0
 
     const/4 p0, 0x1
 
     invoke-virtual {v0, p0, p1}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
 
-    .line 82
+    .line 130
     :cond_0
     return-object v0
 .end method
@@ -6482,7 +6861,7 @@
         }
     .end annotation
 
-    .line 259
+    .line 307
     const-string v0, "com.drivedeck.rear.Shizuku"
 
     invoke-static {v0}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
@@ -6515,7 +6894,7 @@
 .method private static shizukuGranted(Landroid/app/Activity;)Z
     .locals 3
 
-    .line 256
+    .line 304
     const/4 p0, 0x0
 
     :try_start_0
@@ -6542,7 +6921,7 @@
 .method private static shortVisibleText(Landroid/view/View;)Ljava/lang/String;
     .locals 4
 
-    .line 892
+    .line 986
     const-string v0, ""
 
     if-eqz p0, :cond_4
@@ -6555,13 +6934,13 @@
 
     goto :goto_1
 
-    .line 893
+    .line 987
     :cond_0
     instance-of v1, p0, Landroid/widget/TextView;
 
     if-eqz v1, :cond_1
 
-    .line 894
+    .line 988
     move-object v1, p0
 
     check-cast v1, Landroid/widget/TextView;
@@ -6578,7 +6957,7 @@
 
     move-result-object v1
 
-    .line 895
+    .line 989
     invoke-virtual {v1}, Ljava/lang/String;->isEmpty()Z
 
     move-result v2
@@ -6595,16 +6974,16 @@
 
     return-object v1
 
-    .line 897
+    .line 991
     :cond_1
     instance-of v1, p0, Landroid/view/ViewGroup;
 
     if-eqz v1, :cond_3
 
-    .line 898
+    .line 992
     check-cast p0, Landroid/view/ViewGroup;
 
-    .line 899
+    .line 993
     const/4 v1, 0x0
 
     :goto_0
@@ -6614,7 +6993,7 @@
 
     if-ge v1, v2, :cond_3
 
-    .line 900
+    .line 994
     invoke-virtual {p0, v1}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
 
     move-result-object v2
@@ -6623,7 +7002,7 @@
 
     move-result-object v2
 
-    .line 901
+    .line 995
     invoke-virtual {v2}, Ljava/lang/String;->isEmpty()Z
 
     move-result v3
@@ -6632,17 +7011,17 @@
 
     return-object v2
 
-    .line 899
+    .line 993
     :cond_2
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_0
 
-    .line 904
+    .line 998
     :cond_3
     return-object v0
 
-    .line 892
+    .line 986
     :cond_4
     :goto_1
     return-object v0
@@ -6651,7 +7030,7 @@
 .method static showButtonEditor(Landroid/app/Activity;)V
     .locals 6
 
-    .line 565
+    .line 613
     const-string v0, "deck-button-editor"
 
     :try_start_0
@@ -6663,7 +7042,7 @@
 
     check-cast v1, Landroid/widget/LinearLayout;
 
-    .line 566
+    .line 614
     invoke-virtual {v1, v0}, Landroid/widget/LinearLayout;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
 
     move-result-object v2
@@ -6672,7 +7051,7 @@
 
     invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->removeView(Landroid/view/View;)V
 
-    .line 567
+    .line 615
     :cond_0
     const-string v2, "deck-vehicle"
 
@@ -6684,7 +7063,7 @@
 
     invoke-virtual {v2, v3}, Landroid/view/View;->setVisibility(I)V
 
-    .line 568
+    .line 616
     const-string v2, "deck-settings-page"
 
     invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
@@ -6693,7 +7072,7 @@
 
     invoke-virtual {v2, v3}, Landroid/view/View;->setVisibility(I)V
 
-    .line 569
+    .line 617
     const-string v2, "homeScroll"
 
     invoke-static {p0, v2}, Lcom/drivedeck/rear/DriveDeckUi;->field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
@@ -6702,7 +7081,7 @@
 
     check-cast v2, Landroid/widget/ScrollView;
 
-    .line 570
+    .line 618
     invoke-virtual {v2}, Landroid/widget/ScrollView;->getParent()Landroid/view/ViewParent;
 
     move-result-object v4
@@ -6717,7 +7096,7 @@
 
     invoke-virtual {v4, v3}, Landroid/view/View;->setVisibility(I)V
 
-    .line 571
+    .line 619
     invoke-virtual {v2}, Landroid/widget/ScrollView;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
     move-result-object v3
@@ -6730,7 +7109,7 @@
 
     invoke-virtual {v2, v3}, Landroid/widget/ScrollView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 572
+    .line 620
     new-instance v3, Lcom/drivedeck/rear/DriveDeckUi$ButtonEditor;
 
     invoke-direct {v3, p0}, Lcom/drivedeck/rear/DriveDeckUi$ButtonEditor;-><init>(Landroid/app/Activity;)V
@@ -6743,7 +7122,7 @@
     :try_end_0
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
 
-    .line 573
+    .line 621
     goto :goto_0
 
     :catch_0
@@ -6755,7 +7134,7 @@
 
     invoke-static {v0, v1, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 574
+    .line 622
     :goto_0
     return-void
 .end method
@@ -6763,7 +7142,7 @@
 .method public static showPage(Landroid/app/Activity;Ljava/lang/String;)V
     .locals 3
 
-    .line 302
+    .line 350
     const-string v0, "home"
 
     :try_start_0
@@ -6771,7 +7150,7 @@
 
     invoke-static {p0, v1, v0}, Lcom/drivedeck/rear/DriveDeckUi;->setField(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Object;)V
 
-    .line 303
+    .line 351
     const-string v1, "setupScroll"
 
     invoke-static {p0, v1}, Lcom/drivedeck/rear/DriveDeckUi;->field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
@@ -6784,7 +7163,7 @@
 
     invoke-virtual {v1, v2}, Landroid/view/View;->setVisibility(I)V
 
-    .line 304
+    .line 352
     const-string v1, "settingsScroll"
 
     invoke-static {p0, v1}, Lcom/drivedeck/rear/DriveDeckUi;->field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
@@ -6795,7 +7174,7 @@
 
     invoke-virtual {v1, v2}, Landroid/view/View;->setVisibility(I)V
 
-    .line 305
+    .line 353
     const-string v1, "advancedScroll"
 
     invoke-static {p0, v1}, Lcom/drivedeck/rear/DriveDeckUi;->field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
@@ -6806,7 +7185,7 @@
 
     invoke-virtual {v1, v2}, Landroid/view/View;->setVisibility(I)V
 
-    .line 306
+    .line 354
     const-string v1, "homeScroll"
 
     invoke-static {p0, v1}, Lcom/drivedeck/rear/DriveDeckUi;->field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
@@ -6819,7 +7198,7 @@
 
     invoke-virtual {v1, v2}, Landroid/view/View;->setVisibility(I)V
 
-    .line 307
+    .line 355
     invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p1
@@ -6831,14 +7210,14 @@
     :cond_0
     invoke-static {p0, v2}, Lcom/drivedeck/rear/DriveDeckUi;->selectTab(Landroid/app/Activity;Z)V
 
-    .line 308
+    .line 356
     const-string p1, "updateHome"
 
     invoke-static {p0, p1}, Lcom/drivedeck/rear/DriveDeckUi;->run(Ljava/lang/Object;Ljava/lang/String;)V
     :try_end_0
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
 
-    .line 309
+    .line 357
     goto :goto_0
 
     :catch_0
@@ -6850,7 +7229,7 @@
 
     invoke-static {p1, v0, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 310
+    .line 358
     :goto_0
     return-void
 .end method
@@ -6858,7 +7237,7 @@
 .method public static showVehiclePicker(Landroid/app/Activity;)V
     .locals 16
 
-    .line 446
+    .line 494
     move-object/from16 v0, p0
 
     :try_start_0
@@ -6868,15 +7247,15 @@
 
     move-result-object v1
 
-    .line 447
+    .line 495
     invoke-static {v0}, Lcom/drivedeck/rear/DriveDeckUi;->vehicleApps(Landroid/app/Activity;)Ljava/util/List;
 
     move-result-object v2
 
-    .line 448
+    .line 496
     const-string v3, ""
 
-    const v4, -0x5a493f
+    const v4, -0x55565a
 
     const/high16 v5, 0x41500000    # 13.0f
 
@@ -6886,7 +7265,7 @@
 
     move-result-object v3
 
-    .line 450
+    .line 498
     move v7, v6
 
     :goto_0
@@ -6896,12 +7275,12 @@
 
     if-ge v7, v8, :cond_b
 
-    .line 451
+    .line 499
     new-instance v8, Landroid/widget/LinearLayout;
 
     invoke-direct {v8, v0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 452
+    .line 500
     move v9, v6
 
     :goto_1
@@ -6909,10 +7288,10 @@
 
     if-ge v9, v10, :cond_9
 
-    .line 453
+    .line 501
     add-int v10, v7, v9
 
-    .line 454
+    .line 502
     new-instance v11, Landroid/widget/LinearLayout$LayoutParams;
 
     const/high16 v12, 0x42ec0000    # 118.0f
@@ -6925,7 +7304,7 @@
 
     invoke-direct {v11, v6, v12, v13}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    .line 455
+    .line 503
     if-lez v9, :cond_0
 
     const/high16 v12, 0x41100000    # 9.0f
@@ -6936,7 +7315,7 @@
 
     iput v12, v11, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
-    .line 456
+    .line 504
     :cond_0
     invoke-interface {v2}, Ljava/util/List;->size()I
 
@@ -6954,7 +7333,7 @@
 
     goto/16 :goto_6
 
-    .line 457
+    .line 505
     :cond_1
     invoke-interface {v2, v10}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
@@ -6962,7 +7341,7 @@
 
     check-cast v10, Lcom/drivedeck/rear/DriveDeckUi$VehicleApp;
 
-    .line 458
+    .line 506
     invoke-static {v0}, Lcom/drivedeck/rear/DriveDeckUi;->column(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v12
@@ -6993,22 +7372,22 @@
 
     invoke-virtual {v12, v15, v6, v14, v4}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 459
+    .line 507
     iget-boolean v4, v10, Lcom/drivedeck/rear/DriveDeckUi$VehicleApp;->selected:Z
 
     if-eqz v4, :cond_2
 
-    const v4, -0xdfc4c3
+    const v4, -0xccd2e0
 
     goto :goto_2
 
     :cond_2
-    const v4, -0xece2da
+    const v4, -0xe3e3e4
 
     :goto_2
     iget-boolean v6, v10, Lcom/drivedeck/rear/DriveDeckUi$VehicleApp;->selected:Z
 
-    const v14, -0x971e3b
+    const v14, -0x102e7c
 
     if-eqz v6, :cond_3
 
@@ -7017,7 +7396,7 @@
     goto :goto_3
 
     :cond_3
-    const v6, -0xd3c3b7
+    const v6, -0xcbcbcc
 
     :goto_3
     const/high16 v15, 0x41700000    # 15.0f
@@ -7034,7 +7413,7 @@
 
     invoke-virtual {v12, v4}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 460
+    .line 508
     iget-object v4, v10, Lcom/drivedeck/rear/DriveDeckUi$VehicleApp;->pkg:Ljava/lang/String;
 
     const/16 v6, 0x36
@@ -7045,10 +7424,10 @@
 
     invoke-virtual {v12, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 461
+    .line 509
     iget-object v4, v10, Lcom/drivedeck/rear/DriveDeckUi$VehicleApp;->name:Ljava/lang/String;
 
-    const v6, -0xe0909
+    const v6, -0xa0c11
 
     const/4 v15, 0x1
 
@@ -7060,7 +7439,7 @@
 
     invoke-virtual {v4, v15}, Landroid/widget/TextView;->setSingleLine(Z)V
 
-    .line 462
+    .line 510
     const/high16 v6, 0x40e00000    # 7.0f
 
     invoke-static {v0, v6}, Lcom/drivedeck/rear/DriveDeckUi;->dp(Landroid/content/Context;F)I
@@ -7069,7 +7448,7 @@
 
     invoke-static {v12, v4, v6}, Lcom/drivedeck/rear/DriveDeckUi;->add(Landroid/widget/LinearLayout;Landroid/view/View;I)V
 
-    .line 463
+    .line 511
     iget-boolean v4, v10, Lcom/drivedeck/rear/DriveDeckUi$VehicleApp;->selected:Z
 
     if-eqz v4, :cond_4
@@ -7107,7 +7486,7 @@
     goto :goto_5
 
     :cond_7
-    const v14, -0x5a493f
+    const v14, -0x55565a
 
     :goto_5
     const/high16 v6, 0x41300000    # 11.0f
@@ -7120,7 +7499,7 @@
 
     invoke-virtual {v4, v13}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 464
+    .line 512
     const/high16 v6, 0x40800000    # 4.0f
 
     invoke-static {v0, v6}, Lcom/drivedeck/rear/DriveDeckUi;->dp(Landroid/content/Context;F)I
@@ -7129,7 +7508,7 @@
 
     invoke-static {v12, v4, v6}, Lcom/drivedeck/rear/DriveDeckUi;->add(Landroid/widget/LinearLayout;Landroid/view/View;I)V
 
-    .line 465
+    .line 513
     new-instance v6, Ljava/lang/StringBuilder;
 
     invoke-direct {v6}, Ljava/lang/StringBuilder;-><init>()V
@@ -7160,7 +7539,7 @@
 
     invoke-virtual {v12, v4}, Landroid/widget/LinearLayout;->setContentDescription(Ljava/lang/CharSequence;)V
 
-    .line 466
+    .line 514
     iget-boolean v4, v10, Lcom/drivedeck/rear/DriveDeckUi$VehicleApp;->installed:Z
 
     if-eqz v4, :cond_8
@@ -7169,28 +7548,28 @@
 
     if-eqz v4, :cond_8
 
-    .line 467
+    .line 515
     new-instance v4, Lcom/drivedeck/rear/DriveDeckUi$$ExternalSyntheticLambda0;
 
     invoke-direct {v4, v1, v0, v10}, Lcom/drivedeck/rear/DriveDeckUi$$ExternalSyntheticLambda0;-><init>(Lcom/drivedeck/rear/DriveDeckUi$PickerPage;Landroid/app/Activity;Lcom/drivedeck/rear/DriveDeckUi$VehicleApp;)V
 
     invoke-virtual {v12, v4}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 472
+    .line 520
     :cond_8
     invoke-virtual {v8, v12, v11}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 452
+    .line 500
     :goto_6
     add-int/lit8 v9, v9, 0x1
 
     move v6, v15
 
-    const v4, -0x5a493f
+    const v4, -0x55565a
 
     goto/16 :goto_1
 
-    .line 474
+    .line 522
     :cond_9
     move v15, v6
 
@@ -7210,16 +7589,16 @@
 
     invoke-static {v1, v8, v4}, Lcom/drivedeck/rear/DriveDeckUi;->add(Landroid/widget/LinearLayout;Landroid/view/View;I)V
 
-    .line 450
+    .line 498
     add-int/lit8 v7, v7, 0x3
 
     move v6, v15
 
-    const v4, -0x5a493f
+    const v4, -0x55565a
 
     goto/16 :goto_0
 
-    .line 476
+    .line 524
     :cond_b
     invoke-interface {v2}, Ljava/util/List;->isEmpty()Z
 
@@ -7241,7 +7620,7 @@
     :try_end_0
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
 
-    .line 477
+    .line 525
     :cond_c
     goto :goto_8
 
@@ -7254,7 +7633,7 @@
 
     invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 478
+    .line 526
     :goto_8
     return-void
 .end method
@@ -7262,7 +7641,7 @@
 .method public static showWidgetPicker(Landroid/app/Activity;)V
     .locals 18
 
-    .line 520
+    .line 568
     move-object/from16 v0, p0
 
     const-string v1, " "
@@ -7274,7 +7653,7 @@
 
     move-result-object v2
 
-    .line 521
+    .line 569
     const-string v3, "castPackage"
 
     const/4 v4, 0x0
@@ -7289,7 +7668,7 @@
 
     check-cast v3, Ljava/lang/String;
 
-    .line 522
+    .line 570
     const-string v5, "castAppName"
 
     new-array v6, v4, [Ljava/lang/Class;
@@ -7302,22 +7681,22 @@
 
     check-cast v5, Ljava/lang/String;
 
-    .line 523
+    .line 571
     invoke-static {v0}, Landroid/appwidget/AppWidgetManager;->getInstance(Landroid/content/Context;)Landroid/appwidget/AppWidgetManager;
 
     move-result-object v6
 
-    .line 524
+    .line 572
     invoke-static {v0, v3}, Lcom/drivedeck/rear/DriveDeckUi;->boundWidget(Landroid/app/Activity;Ljava/lang/String;)Landroid/appwidget/AppWidgetProviderInfo;
 
     move-result-object v7
 
-    .line 525
+    .line 573
     new-instance v8, Ljava/util/LinkedHashMap;
 
     invoke-direct {v8}, Ljava/util/LinkedHashMap;-><init>()V
 
-    .line 526
+    .line 574
     invoke-virtual {v6}, Landroid/appwidget/AppWidgetManager;->getInstalledProviders()Ljava/util/List;
 
     move-result-object v6
@@ -7342,7 +7721,7 @@
 
     check-cast v9, Landroid/appwidget/AppWidgetProviderInfo;
 
-    .line 527
+    .line 575
     iget-object v11, v9, Landroid/appwidget/AppWidgetProviderInfo;->provider:Landroid/content/ComponentName;
 
     if-eqz v11, :cond_0
@@ -7367,7 +7746,7 @@
 
     goto :goto_0
 
-    .line 528
+    .line 576
     :cond_1
     invoke-virtual {v0}, Landroid/app/Activity;->getPackageManager()Landroid/content/pm/PackageManager;
 
@@ -7377,14 +7756,14 @@
 
     move-result-object v11
 
-    .line 529
+    .line 577
     invoke-virtual {v8, v11}, Ljava/util/LinkedHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object v12
 
     check-cast v12, Landroid/appwidget/AppWidgetProviderInfo;
 
-    .line 530
+    .line 578
     if-eqz v7, :cond_2
 
     iget-object v13, v7, Landroid/appwidget/AppWidgetProviderInfo;->provider:Landroid/content/ComponentName;
@@ -7404,7 +7783,7 @@
     :cond_2
     move v13, v4
 
-    .line 531
+    .line 579
     :goto_1
     if-eqz v7, :cond_3
 
@@ -7427,7 +7806,7 @@
     :cond_3
     move v14, v4
 
-    .line 532
+    .line 580
     :goto_2
     if-eqz v12, :cond_6
 
@@ -7471,34 +7850,34 @@
     :cond_5
     move v10, v4
 
-    .line 533
+    .line 581
     :cond_6
     :goto_3
     if-eqz v10, :cond_7
 
     invoke-virtual {v8, v11, v9}, Ljava/util/LinkedHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 534
+    .line 582
     :cond_7
     goto :goto_0
 
-    .line 535
+    .line 583
     :cond_8
     invoke-virtual {v8}, Ljava/util/LinkedHashMap;->isEmpty()Z
 
     move-result v6
 
-    const v9, -0x5a493f
+    const v9, -0x55565a
 
     const/high16 v11, 0x41600000    # 14.0f
 
-    const v12, -0xe0909
+    const v12, -0xa0c11
 
     const/high16 v13, 0x41900000    # 18.0f
 
     if-eqz v6, :cond_9
 
-    .line 536
+    .line 584
     invoke-static {v0}, Lcom/drivedeck/rear/DriveDeckUi;->section(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v1
@@ -7509,7 +7888,7 @@
 
     invoke-static {v1, v3, v4}, Lcom/drivedeck/rear/DriveDeckUi;->add(Landroid/widget/LinearLayout;Landroid/view/View;I)V
 
-    .line 537
+    .line 585
     const-string v3, "\u6682\u65e0\u53ef\u7528\u8f66\u51b5\u5c0f\u7ec4\u4ef6"
 
     invoke-static {v0, v3, v11, v9, v4}, Lcom/drivedeck/rear/DriveDeckUi;->text(Landroid/content/Context;Ljava/lang/String;FIZ)Landroid/widget/TextView;
@@ -7524,12 +7903,12 @@
 
     invoke-static {v1, v3, v0}, Lcom/drivedeck/rear/DriveDeckUi;->add(Landroid/widget/LinearLayout;Landroid/view/View;I)V
 
-    .line 538
+    .line 586
     invoke-static {v2, v1, v4}, Lcom/drivedeck/rear/DriveDeckUi;->add(Landroid/widget/LinearLayout;Landroid/view/View;I)V
 
     return-void
 
-    .line 540
+    .line 588
     :cond_9
     invoke-virtual {v8}, Ljava/util/LinkedHashMap;->entrySet()Ljava/util/Set;
 
@@ -7552,14 +7931,14 @@
 
     check-cast v8, Ljava/util/Map$Entry;
 
-    .line 541
+    .line 589
     invoke-interface {v8}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
 
     move-result-object v14
 
     check-cast v14, Landroid/appwidget/AppWidgetProviderInfo;
 
-    .line 542
+    .line 590
     if-eqz v7, :cond_a
 
     iget-object v15, v7, Landroid/appwidget/AppWidgetProviderInfo;->provider:Landroid/content/ComponentName;
@@ -7579,7 +7958,7 @@
     :cond_a
     move v9, v4
 
-    .line 543
+    .line 591
     :goto_5
     new-instance v15, Landroid/widget/LinearLayout;
 
@@ -7595,27 +7974,27 @@
 
     move-result v10
 
-    .line 544
+    .line 592
     invoke-virtual {v15, v10, v10, v10, v10}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
     if-eqz v9, :cond_b
 
-    const v10, -0xdfc4c3
+    const v10, -0xccd2e0
 
     goto :goto_6
 
     :cond_b
-    const v10, -0xece2da
+    const v10, -0xe3e3e4
 
     :goto_6
     if-eqz v9, :cond_c
 
-    const v12, -0x971e3b
+    const v12, -0x102e7c
 
     goto :goto_7
 
     :cond_c
-    const v17, -0xd3c3b7
+    const v17, -0xcbcbcc
 
     move/from16 v12, v17
 
@@ -7632,7 +8011,7 @@
 
     invoke-virtual {v15, v10}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 545
+    .line 593
     const/16 v10, 0x3a
 
     invoke-static {v0, v3, v10}, Lcom/drivedeck/rear/DriveDeckUi;->brandBadge(Landroid/app/Activity;Ljava/lang/String;I)Landroid/widget/ImageView;
@@ -7641,7 +8020,7 @@
 
     invoke-virtual {v15, v10}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 546
+    .line 594
     invoke-static {v0}, Lcom/drivedeck/rear/DriveDeckUi;->column(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v10
@@ -7662,7 +8041,7 @@
 
     iput v13, v11, Landroid/widget/LinearLayout$LayoutParams;->leftMargin:I
 
-    .line 547
+    .line 595
     invoke-interface {v8}, Ljava/util/Map$Entry;->getKey()Ljava/lang/Object;
 
     move-result-object v13
@@ -7675,7 +8054,7 @@
 
     const/4 v3, 0x1
 
-    const v4, -0xe0909
+    const v4, -0xa0c11
 
     invoke-static {v0, v13, v12, v4, v3}, Lcom/drivedeck/rear/DriveDeckUi;->text(Landroid/content/Context;Ljava/lang/String;FIZ)Landroid/widget/TextView;
 
@@ -7685,10 +8064,10 @@
 
     invoke-static {v10, v12, v3}, Lcom/drivedeck/rear/DriveDeckUi;->add(Landroid/widget/LinearLayout;Landroid/view/View;I)V
 
-    .line 548
+    .line 596
     const/high16 v12, 0x41500000    # 13.0f
 
-    const v13, -0x5a493f
+    const v13, -0x55565a
 
     invoke-static {v0, v5, v12, v13, v3}, Lcom/drivedeck/rear/DriveDeckUi;->text(Landroid/content/Context;Ljava/lang/String;FIZ)Landroid/widget/TextView;
 
@@ -7704,7 +8083,7 @@
 
     invoke-virtual {v15, v10, v11}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 549
+    .line 597
     if-eqz v9, :cond_d
 
     const-string v3, "\u5df2\u8fde\u63a5"
@@ -7715,7 +8094,7 @@
     const-string v3, "\u8fde\u63a5"
 
     :goto_8
-    const v4, -0x971e3b
+    const v4, -0x102e7c
 
     const/4 v9, 0x1
 
@@ -7729,7 +8108,7 @@
 
     invoke-virtual {v15, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 550
+    .line 598
     new-instance v4, Ljava/lang/StringBuilder;
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
@@ -7770,14 +8149,14 @@
 
     invoke-virtual {v15, v3}, Landroid/widget/LinearLayout;->setContentDescription(Ljava/lang/CharSequence;)V
 
-    .line 551
-    new-instance v3, Lcom/drivedeck/rear/DriveDeckUi$$ExternalSyntheticLambda12;
+    .line 599
+    new-instance v3, Lcom/drivedeck/rear/DriveDeckUi$$ExternalSyntheticLambda13;
 
-    invoke-direct {v3, v0, v14, v2}, Lcom/drivedeck/rear/DriveDeckUi$$ExternalSyntheticLambda12;-><init>(Landroid/app/Activity;Landroid/appwidget/AppWidgetProviderInfo;Lcom/drivedeck/rear/DriveDeckUi$PickerPage;)V
+    invoke-direct {v3, v0, v14, v2}, Lcom/drivedeck/rear/DriveDeckUi$$ExternalSyntheticLambda13;-><init>(Landroid/app/Activity;Landroid/appwidget/AppWidgetProviderInfo;Lcom/drivedeck/rear/DriveDeckUi$PickerPage;)V
 
     invoke-virtual {v15, v3}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 558
+    .line 606
     invoke-virtual {v2}, Lcom/drivedeck/rear/DriveDeckUi$PickerPage;->getChildCount()I
 
     move-result v3
@@ -7800,7 +8179,7 @@
     :try_end_0
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
 
-    .line 559
+    .line 607
     move v10, v9
 
     move v9, v13
@@ -7811,13 +8190,13 @@
 
     const/high16 v11, 0x41600000    # 14.0f
 
-    const v12, -0xe0909
+    const v12, -0xa0c11
 
     const/high16 v13, 0x41900000    # 18.0f
 
     goto/16 :goto_4
 
-    .line 560
+    .line 608
     :cond_f
     goto :goto_a
 
@@ -7830,7 +8209,7 @@
 
     invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 561
+    .line 609
     :goto_a
     return-void
 .end method
@@ -7838,12 +8217,12 @@
 .method public static skipVwMakerPreview(Landroid/app/Activity;)Z
     .locals 10
 
-    .line 493
+    .line 541
     const-string v0, "homeWidget:"
 
     const-string v1, "makerHost"
 
-    .line 495
+    .line 543
     const/4 v2, 0x0
 
     :try_start_0
@@ -7871,7 +8250,7 @@
 
     return v2
 
-    .line 496
+    .line 544
     :cond_0
     :try_start_1
     const-string v5, "prefs"
@@ -7882,7 +8261,7 @@
 
     check-cast v5, Landroid/content/SharedPreferences;
 
-    .line 497
+    .line 545
     new-instance v6, Ljava/lang/StringBuilder;
 
     invoke-direct {v6}, Ljava/lang/StringBuilder;-><init>()V
@@ -7905,22 +8284,22 @@
 
     move-result v6
 
-    .line 498
+    .line 546
     invoke-static {p0}, Landroid/appwidget/AppWidgetManager;->getInstance(Landroid/content/Context;)Landroid/appwidget/AppWidgetManager;
 
     move-result-object v7
 
-    .line 499
+    .line 547
     invoke-static {p0, v1}, Lcom/drivedeck/rear/DriveDeckUi;->field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
 
     move-result-object v8
 
     check-cast v8, Landroid/appwidget/AppWidgetHost;
 
-    .line 500
+    .line 548
     if-eqz v8, :cond_1
 
-    .line 501
+    .line 549
     invoke-virtual {v8}, Landroid/appwidget/AppWidgetHost;->stopListening()V
 
     const/4 v8, 0x0
@@ -7931,7 +8310,7 @@
 
     invoke-static {p0, v1, v8}, Lcom/drivedeck/rear/DriveDeckUi;->setField(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Object;)V
 
-    .line 504
+    .line 552
     :cond_1
     new-instance v1, Ljava/lang/StringBuilder;
 
@@ -7953,17 +8332,17 @@
 
     move-result v1
 
-    .line 505
+    .line 553
     if-lez v1, :cond_4
 
     if-eq v1, v6, :cond_4
 
-    .line 506
+    .line 554
     invoke-virtual {v7, v1}, Landroid/appwidget/AppWidgetManager;->getAppWidgetInfo(I)Landroid/appwidget/AppWidgetProviderInfo;
 
     move-result-object v6
 
-    .line 507
+    .line 555
     if-eqz v6, :cond_3
 
     iget-object v6, v6, Landroid/appwidget/AppWidgetProviderInfo;->provider:Landroid/content/ComponentName;
@@ -7978,14 +8357,14 @@
 
     if-eqz v6, :cond_3
 
-    .line 508
+    .line 556
     new-instance v6, Landroid/appwidget/AppWidgetHost;
 
     const/16 v7, 0x4359
 
     invoke-direct {v6, p0, v7}, Landroid/appwidget/AppWidgetHost;-><init>(Landroid/content/Context;I)V
 
-    .line 509
+    .line 557
     invoke-virtual {v6}, Landroid/appwidget/AppWidgetHost;->getAppWidgetIds()[I
 
     move-result-object v7
@@ -8008,7 +8387,7 @@
 
     goto :goto_0
 
-    .line 511
+    .line 559
     :cond_3
     :goto_1
     invoke-interface {v5}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
@@ -8037,7 +8416,7 @@
 
     invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
 
-    .line 513
+    .line 561
     :cond_4
     const-string v0, "makerBox"
 
@@ -8055,13 +8434,13 @@
     :try_end_1
     .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_1} :catch_0
 
-    .line 514
+    .line 562
     :cond_5
     const/4 p0, 0x1
 
     return p0
 
-    .line 515
+    .line 563
     :catch_0
     move-exception p0
 
@@ -8085,21 +8464,21 @@
 .method private static text(Landroid/content/Context;Ljava/lang/String;FIZ)Landroid/widget/TextView;
     .locals 1
 
-    .line 86
+    .line 134
     new-instance v0, Landroid/widget/TextView;
 
     invoke-direct {v0, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 87
+    .line 135
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 88
+    .line 136
     invoke-virtual {v0, p2}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 89
+    .line 137
     invoke-virtual {v0, p3}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 90
+    .line 138
     const-string p0, "sans-serif"
 
     invoke-static {p0, p4}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
@@ -8108,19 +8487,19 @@
 
     invoke-virtual {v0, p0}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    .line 91
+    .line 139
     const/4 p0, 0x0
 
     invoke-virtual {v0, p0}, Landroid/widget/TextView;->setIncludeFontPadding(Z)V
 
-    .line 92
+    .line 140
     return-object v0
 .end method
 
 .method public static updateHomeStyle(Landroid/app/Activity;)V
     .locals 4
 
-    .line 326
+    .line 374
     const-string v0, "\u524d\u5f80\u8bbe\u7f6e"
 
     :try_start_0
@@ -8136,14 +8515,14 @@
 
     invoke-virtual {v1, v2}, Landroid/view/View;->setVisibility(I)V
 
-    .line 327
+    .line 375
     invoke-static {p0}, Lcom/drivedeck/rear/DriveDeckUi;->shizukuGranted(Landroid/app/Activity;)Z
 
     move-result v1
 
     if-nez v1, :cond_0
 
-    .line 328
+    .line 376
     const-string v1, "homeState"
 
     invoke-static {p0, v1}, Lcom/drivedeck/rear/DriveDeckUi;->field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
@@ -8160,7 +8539,7 @@
 
     check-cast v2, Landroid/widget/TextView;
 
-    .line 329
+    .line 377
     const-string v3, "\u5f85\u8fde\u63a5"
 
     invoke-virtual {v1, v3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
@@ -8169,13 +8548,13 @@
 
     invoke-virtual {v2, v0}, Landroid/widget/TextView;->setContentDescription(Ljava/lang/CharSequence;)V
 
-    .line 331
+    .line 379
     :cond_0
     invoke-static {p0}, Lcom/drivedeck/rear/DriveDeckUi;->refreshAuthorization(Landroid/app/Activity;)V
     :try_end_0
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
 
-    .line 332
+    .line 380
     goto :goto_0
 
     :catch_0
@@ -8187,7 +8566,7 @@
 
     invoke-static {v0, v1, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 333
+    .line 381
     :goto_0
     return-void
 .end method
@@ -8211,14 +8590,14 @@
         }
     .end annotation
 
-    .line 396
+    .line 444
     const-string v0, "com.drivedeck.rear.PresetStore"
 
     invoke-static {v0}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
 
     move-result-object v0
 
-    .line 397
+    .line 445
     const-class v1, Landroid/content/Context;
 
     const-class v2, Landroid/content/SharedPreferences;
@@ -8237,7 +8616,7 @@
 
     invoke-virtual {v0, v1}, Ljava/lang/reflect/Method;->setAccessible(Z)V
 
-    .line 398
+    .line 446
     const-string v1, "prefs"
 
     invoke-static {p0, v1}, Lcom/drivedeck/rear/DriveDeckUi;->field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
@@ -8256,7 +8635,7 @@
 
     check-cast v0, Ljava/util/List;
 
-    .line 399
+    .line 447
     const/4 v1, 0x0
 
     new-array v2, v1, [Ljava/lang/Class;
@@ -8271,12 +8650,12 @@
 
     check-cast v2, Ljava/lang/String;
 
-    .line 400
+    .line 448
     new-instance v3, Ljava/util/LinkedHashMap;
 
     invoke-direct {v3}, Ljava/util/LinkedHashMap;-><init>()V
 
-    .line 401
+    .line 449
     invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object v0
@@ -8292,7 +8671,7 @@
 
     move-result-object v4
 
-    .line 402
+    .line 450
     new-instance v5, Lcom/drivedeck/rear/DriveDeckUi$VehicleApp;
 
     invoke-direct {v5, p0, v4, v2}, Lcom/drivedeck/rear/DriveDeckUi$VehicleApp;-><init>(Landroid/app/Activity;Ljava/lang/Object;Ljava/lang/String;)V
@@ -8301,10 +8680,10 @@
 
     invoke-virtual {v3, v4, v5}, Ljava/util/LinkedHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 403
+    .line 451
     goto :goto_0
 
-    .line 405
+    .line 453
     :cond_0
     invoke-virtual {p0}, Landroid/app/Activity;->getAssets()Landroid/content/res/AssetManager;
 
@@ -8316,13 +8695,13 @@
 
     move-result-object v0
 
-    .line 406
+    .line 454
     :try_start_0
     new-instance v4, Ljava/io/ByteArrayOutputStream;
 
     invoke-direct {v4}, Ljava/io/ByteArrayOutputStream;-><init>()V
 
-    .line 407
+    .line 455
     const/16 v5, 0x1000
 
     new-array v5, v5, [B
@@ -8340,7 +8719,7 @@
 
     goto :goto_1
 
-    .line 408
+    .line 456
     :cond_1
     new-instance v5, Lorg/json/JSONObject;
 
@@ -8362,7 +8741,7 @@
 
     move-result-object v4
 
-    .line 409
+    .line 457
     nop
 
     :goto_2
@@ -8372,7 +8751,7 @@
 
     if-ge v1, v5, :cond_2
 
-    .line 410
+    .line 458
     new-instance v5, Lcom/drivedeck/rear/DriveDeckUi$VehicleApp;
 
     invoke-virtual {v4, v1}, Lorg/json/JSONArray;->getJSONObject(I)Lorg/json/JSONObject;
@@ -8381,25 +8760,25 @@
 
     invoke-direct {v5, p0, v6, v2}, Lcom/drivedeck/rear/DriveDeckUi$VehicleApp;-><init>(Landroid/app/Activity;Lorg/json/JSONObject;Ljava/lang/String;)V
 
-    .line 411
+    .line 459
     iget-object v6, v5, Lcom/drivedeck/rear/DriveDeckUi$VehicleApp;->pkg:Ljava/lang/String;
 
     invoke-virtual {v3, v6, v5}, Ljava/util/LinkedHashMap;->putIfAbsent(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 409
+    .line 457
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_2
 
-    .line 413
+    .line 461
     :cond_2
     if-eqz v0, :cond_3
 
     invoke-virtual {v0}, Ljava/io/InputStream;->close()V
 
-    .line 414
+    .line 462
     :cond_3
     new-instance p0, Ljava/util/ArrayList;
 
@@ -8409,18 +8788,18 @@
 
     invoke-direct {p0, v0}, Ljava/util/ArrayList;-><init>(Ljava/util/Collection;)V
 
-    .line 415
-    new-instance v0, Lcom/drivedeck/rear/DriveDeckUi$$ExternalSyntheticLambda10;
+    .line 463
+    new-instance v0, Lcom/drivedeck/rear/DriveDeckUi$$ExternalSyntheticLambda11;
 
-    invoke-direct {v0}, Lcom/drivedeck/rear/DriveDeckUi$$ExternalSyntheticLambda10;-><init>()V
+    invoke-direct {v0}, Lcom/drivedeck/rear/DriveDeckUi$$ExternalSyntheticLambda11;-><init>()V
 
     invoke-static {v0}, Ljava/util/Comparator;->comparing(Ljava/util/function/Function;)Ljava/util/Comparator;
 
     move-result-object v0
 
-    new-instance v1, Lcom/drivedeck/rear/DriveDeckUi$$ExternalSyntheticLambda11;
+    new-instance v1, Lcom/drivedeck/rear/DriveDeckUi$$ExternalSyntheticLambda12;
 
-    invoke-direct {v1}, Lcom/drivedeck/rear/DriveDeckUi$$ExternalSyntheticLambda11;-><init>()V
+    invoke-direct {v1}, Lcom/drivedeck/rear/DriveDeckUi$$ExternalSyntheticLambda12;-><init>()V
 
     invoke-interface {v0, v1}, Ljava/util/Comparator;->thenComparing(Ljava/util/function/Function;)Ljava/util/Comparator;
 
@@ -8428,10 +8807,10 @@
 
     invoke-virtual {p0, v0}, Ljava/util/ArrayList;->sort(Ljava/util/Comparator;)V
 
-    .line 416
+    .line 464
     return-object p0
 
-    .line 405
+    .line 453
     :catchall_0
     move-exception p0
 
@@ -8457,7 +8836,7 @@
 .method public static widgetActions([[Ljava/lang/String;)[[Ljava/lang/String;
     .locals 6
 
-    .line 938
+    .line 1032
     const-string v4, ""
 
     const-string v5, ""
@@ -8488,7 +8867,7 @@
 .method public static widgetHeight(Ljava/lang/String;Ljava/lang/String;I)I
     .locals 1
 
-    .line 920
+    .line 1014
     const-string v0, "com.dssomobile.oneApp"
 
     invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -8520,7 +8899,7 @@
 .method public static widgetPhotos([[Ljava/lang/String;)[[Ljava/lang/String;
     .locals 4
 
-    .line 934
+    .line 1028
     const-string v0, "mid_layout_root|big_layout_root|ll_status_no_login"
 
     const-string v1, ""
@@ -8547,7 +8926,7 @@
 .method public static widgetProfiles([[Ljava/lang/String;)[[Ljava/lang/String;
     .locals 19
 
-    .line 914
+    .line 1008
     const-string v17, ""
 
     const-string v18, ""
@@ -8644,12 +9023,12 @@
 .method public static widgetSlots([[Ljava/lang/String;)[[Ljava/lang/String;
     .locals 18
 
-    .line 923
+    .line 1017
     const/16 v0, 0xc
 
     new-array v0, v0, [[Ljava/lang/String;
 
-    .line 924
+    .line 1018
     const-string v1, "_mid"
 
     const-string v2, "_big"
@@ -8660,10 +9039,10 @@
 
     move-result-object v1
 
-    .line 925
+    .line 1019
     nop
 
-    .line 926
+    .line 1020
     const/4 v2, 0x0
 
     move v4, v2
@@ -8684,7 +9063,7 @@
 
     if-gt v7, v8, :cond_1
 
-    .line 927
+    .line 1021
     if-ne v7, v6, :cond_0
 
     move-object v8, v3
@@ -8710,7 +9089,7 @@
 
     move-result-object v8
 
-    .line 928
+    .line 1022
     :goto_2
     add-int/lit8 v9, v4, 0x1
 
@@ -8794,7 +9173,7 @@
 
     aput-object v8, v0, v4
 
-    .line 926
+    .line 1020
     add-int/lit8 v7, v7, 0x1
 
     move v4, v9
@@ -8806,7 +9185,7 @@
 
     goto :goto_0
 
-    .line 930
+    .line 1024
     :cond_2
     move-object/from16 v1, p0
 

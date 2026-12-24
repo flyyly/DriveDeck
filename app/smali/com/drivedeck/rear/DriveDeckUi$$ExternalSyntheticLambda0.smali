@@ -42,7 +42,7 @@
 
     iget-object v2, p0, Lcom/drivedeck/rear/DriveDeckUi$$ExternalSyntheticLambda0;->f$2:Lcom/drivedeck/rear/DriveDeckUi$VehicleApp;
 
-    invoke-static {v0, v1, v2, p1}, Lcom/drivedeck/rear/DriveDeckUi;->lambda$showVehiclePicker$9(Lcom/drivedeck/rear/DriveDeckUi$PickerPage;Landroid/app/Activity;Lcom/drivedeck/rear/DriveDeckUi$VehicleApp;Landroid/view/View;)V
+    invoke-static {v0, v1, v2, p1}, Lcom/drivedeck/rear/DriveDeckUi;->lambda$showVehiclePicker$10(Lcom/drivedeck/rear/DriveDeckUi$PickerPage;Landroid/app/Activity;Lcom/drivedeck/rear/DriveDeckUi$VehicleApp;Landroid/view/View;)V
 
     return-void
 .end method

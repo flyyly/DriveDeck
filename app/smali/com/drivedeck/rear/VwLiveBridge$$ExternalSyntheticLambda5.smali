@@ -36,7 +36,7 @@
 
     iget-object v1, p0, Lcom/drivedeck/rear/VwLiveBridge$$ExternalSyntheticLambda5;->f$1:Lcom/drivedeck/rear/VwLiveBridge$Snapshot;
 
-    invoke-static {v0, v1}, Lcom/drivedeck/rear/VwLiveBridge;->lambda$poll$2(Landroid/widget/FrameLayout;Lcom/drivedeck/rear/VwLiveBridge$Snapshot;)V
+    invoke-static {v0, v1}, Lcom/drivedeck/rear/VwLiveBridge;->lambda$poll$3(Landroid/widget/FrameLayout;Lcom/drivedeck/rear/VwLiveBridge$Snapshot;)V
 
     return-void
 .end method

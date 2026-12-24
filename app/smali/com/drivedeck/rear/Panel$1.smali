@@ -181,6 +181,8 @@
 
     invoke-static {p1}, Lcom/drivedeck/rear/Panel;->-$$Nest$mrestoreAfterHome(Lcom/drivedeck/rear/Panel;)V
 
+    invoke-static {p1}, Lcom/drivedeck/rear/DriveDeckUi;->rearWoke(Landroid/app/Activity;)V
+
     .line 80
     :cond_6
     return-void
