@@ -14,3 +14,6 @@ local.properties
 .DS_Store
 Thumbs.db
 app/original/META-INF/
+
+# Personal submission details (never commit)
+submission/email-to-xiaomi-filled.txt
